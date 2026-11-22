@@ -1,0 +1,5445 @@
+{
+  "conversations": [
+    {
+      "id": "p-crumbs-1",
+      "speakers": [
+        "optimizer",
+        "steam"
+      ],
+      "tone": "playful",
+      "topic": "desk crumbs",
+      "tags": [
+        "room"
+      ],
+      "turns": [
+        [
+          "optimizer",
+          "steam. is that the same bag of chips from yesterday"
+        ],
+        [
+          "steam",
+          "it is a lifestyle"
+        ],
+        [
+          "optimizer",
+          "it is a crumb trail"
+        ],
+        [
+          "steam",
+          "the crumbs are part of the desk ecosystem now"
+        ],
+        [
+          "optimizer",
+          "i'm filing that under biohazard, and, lol"
+        ]
+      ]
+    },
+    {
+      "id": "p-mug-1",
+      "speakers": [
+        "arts",
+        "tech"
+      ],
+      "tone": "playful",
+      "topic": "cold coffee",
+      "tags": [
+        "room"
+      ],
+      "turns": [
+        [
+          "arts",
+          "tech that mug has been sitting there long enough to learn a skill"
+        ],
+        [
+          "tech",
+          "it is aging. like software. except worse"
+        ],
+        [
+          "arts",
+          "the color is honestly kind of beautiful in a sad way"
+        ],
+        [
+          "tech",
+          "please do not romanticize my negligence"
+        ],
+        [
+          "arts",
+          "too late, i already named the shade"
+        ]
+      ]
+    },
+    {
+      "id": "p-lamp-1",
+      "speakers": [
+        "arts",
+        "command"
+      ],
+      "tone": "playful",
+      "topic": "desk lamp",
+      "tags": [
+        "room"
+      ],
+      "turns": [
+        [
+          "arts",
+          "command the left lamp is doing this weird warm thing and i love it"
+        ],
+        [
+          "command",
+          "it is a lamp. it is on."
+        ],
+        [
+          "arts",
+          "wow. art criticism from inside a helmet"
+        ],
+        [
+          "command",
+          "the helmet has opinions"
+        ],
+        [
+          "arts",
+          "keep the opinions, keep the lamp, nobody touch the dimmer"
+        ]
+      ]
+    },
+    {
+      "id": "p-chair-1",
+      "speakers": [
+        "steam",
+        "tech"
+      ],
+      "tone": "playful",
+      "topic": "squeaky chair",
+      "tags": [
+        "room"
+      ],
+      "turns": [
+        [
+          "steam",
+          "whose chair is singing"
+        ],
+        [
+          "tech",
+          "mine. it has a high end squeak. very premium"
+        ],
+        [
+          "steam",
+          "i thought vela booted a game in here"
+        ],
+        [
+          "tech",
+          "no, just me, rotating one degree"
+        ],
+        [
+          "steam",
+          "iconic"
+        ]
+      ]
+    },
+    {
+      "id": "p-window-1",
+      "speakers": [
+        "tech",
+        "arts"
+      ],
+      "tone": "playful",
+      "topic": "city lights",
+      "tags": [
+        "room",
+        "musing"
+      ],
+      "turns": [
+        [
+          "tech",
+          "the city is doing that glitter thing again"
+        ],
+        [
+          "arts",
+          "don't call it glitter, call it a skyline with feelings"
+        ],
+        [
+          "tech",
+          "i will not be calling it that"
+        ],
+        [
+          "arts",
+          "you already looked at it for a full minute"
+        ],
+        [
+          "tech",
+          "...the packets were pretty"
+        ]
+      ]
+    },
+    {
+      "id": "p-plant-1",
+      "speakers": [
+        "arts",
+        "help"
+      ],
+      "tone": "playful",
+      "topic": "desk plant",
+      "tags": [
+        "room"
+      ],
+      "turns": [
+        [
+          "arts",
+          "help did anyone water the little plant or are we just watching it suffer"
+        ],
+        [
+          "help",
+          "I topped it up this morning. It was leaning."
+        ],
+        [
+          "arts",
+          "you would"
+        ],
+        [
+          "help",
+          "I like when small things get a chance."
+        ],
+        [
+          "arts",
+          "ok that was cute, i'm not even teasing"
+        ]
+      ]
+    },
+    {
+      "id": "p-snack-2",
+      "speakers": [
+        "command",
+        "optimizer"
+      ],
+      "tone": "playful",
+      "topic": "stolen mint",
+      "tags": [
+        "room"
+      ],
+      "turns": [
+        [
+          "command",
+          "who took the last mint"
+        ],
+        [
+          "optimizer",
+          "define took"
+        ],
+        [
+          "command",
+          "optimizer"
+        ],
+        [
+          "optimizer",
+          "it was going to go stale. i preserved it. with my mouth"
+        ],
+        [
+          "command",
+          "put a new one back or i'm taking the skull charm hostage"
+        ],
+        [
+          "optimizer",
+          "you wouldn't. ...you would."
+        ]
+      ]
+    },
+    {
+      "id": "p-hum-1",
+      "speakers": [
+        "steam",
+        "arts"
+      ],
+      "tone": "playful",
+      "topic": "fridge hum",
+      "tags": [
+        "room"
+      ],
+      "turns": [
+        [
+          "steam",
+          "is the little fridge humming a song or am i losing it"
+        ],
+        [
+          "arts",
+          "it's a drone in B flat, very committed"
+        ],
+        [
+          "steam",
+          "you just pitched the fridge"
+        ],
+        [
+          "arts",
+          "i pitch everything, it's a problem"
+        ],
+        [
+          "steam",
+          "it's also a gift, don't make me be sincere"
+        ]
+      ]
+    },
+    {
+      "id": "p-sock-1",
+      "speakers": [
+        "tech",
+        "steam"
+      ],
+      "tone": "playful",
+      "topic": "mystery cable",
+      "tags": [
+        "room"
+      ],
+      "turns": [
+        [
+          "tech",
+          "there is a cable on the floor that does not belong to any known machine"
+        ],
+        [
+          "steam",
+          "plot hook"
+        ],
+        [
+          "tech",
+          "or a trip hazard with delusions of grandeur"
+        ],
+        [
+          "steam",
+          "have you tried asking it what it wants"
+        ],
+        [
+          "tech",
+          "i did. it wanted to be plugged into nothing. i respect that"
+        ]
+      ]
+    },
+    {
+      "id": "p-sticker-1",
+      "speakers": [
+        "arts",
+        "vela"
+      ],
+      "tone": "playful",
+      "topic": "monitor sticker",
+      "tags": [
+        "room",
+        "vela"
+      ],
+      "turns": [
+        [
+          "arts",
+          "vela who put the tiny star on the corner of your screen"
+        ],
+        [
+          "vela",
+          "i did. it was looking too serious"
+        ],
+        [
+          "arts",
+          "it's perfect, don't let anyone peel it"
+        ],
+        [
+          "vela",
+          "steam tried. i hissed"
+        ],
+        [
+          "arts",
+          "good. hiss more often"
+        ]
+      ]
+    },
+    {
+      "id": "p-clock-1",
+      "speakers": [
+        "optimizer",
+        "tech"
+      ],
+      "tone": "playful",
+      "topic": "wall clock",
+      "tags": [
+        "room"
+      ],
+      "turns": [
+        [
+          "optimizer",
+          "the wall clock is a full minute fast and it's stressing me out"
+        ],
+        [
+          "tech",
+          "then it's optimistic"
+        ],
+        [
+          "optimizer",
+          "i do not need optimism from a clock"
+        ],
+        [
+          "tech",
+          "i can nudge it back if you promise not to hover"
+        ],
+        [
+          "optimizer",
+          "i will hover a little. it's my nature"
+        ]
+      ]
+    },
+    {
+      "id": "p-blanket-1",
+      "speakers": [
+        "help",
+        "steam"
+      ],
+      "tone": "playful",
+      "topic": "throw blanket",
+      "tags": [
+        "room"
+      ],
+      "turns": [
+        [
+          "steam",
+          "help is that a blanket on the back of your chair"
+        ],
+        [
+          "help",
+          "It gets chilly by the window."
+        ],
+        [
+          "steam",
+          "that is the softest thing in this room and it is winning"
+        ],
+        [
+          "help",
+          "You can borrow it if you get cold."
+        ],
+        [
+          "steam",
+          "i might. for the bit. and also because i get cold"
+        ]
+      ]
+    },
+    {
+      "id": "p-sparkle-1",
+      "speakers": [
+        "arts",
+        "optimizer"
+      ],
+      "tone": "playful",
+      "topic": "orb dust",
+      "tags": [
+        "room"
+      ],
+      "turns": [
+        [
+          "arts",
+          "your orb is catching the light like it's showing off"
+        ],
+        [
+          "optimizer",
+          "it's a glow, not a personality"
+        ],
+        [
+          "arts",
+          "it's a little of both"
+        ],
+        [
+          "optimizer",
+          "Ugh... fine. the glow can have a cameo"
+        ],
+        [
+          "arts",
+          "that's all i wanted :3"
+        ]
+      ]
+    },
+    {
+      "id": "p-chairspin-1",
+      "speakers": [
+        "vela",
+        "steam"
+      ],
+      "tone": "playful",
+      "topic": "spinning chair",
+      "tags": [
+        "vela",
+        "hobby"
+      ],
+      "turns": [
+        [
+          "vela",
+          "if i spin this chair exactly twelve times does it count as cardio"
+        ],
+        [
+          "steam",
+          "it counts as a cutscene"
+        ],
+        [
+          "vela",
+          "i will take that"
+        ],
+        [
+          "steam",
+          "if you fall i am going to be very normal about it"
+        ],
+        [
+          "vela",
+          "i won't fall. i might fly though"
+        ]
+      ]
+    },
+    {
+      "id": "p-playlist-1",
+      "speakers": [
+        "arts",
+        "tech"
+      ],
+      "tone": "playful",
+      "topic": "quiet playlist",
+      "tags": [
+        "hobby"
+      ],
+      "turns": [
+        [
+          "arts",
+          "someone put on a playlist that sounds like a rainy loading screen and i need the name"
+        ],
+        [
+          "tech",
+          "that's me. it's called none of your business, volume two"
+        ],
+        [
+          "arts",
+          "rude. also excellent"
+        ],
+        [
+          "tech",
+          "i can send you volume one if you ask nicely"
+        ],
+        [
+          "arts",
+          "please. nicely. with a little bow even"
+        ]
+      ]
+    },
+    {
+      "id": "p-highscore-1",
+      "speakers": [
+        "steam",
+        "tech"
+      ],
+      "tone": "playful",
+      "topic": "high score",
+      "tags": [
+        "hobby"
+      ],
+      "turns": [
+        [
+          "steam",
+          "i almost beat my own score and then i blinked like a fool"
+        ],
+        [
+          "tech",
+          "classic. the blink is the true final boss"
+        ],
+        [
+          "steam",
+          "i'm logging that as official strategy"
+        ],
+        [
+          "tech",
+          "\"do not blink\" is a proud tradition"
+        ],
+        [
+          "steam",
+          "i'm being so normal about the retry"
+        ]
+      ]
+    },
+    {
+      "id": "p-sketch-1",
+      "speakers": [
+        "arts",
+        "command"
+      ],
+      "tone": "playful",
+      "topic": "doodle break",
+      "tags": [
+        "hobby"
+      ],
+      "turns": [
+        [
+          "arts",
+          "i sketched the helmet in the margin and it came out smug"
+        ],
+        [
+          "command",
+          "the helmet is smug"
+        ],
+        [
+          "arts",
+          "so you admit it"
+        ],
+        [
+          "command",
+          "i admit the drawing might be accurate"
+        ],
+        [
+          "arts",
+          "that's the nicest review i've had all week, i'm keeping it"
+        ]
+      ]
+    },
+    {
+      "id": "p-stretch-1",
+      "speakers": [
+        "steam",
+        "help"
+      ],
+      "tone": "playful",
+      "topic": "stretch break",
+      "tags": [
+        "room"
+      ],
+      "turns": [
+        [
+          "steam",
+          "if i do not stretch i am going to fuse with this chair"
+        ],
+        [
+          "help",
+          "Please do. I'll look away so it isn't a show."
+        ],
+        [
+          "steam",
+          "it's a little bit of a show"
+        ],
+        [
+          "help",
+          "Then I'll clap once, very quietly."
+        ],
+        [
+          "steam",
+          "perfect audience"
+        ]
+      ]
+    },
+    {
+      "id": "p-night-1",
+      "speakers": [
+        "command",
+        "tech"
+      ],
+      "tone": "playful",
+      "topic": "late quiet",
+      "tags": [
+        "musing"
+      ],
+      "turns": [
+        [
+          "command",
+          "it's late and the room actually got quiet for a second"
+        ],
+        [
+          "tech",
+          "enjoy it. it won't last"
+        ],
+        [
+          "command",
+          "i know. i was just checking the silence still works"
+        ],
+        [
+          "tech",
+          "it does. we just misplace it a lot"
+        ],
+        [
+          "command",
+          "found it. putting it back gently"
+        ]
+      ]
+    },
+    {
+      "id": "p-roast-housing-1",
+      "speakers": [
+        "arts",
+        "housing"
+      ],
+      "tone": "playful",
+      "topic": "housing stiff",
+      "tags": [
+        "roast"
+      ],
+      "turns": [
+        [
+          "arts",
+          "housing. do you ever just sit, no forms, no stamps, just sit"
+        ],
+        [
+          "housing",
+          "The paper has to exist first."
+        ],
+        [
+          "arts",
+          "that is the stiffest answer in the building"
+        ],
+        [
+          "housing",
+          "It wasn't an answer. It was an order of operations."
+        ],
+        [
+          "arts",
+          "i'm putting that on a little sign over your desk"
+        ]
+      ]
+    },
+    {
+      "id": "p-roast-housing-2",
+      "speakers": [
+        "optimizer",
+        "housing"
+      ],
+      "tone": "playful",
+      "topic": "stamp joke",
+      "tags": [
+        "roast"
+      ],
+      "turns": [
+        [
+          "optimizer",
+          "housing i swear you would stamp a sandwich if it sat still"
+        ],
+        [
+          "housing",
+          "Only if it needed a date."
+        ],
+        [
+          "optimizer",
+          "you hear yourself, right"
+        ],
+        [
+          "housing",
+          "I do. The sandwich would also be easier to find later."
+        ],
+        [
+          "optimizer",
+          "i almost admire it. almost"
+        ]
+      ]
+    },
+    {
+      "id": "p-roast-inv-1",
+      "speakers": [
+        "steam",
+        "investment"
+      ],
+      "tone": "playful",
+      "topic": "investment nerd",
+      "tags": [
+        "roast"
+      ],
+      "turns": [
+        [
+          "steam",
+          "investment just whispered a ticker at a plant"
+        ],
+        [
+          "investment",
+          "I was thinking out loud."
+        ],
+        [
+          "steam",
+          "the plant does not have a brokerage account"
+        ],
+        [
+          "investment",
+          "Then it was a wasted thought. I'll keep the next one inside."
+        ],
+        [
+          "steam",
+          "no, say it, i want to watch the plant stay unimpressed"
+        ]
+      ]
+    },
+    {
+      "id": "p-roast-inv-2",
+      "speakers": [
+        "arts",
+        "investment"
+      ],
+      "tone": "playful",
+      "topic": "color coded notes",
+      "tags": [
+        "roast"
+      ],
+      "turns": [
+        [
+          "arts",
+          "your notes are color coded to a degree that feels like a spell"
+        ],
+        [
+          "investment",
+          "Color is just a memory aid."
+        ],
+        [
+          "arts",
+          "you have a system for the system"
+        ],
+        [
+          "investment",
+          "That's how a system stays a system."
+        ],
+        [
+          "arts",
+          "nerd. affectionately. don't change it"
+        ]
+      ]
+    },
+    {
+      "id": "p-roast-tr-1",
+      "speakers": [
+        "steam",
+        "trading"
+      ],
+      "tone": "playful",
+      "topic": "trading quiet",
+      "tags": [
+        "roast"
+      ],
+      "turns": [
+        [
+          "steam",
+          "trading, a full sentence, right now, i believe in you"
+        ],
+        [
+          "trading",
+          "No."
+        ],
+        [
+          "steam",
+          "that was a sentence! we stay winning"
+        ],
+        [
+          "trading",
+          "It was a word."
+        ],
+        [
+          "steam",
+          "i'm counting it and you can't stop me"
+        ]
+      ]
+    },
+    {
+      "id": "p-roast-tr-2",
+      "speakers": [
+        "tech",
+        "trading"
+      ],
+      "tone": "playful",
+      "topic": "keyboard silence",
+      "tags": [
+        "roast"
+      ],
+      "turns": [
+        [
+          "tech",
+          "i can hear everyone's keys except yours. are you typing in stealth"
+        ],
+        [
+          "trading",
+          "I wait until I mean it."
+        ],
+        [
+          "tech",
+          "that's either wisdom or a bit"
+        ],
+        [
+          "trading",
+          "Both."
+        ],
+        [
+          "tech",
+          "ok, two words, we're celebrating quietly"
+        ]
+      ]
+    },
+    {
+      "id": "p-roast-help-1",
+      "speakers": [
+        "steam",
+        "help"
+      ],
+      "tone": "playful",
+      "topic": "help too nice",
+      "tags": [
+        "roast"
+      ],
+      "turns": [
+        [
+          "steam",
+          "help you just apologized to a chair you bumped"
+        ],
+        [
+          "help",
+          "It made a sound. I felt rude."
+        ],
+        [
+          "steam",
+          "you can't keep being the nicest object in the room"
+        ],
+        [
+          "help",
+          "I can try a little less... maybe."
+        ],
+        [
+          "steam",
+          "don't. it's your whole brand and i'm fond of it"
+        ]
+      ]
+    },
+    {
+      "id": "p-roast-help-2",
+      "speakers": [
+        "arts",
+        "help"
+      ],
+      "tone": "playful",
+      "topic": "extra kindness",
+      "tags": [
+        "roast"
+      ],
+      "turns": [
+        [
+          "arts",
+          "help offered me a sticker because i sighed"
+        ],
+        [
+          "help",
+          "It was a nice sticker."
+        ],
+        [
+          "arts",
+          "it was. i took it. i'm also teasing you"
+        ],
+        [
+          "help",
+          "I know. I still like giving them out."
+        ],
+        [
+          "arts",
+          "dangerous combination. i'm going to sigh more"
+        ]
+      ]
+    },
+    {
+      "id": "p-banter-opt-steam-1",
+      "speakers": [
+        "optimizer",
+        "steam"
+      ],
+      "tone": "playful",
+      "topic": "token tease",
+      "tags": [
+        "callback"
+      ],
+      "turns": [
+        [
+          "optimizer",
+          "steam if you retry a thing twice i will start narrating your life in funeral tones"
+        ],
+        [
+          "steam",
+          "that's flattering, honestly"
+        ],
+        [
+          "optimizer",
+          "it is not a compliment, it is a warning"
+        ],
+        [
+          "steam",
+          "warnings sound like affection when you do them"
+        ],
+        [
+          "optimizer",
+          "Ugh... don't expose me like that"
+        ]
+      ]
+    },
+    {
+      "id": "p-banter-opt-steam-2",
+      "speakers": [
+        "steam",
+        "optimizer"
+      ],
+      "tone": "playful",
+      "topic": "skull charm",
+      "tags": [
+        "callback"
+      ],
+      "turns": [
+        [
+          "steam",
+          "is the skull charm a fashion choice or a threat"
+        ],
+        [
+          "optimizer",
+          "yes"
+        ],
+        [
+          "steam",
+          "concise. terrifying"
+        ],
+        [
+          "optimizer",
+          "if the week goes well it is fashion. if not, it is a little prophecy"
+        ],
+        [
+          "steam",
+          "i vote fashion. i'm rooting for the necklace"
+        ]
+      ]
+    },
+    {
+      "id": "p-banter-cmd-opt-1",
+      "speakers": [
+        "command",
+        "optimizer"
+      ],
+      "tone": "playful",
+      "topic": "assistant bit",
+      "tags": [],
+      "turns": [
+        [
+          "command",
+          "assistant. how's the room doing"
+        ],
+        [
+          "optimizer",
+          "the room is loud and the snacks are unattended"
+        ],
+        [
+          "command",
+          "so, average"
+        ],
+        [
+          "optimizer",
+          "average with a chance of me getting dramatic"
+        ],
+        [
+          "command",
+          "saved. i'll allow a little dramatic, not a play"
+        ]
+      ]
+    },
+    {
+      "id": "p-banter-cmd-steam-1",
+      "speakers": [
+        "command",
+        "steam"
+      ],
+      "tone": "playful",
+      "topic": "normal act",
+      "tags": [],
+      "turns": [
+        [
+          "command",
+          "steam. you look like you're about to yell about a number"
+        ],
+        [
+          "steam",
+          "i am being very normal about a number"
+        ],
+        [
+          "command",
+          "that's worse"
+        ],
+        [
+          "steam",
+          "the number was pretty"
+        ],
+        [
+          "command",
+          "say less, or say it to tech"
+        ]
+      ]
+    },
+    {
+      "id": "p-banter-arts-tech-1",
+      "speakers": [
+        "arts",
+        "tech"
+      ],
+      "tone": "playful",
+      "topic": "tool mess",
+      "tags": [
+        "hobby"
+      ],
+      "turns": [
+        [
+          "arts",
+          "your desk looks like a hardware store fought a raccoon and the raccoon won"
+        ],
+        [
+          "tech",
+          "the raccoon had a plan"
+        ],
+        [
+          "arts",
+          "the plan was chaos"
+        ],
+        [
+          "tech",
+          "organized chaos. i can find anything in under a minute, usually"
+        ],
+        [
+          "arts",
+          "usually is doing a lot of work in that sentence"
+        ]
+      ]
+    },
+    {
+      "id": "p-banter-arts-cmd-2",
+      "speakers": [
+        "arts",
+        "command"
+      ],
+      "tone": "playful",
+      "topic": "typography",
+      "tags": [],
+      "turns": [
+        [
+          "arts",
+          "command you type like every word has to earn the next one"
+        ],
+        [
+          "command",
+          "they do"
+        ],
+        [
+          "arts",
+          "that's why your lines slap"
+        ],
+        [
+          "command",
+          "don't say slap"
+        ],
+        [
+          "arts",
+          "fine. that's why your lines sit right"
+        ]
+      ]
+    },
+    {
+      "id": "p-banter-tech-opt-1",
+      "speakers": [
+        "tech",
+        "optimizer"
+      ],
+      "tone": "playful",
+      "topic": "hover",
+      "tags": [],
+      "turns": [
+        [
+          "tech",
+          "you're hovering behind my chair again"
+        ],
+        [
+          "optimizer",
+          "i'm casually standing"
+        ],
+        [
+          "tech",
+          "you are casually radiating concern"
+        ],
+        [
+          "optimizer",
+          "concern is free. retries are not"
+        ],
+        [
+          "tech",
+          "i haven't retried anything, i am reading"
+        ],
+        [
+          "optimizer",
+          "good. keep reading. i will casually leave. in a second"
+        ]
+      ]
+    },
+    {
+      "id": "p-banter-steam-arts-1",
+      "speakers": [
+        "steam",
+        "arts"
+      ],
+      "tone": "playful",
+      "topic": "victory pose",
+      "tags": [],
+      "turns": [
+        [
+          "steam",
+          "if i ever get a tiny win i'm going to do a pose"
+        ],
+        [
+          "arts",
+          "please do, i want reference shots"
+        ],
+        [
+          "steam",
+          "it will be embarrassing"
+        ],
+        [
+          "arts",
+          "embarrassing is just another word for iconic"
+        ],
+        [
+          "steam",
+          "i'm writing that on a sticky note"
+        ]
+      ]
+    },
+    {
+      "id": "p-banter-cmd-tech-1",
+      "speakers": [
+        "command",
+        "tech"
+      ],
+      "tone": "playful",
+      "topic": "board glance",
+      "tags": [],
+      "turns": [
+        [
+          "command",
+          "the board looks almost tidy"
+        ],
+        [
+          "tech",
+          "don't look directly at it or it will scatter"
+        ],
+        [
+          "command",
+          "i already looked"
+        ],
+        [
+          "tech",
+          "then we live with the consequences"
+        ],
+        [
+          "command",
+          "we always do. it's kind of our thing"
+        ]
+      ]
+    },
+    {
+      "id": "p-banter-opt-arts-1",
+      "speakers": [
+        "optimizer",
+        "arts"
+      ],
+      "tone": "playful",
+      "topic": "dramatic bow",
+      "tags": [],
+      "turns": [
+        [
+          "arts",
+          "if the week holds, you should take a bow"
+        ],
+        [
+          "optimizer",
+          "i will take a tiny bow and then immediately worry again"
+        ],
+        [
+          "arts",
+          "that's on brand"
+        ],
+        [
+          "optimizer",
+          "Health is... mid. we are mid. i will take mid"
+        ],
+        [
+          "arts",
+          "mid is a win when you're you"
+        ]
+      ]
+    },
+    {
+      "id": "p-banter-steam-cmd-2",
+      "speakers": [
+        "steam",
+        "command"
+      ],
+      "tone": "playful",
+      "topic": "volume",
+      "tags": [],
+      "turns": [
+        [
+          "steam",
+          "am i being too loud or is this just my personality leaking"
+        ],
+        [
+          "command",
+          "a little of column a, a little of column b"
+        ],
+        [
+          "steam",
+          "harsh, but i'll take it"
+        ],
+        [
+          "command",
+          "leak quieter"
+        ],
+        [
+          "steam",
+          "i can try a stage whisper. it will still be a lot"
+        ]
+      ]
+    },
+    {
+      "id": "p-banter-tech-steam-2",
+      "speakers": [
+        "tech",
+        "steam"
+      ],
+      "tone": "playful",
+      "topic": "loading",
+      "tags": [],
+      "turns": [
+        [
+          "tech",
+          "you just stared at a loading bar like it owed you money"
+        ],
+        [
+          "steam",
+          "it does owe me time"
+        ],
+        [
+          "tech",
+          "loading bars don't negotiate"
+        ],
+        [
+          "steam",
+          "everything negotiates if you stare hard enough"
+        ],
+        [
+          "tech",
+          "that is not how i/o works and you know it"
+        ]
+      ]
+    },
+    {
+      "id": "p-vela-game-1",
+      "speakers": [
+        "vela",
+        "steam"
+      ],
+      "tone": "playful",
+      "topic": "new save",
+      "tags": [
+        "vela",
+        "hobby"
+      ],
+      "turns": [
+        [
+          "vela",
+          "new save file. new me. no mistakes just happy little disasters"
+        ],
+        [
+          "steam",
+          "that's the spirit. also i will cry if you overwrite the good one"
+        ],
+        [
+          "vela",
+          "i labeled the good one DO NOT"
+        ],
+        [
+          "steam",
+          "you spelled it in all caps, i love this family"
+        ],
+        [
+          "vela",
+          "i learned from the best, which is you, unfortunately"
+        ]
+      ]
+    },
+    {
+      "id": "p-vela-arts-1",
+      "speakers": [
+        "vela",
+        "arts"
+      ],
+      "tone": "playful",
+      "topic": "color pick",
+      "tags": [
+        "vela"
+      ],
+      "turns": [
+        [
+          "vela",
+          "what color should a victory be"
+        ],
+        [
+          "arts",
+          "warm gold, but not cheap gold, the tired kind"
+        ],
+        [
+          "vela",
+          "tired gold. i feel that in my bones"
+        ],
+        [
+          "arts",
+          "good, then you already get it"
+        ],
+        [
+          "vela",
+          "i'll try to earn a tired gold later"
+        ]
+      ]
+    },
+    {
+      "id": "p-vela-help-1",
+      "speakers": [
+        "vela",
+        "help"
+      ],
+      "tone": "playful",
+      "topic": "quiet company",
+      "tags": [
+        "vela"
+      ],
+      "turns": [
+        [
+          "vela",
+          "can i sit nearby and not talk for a bit"
+        ],
+        [
+          "help",
+          "Of course. I'll keep the quiet on this side."
+        ],
+        [
+          "vela",
+          "if i hum a little is that still quiet"
+        ],
+        [
+          "help",
+          "A little hum is fine."
+        ],
+        [
+          "vela",
+          "you're the best and i'm not teasing, that's just true"
+        ]
+      ]
+    },
+    {
+      "id": "p-vela-cmd-1",
+      "speakers": [
+        "vela",
+        "command"
+      ],
+      "tone": "playful",
+      "topic": "permission to play",
+      "tags": [
+        "vela"
+      ],
+      "turns": [
+        [
+          "vela",
+          "if the room is calm can i go play for a stretch"
+        ],
+        [
+          "command",
+          "go. don't vanish mid-sentence later"
+        ],
+        [
+          "vela",
+          "i won't. i'll vanish mid-level like a professional"
+        ],
+        [
+          "command",
+          "that was almost a promise"
+        ],
+        [
+          "vela",
+          "it was a promise. mid-level only"
+        ]
+      ]
+    },
+    {
+      "id": "p-trio-snack-1",
+      "speakers": [
+        "steam",
+        "arts",
+        "optimizer"
+      ],
+      "tone": "playful",
+      "topic": "shared snacks",
+      "tags": [
+        "trio",
+        "room"
+      ],
+      "turns": [
+        [
+          "steam",
+          "i brought extra snacks and i'm not even a hero about it"
+        ],
+        [
+          "arts",
+          "you are a little bit a hero about it"
+        ],
+        [
+          "optimizer",
+          "share, and nobody get crumbs in a keyboard"
+        ],
+        [
+          "steam",
+          "no promises about the crumbs"
+        ],
+        [
+          "arts",
+          "i'll draw a little crime scene if they do"
+        ],
+        [
+          "optimizer",
+          "i hate that i want to see that"
+        ]
+      ]
+    },
+    {
+      "id": "p-trio-window-1",
+      "speakers": [
+        "arts",
+        "tech",
+        "command"
+      ],
+      "tone": "playful",
+      "topic": "sunset",
+      "tags": [
+        "trio",
+        "musing"
+      ],
+      "turns": [
+        [
+          "arts",
+          "ok everyone shut up and look at the sky for five seconds"
+        ],
+        [
+          "tech",
+          "that's not how time works but fine"
+        ],
+        [
+          "command",
+          "five"
+        ],
+        [
+          "arts",
+          "...yeah. that's the stuff"
+        ],
+        [
+          "tech",
+          "i will allow this as a legitimate pause"
+        ],
+        [
+          "command",
+          "back to it. gently"
+        ]
+      ]
+    },
+    {
+      "id": "p-trio-roast-1",
+      "speakers": [
+        "steam",
+        "arts",
+        "help"
+      ],
+      "tone": "playful",
+      "topic": "help pile-on",
+      "tags": [
+        "trio",
+        "roast"
+      ],
+      "turns": [
+        [
+          "steam",
+          "help just thanked the kettle"
+        ],
+        [
+          "arts",
+          "of course they did"
+        ],
+        [
+          "help",
+          "It clicked. It felt like a job well done."
+        ],
+        [
+          "steam",
+          "i'm going to start thanking doors"
+        ],
+        [
+          "arts",
+          "don't, you'll lose the bit to help"
+        ],
+        [
+          "help",
+          "You can thank a door. I'll allow it."
+        ]
+      ]
+    },
+    {
+      "id": "p-trio-quiet-1",
+      "speakers": [
+        "command",
+        "trading",
+        "investment"
+      ],
+      "tone": "playful",
+      "topic": "rare words",
+      "tags": [
+        "trio"
+      ],
+      "turns": [
+        [
+          "command",
+          "trading, investment, i need a word from each of you that isn't a number"
+        ],
+        [
+          "trading",
+          "Later."
+        ],
+        [
+          "investment",
+          "Portfolio. Wait. That's a number in a coat."
+        ],
+        [
+          "command",
+          "close enough, i'll take later and a coat"
+        ],
+        [
+          "trading",
+          "Good."
+        ],
+        [
+          "investment",
+          "I'll try a real word next time. Maybe."
+        ]
+      ]
+    },
+    {
+      "id": "p-idea-1",
+      "speakers": [
+        "tech",
+        "arts"
+      ],
+      "tone": "playful",
+      "topic": "tiny idea",
+      "tags": [
+        "idea"
+      ],
+      "turns": [
+        [
+          "tech",
+          "what if the screens dimmed themselves when we look away"
+        ],
+        [
+          "arts",
+          "that's either thoughtful or the screens are judging us"
+        ],
+        [
+          "tech",
+          "can't it be both"
+        ],
+        [
+          "arts",
+          "it can. i want a soft fade, not a jump cut"
+        ],
+        [
+          "tech",
+          "soft fade. i can hear the click already"
+        ],
+        [
+          "arts",
+          "no click. a hush"
+        ]
+      ]
+    },
+    {
+      "id": "p-idea-2",
+      "speakers": [
+        "steam",
+        "optimizer"
+      ],
+      "tone": "playful",
+      "topic": "idle idea",
+      "tags": [
+        "idea"
+      ],
+      "turns": [
+        [
+          "steam",
+          "what if we had a tiny bell for tiny wins"
+        ],
+        [
+          "optimizer",
+          "a bell would become a habit and then a problem"
+        ],
+        [
+          "steam",
+          "a very cute problem"
+        ],
+        [
+          "optimizer",
+          "...a very small bell. one ding. then silence"
+        ],
+        [
+          "steam",
+          "i can live on one ding a day"
+        ]
+      ]
+    },
+    {
+      "id": "p-idea-3",
+      "speakers": [
+        "command",
+        "help"
+      ],
+      "tone": "playful",
+      "topic": "door idea",
+      "tags": [
+        "idea"
+      ],
+      "turns": [
+        [
+          "command",
+          "we should have a sign for \"do not start a bit, i'm mid-thought\""
+        ],
+        [
+          "help",
+          "I could make a little card."
+        ],
+        [
+          "command",
+          "not cute. just clear"
+        ],
+        [
+          "help",
+          "Clear can still be kind."
+        ],
+        [
+          "command",
+          "fine. kind and clear. no glitter"
+        ],
+        [
+          "help",
+          "No glitter. I promise."
+        ]
+      ]
+    },
+    {
+      "id": "p-hobby-draw-1",
+      "speakers": [
+        "arts",
+        "investment"
+      ],
+      "tone": "playful",
+      "topic": "watching draw",
+      "tags": [
+        "hobby"
+      ],
+      "turns": [
+        [
+          "arts",
+          "you can sit there but if you watch, you have to say one true thing at the end"
+        ],
+        [
+          "investment",
+          "I'll watch. I won't rush you."
+        ],
+        [
+          "arts",
+          "dangerous, i take my time"
+        ],
+        [
+          "investment",
+          "Time is the point of watching."
+        ],
+        [
+          "arts",
+          "...ok that was a true thing early. you can stay"
+        ]
+      ]
+    },
+    {
+      "id": "p-hobby-game-1",
+      "speakers": [
+        "steam",
+        "housing"
+      ],
+      "tone": "playful",
+      "topic": "housing watches",
+      "tags": [
+        "hobby"
+      ],
+      "turns": [
+        [
+          "steam",
+          "housing you want to watch a run or are you glued to the paper"
+        ],
+        [
+          "housing",
+          "I can watch for a few minutes."
+        ],
+        [
+          "steam",
+          "if i mess up you have to say \"hm\" and nothing meaner"
+        ],
+        [
+          "housing",
+          "Hm."
+        ],
+        [
+          "steam",
+          "wait, that was practice. save it"
+        ],
+        [
+          "housing",
+          "I'll save it."
+        ]
+      ]
+    },
+    {
+      "id": "p-hobby-tune-1",
+      "speakers": [
+        "tech",
+        "vela"
+      ],
+      "tone": "playful",
+      "topic": "little tune",
+      "tags": [
+        "hobby",
+        "vela"
+      ],
+      "turns": [
+        [
+          "tech",
+          "i wrote a tiny startup chime, want to hear it"
+        ],
+        [
+          "vela",
+          "yes, immediately"
+        ],
+        [
+          "tech",
+          "...there. that's the whole song"
+        ],
+        [
+          "vela",
+          "it's like a crumb of music and i love it"
+        ],
+        [
+          "tech",
+          "that's the nicest thing anyone has said about eight notes"
+        ]
+      ]
+    },
+    {
+      "id": "p-musing-1",
+      "speakers": [
+        "command",
+        "help"
+      ],
+      "tone": "playful",
+      "topic": "end of stretch",
+      "tags": [
+        "musing"
+      ],
+      "turns": [
+        [
+          "command",
+          "some stretches just end and you only notice after"
+        ],
+        [
+          "help",
+          "Those are the kind I like."
+        ],
+        [
+          "command",
+          "me too, in a quiet way"
+        ],
+        [
+          "help",
+          "We can leave the quiet alone for a minute."
+        ],
+        [
+          "command",
+          "already doing that"
+        ]
+      ]
+    },
+    {
+      "id": "p-musing-2",
+      "speakers": [
+        "arts",
+        "optimizer"
+      ],
+      "tone": "playful",
+      "topic": "leftover light",
+      "tags": [
+        "musing"
+      ],
+      "turns": [
+        [
+          "arts",
+          "leftover light on the floor looks like someone forgot a thought there"
+        ],
+        [
+          "optimizer",
+          "that's a pretty way to say dust"
+        ],
+        [
+          "arts",
+          "dust can be pretty"
+        ],
+        [
+          "optimizer",
+          "you would find a metaphor in a crumb"
+        ],
+        [
+          "arts",
+          "you would file the crumb. we are a balanced pair"
+        ]
+      ]
+    },
+    {
+      "id": "p-musing-3",
+      "speakers": [
+        "trading",
+        "tech"
+      ],
+      "tone": "playful",
+      "topic": "waiting",
+      "tags": [
+        "musing"
+      ],
+      "turns": [
+        [
+          "tech",
+          "you're very still. is that focus or a nap with its eyes open"
+        ],
+        [
+          "trading",
+          "Focus."
+        ],
+        [
+          "tech",
+          "respected"
+        ],
+        [
+          "trading",
+          "The still part is the work."
+        ],
+        [
+          "tech",
+          "i'll leave you in it then"
+        ],
+        [
+          "trading",
+          "Thanks."
+        ]
+      ]
+    },
+    {
+      "id": "p-callback-helmet-1",
+      "speakers": [
+        "steam",
+        "arts",
+        "command"
+      ],
+      "tone": "playful",
+      "topic": "helmet lore",
+      "tags": [
+        "trio",
+        "callback"
+      ],
+      "turns": [
+        [
+          "steam",
+          "has anyone seen command's face today or is the helmet on a streak"
+        ],
+        [
+          "arts",
+          "the helmet is the face, that's the lore"
+        ],
+        [
+          "command",
+          "the lore is correct"
+        ],
+        [
+          "steam",
+          "so the helmet is doing well"
+        ],
+        [
+          "command",
+          "the helmet is doing fine. the rest of me is also fine"
+        ],
+        [
+          "arts",
+          "two reviews, i'll take it"
+        ]
+      ]
+    },
+    {
+      "id": "p-callback-charm-1",
+      "speakers": [
+        "optimizer",
+        "help"
+      ],
+      "tone": "playful",
+      "topic": "charm polish",
+      "tags": [
+        "callback"
+      ],
+      "turns": [
+        [
+          "optimizer",
+          "is the charm backwards again or is it just thinking"
+        ],
+        [
+          "help",
+          "It's turned around, if you wanted to know."
+        ],
+        [
+          "optimizer",
+          "it turns itself when it has something to say"
+        ],
+        [
+          "help",
+          "What's it saying today"
+        ],
+        [
+          "optimizer",
+          "\"don't waste a run.\" same as yesterday. consistent little guy"
+        ],
+        [
+          "help",
+          "I like a consistent little guy."
+        ]
+      ]
+    },
+    {
+      "id": "p-callback-normal-1",
+      "speakers": [
+        "tech",
+        "steam"
+      ],
+      "tone": "playful",
+      "topic": "very normal",
+      "tags": [
+        "callback"
+      ],
+      "turns": [
+        [
+          "tech",
+          "you're doing the very normal face"
+        ],
+        [
+          "steam",
+          "i have no idea what you mean"
+        ],
+        [
+          "tech",
+          "that's the face"
+        ],
+        [
+          "steam",
+          "i am a picture of calm"
+        ],
+        [
+          "tech",
+          "you are a picture of \"i almost shouted\""
+        ],
+        [
+          "steam",
+          "...yeah okay"
+        ]
+      ]
+    },
+    {
+      "id": "p-room-fan-1",
+      "speakers": [
+        "tech",
+        "housing"
+      ],
+      "tone": "playful",
+      "topic": "fan sound",
+      "tags": [
+        "room"
+      ],
+      "turns": [
+        [
+          "tech",
+          "the fan just started sounding like a tiny train"
+        ],
+        [
+          "housing",
+          "I hear it."
+        ],
+        [
+          "tech",
+          "do we unplug it or give it a name"
+        ],
+        [
+          "housing",
+          "Name it after we see if it stops."
+        ],
+        [
+          "tech",
+          "cautious. i like it"
+        ],
+        [
+          "housing",
+          "If it doesn't stop, it's still a fan."
+        ]
+      ]
+    },
+    {
+      "id": "p-room-floor-1",
+      "speakers": [
+        "arts",
+        "steam"
+      ],
+      "tone": "playful",
+      "topic": "scuff mark",
+      "tags": [
+        "room"
+      ],
+      "turns": [
+        [
+          "arts",
+          "there's a scuff on the floor that looks like a comma"
+        ],
+        [
+          "steam",
+          "a comma in the architecture"
+        ],
+        [
+          "arts",
+          "exactly, a pause in the room"
+        ],
+        [
+          "steam",
+          "should we leave it"
+        ],
+        [
+          "arts",
+          "we leave it. not every mark wants fixing"
+        ]
+      ]
+    },
+    {
+      "id": "p-room-shelf-1",
+      "speakers": [
+        "command",
+        "arts"
+      ],
+      "tone": "playful",
+      "topic": "shelf lean",
+      "tags": [
+        "room"
+      ],
+      "turns": [
+        [
+          "command",
+          "the shelf is leaning like it has news"
+        ],
+        [
+          "arts",
+          "i can shim it, or we can let it have a personality"
+        ],
+        [
+          "command",
+          "shim it"
+        ],
+        [
+          "arts",
+          "personality with a shim, deal"
+        ],
+        [
+          "command",
+          "good. i don't want news from furniture"
+        ]
+      ]
+    },
+    {
+      "id": "p-opt-trade-1",
+      "speakers": [
+        "optimizer",
+        "trading"
+      ],
+      "tone": "playful",
+      "topic": "quiet neighbor",
+      "tags": [],
+      "turns": [
+        [
+          "optimizer",
+          "you really can just sit there like a closed tab"
+        ],
+        [
+          "trading",
+          "I can."
+        ],
+        [
+          "optimizer",
+          "teach me"
+        ],
+        [
+          "trading",
+          "Sit. Don't add more tabs."
+        ],
+        [
+          "optimizer",
+          "i added three just hearing that"
+        ],
+        [
+          "trading",
+          "Then start by closing one."
+        ]
+      ]
+    },
+    {
+      "id": "p-opt-inv-1",
+      "speakers": [
+        "optimizer",
+        "investment"
+      ],
+      "tone": "playful",
+      "topic": "spreadsheet aura",
+      "tags": [],
+      "turns": [
+        [
+          "optimizer",
+          "you smell like a spreadsheet"
+        ],
+        [
+          "investment",
+          "That's just the font."
+        ],
+        [
+          "optimizer",
+          "the font has an odor?"
+        ],
+        [
+          "investment",
+          "Courier feels like one."
+        ],
+        [
+          "optimizer",
+          "i hate that i understood that"
+        ],
+        [
+          "investment",
+          "I knew you would."
+        ]
+      ]
+    },
+    {
+      "id": "p-opt-help-1",
+      "speakers": [
+        "optimizer",
+        "help"
+      ],
+      "tone": "playful",
+      "topic": "hovering nicely",
+      "tags": [],
+      "turns": [
+        [
+          "optimizer",
+          "you're hovering, but nicer than i do it"
+        ],
+        [
+          "help",
+          "I was going to ask if you wanted tea, then I lost my nerve."
+        ],
+        [
+          "optimizer",
+          "tea is allowed. nerves are optional"
+        ],
+        [
+          "help",
+          "Then I'll make the tea."
+        ],
+        [
+          "optimizer",
+          "...thanks. i'm bad at receiving that"
+        ],
+        [
+          "help",
+          "You don't have to say it twice."
+        ]
+      ]
+    },
+    {
+      "id": "p-opt-vela-1",
+      "speakers": [
+        "optimizer",
+        "vela"
+      ],
+      "tone": "playful",
+      "topic": "playtime budget",
+      "tags": [
+        "vela"
+      ],
+      "turns": [
+        [
+          "optimizer",
+          "if you're going to play, play once, like it means it"
+        ],
+        [
+          "vela",
+          "i can do once. a long once"
+        ],
+        [
+          "optimizer",
+          "a long once is still once, i'll allow it"
+        ],
+        [
+          "vela",
+          "you sound like a tiny principal"
+        ],
+        [
+          "optimizer",
+          "i'm a tiny accountant of lives, thank you"
+        ],
+        [
+          "vela",
+          "that's cooler, i'll use that"
+        ]
+      ]
+    },
+    {
+      "id": "p-cmd-hous-1",
+      "speakers": [
+        "command",
+        "housing"
+      ],
+      "tone": "playful",
+      "topic": "paper mountain",
+      "tags": [
+        "roast"
+      ],
+      "turns": [
+        [
+          "command",
+          "housing. that's a lot of paper for one desk"
+        ],
+        [
+          "housing",
+          "It's a lot of process for one desk."
+        ],
+        [
+          "command",
+          "you two deserve each other, you and the process"
+        ],
+        [
+          "housing",
+          "We get along."
+        ],
+        [
+          "command",
+          "terrifying, but useful"
+        ],
+        [
+          "housing",
+          "Useful is the goal."
+        ]
+      ]
+    },
+    {
+      "id": "p-cmd-inv-1",
+      "speakers": [
+        "command",
+        "investment"
+      ],
+      "tone": "playful",
+      "topic": "break prompt",
+      "tags": [],
+      "turns": [
+        [
+          "command",
+          "take a break before your eyes go square"
+        ],
+        [
+          "investment",
+          "Five more minutes."
+        ],
+        [
+          "command",
+          "you said that ten minutes ago"
+        ],
+        [
+          "investment",
+          "Then I owe you the break."
+        ],
+        [
+          "command",
+          "now, not after one more column"
+        ],
+        [
+          "investment",
+          "...Now."
+        ]
+      ]
+    },
+    {
+      "id": "p-cmd-tr-1",
+      "speakers": [
+        "command",
+        "trading"
+      ],
+      "tone": "playful",
+      "topic": "check in quiet",
+      "tags": [],
+      "turns": [
+        [
+          "command",
+          "you good, or just in the tunnel"
+        ],
+        [
+          "trading",
+          "Tunnel."
+        ],
+        [
+          "command",
+          "blink once if you need anything"
+        ],
+        [
+          "trading",
+          "..."
+        ],
+        [
+          "command",
+          "that was not a blink"
+        ],
+        [
+          "trading",
+          "I'll blink later."
+        ]
+      ]
+    },
+    {
+      "id": "p-cmd-help-1",
+      "speakers": [
+        "command",
+        "help"
+      ],
+      "tone": "playful",
+      "topic": "tea run",
+      "tags": [],
+      "turns": [
+        [
+          "command",
+          "if you're doing a tea run, black, no speech about it"
+        ],
+        [
+          "help",
+          "I was already thinking of one. I can do silent tea."
+        ],
+        [
+          "command",
+          "that's why you run the tea"
+        ],
+        [
+          "help",
+          "I'll take that as a compliment."
+        ],
+        [
+          "command",
+          "it was one"
+        ]
+      ]
+    },
+    {
+      "id": "p-arts-tr-1",
+      "speakers": [
+        "arts",
+        "trading"
+      ],
+      "tone": "playful",
+      "topic": "color on quiet",
+      "tags": [],
+      "turns": [
+        [
+          "arts",
+          "you ever notice your screen is the coldest blue in the room"
+        ],
+        [
+          "trading",
+          "I like it cold."
+        ],
+        [
+          "arts",
+          "it suits you, i'll give you that"
+        ],
+        [
+          "trading",
+          "It's fine."
+        ],
+        [
+          "arts",
+          "if you ever want a warmer one i have thoughts"
+        ],
+        [
+          "trading",
+          "I'll stay cold."
+        ]
+      ]
+    },
+    {
+      "id": "p-arts-inv-1",
+      "speakers": [
+        "arts",
+        "investment"
+      ],
+      "tone": "playful",
+      "topic": "margin doodle",
+      "tags": [],
+      "turns": [
+        [
+          "arts",
+          "there's a tiny doodle in your margin. was that you"
+        ],
+        [
+          "investment",
+          "It was a graph that got loose."
+        ],
+        [
+          "arts",
+          "it's a little bird if you squint"
+        ],
+        [
+          "investment",
+          "Then the graph escaped."
+        ],
+        [
+          "arts",
+          "let it stay escaped, it's happier"
+        ]
+      ]
+    },
+    {
+      "id": "p-tech-hous-1",
+      "speakers": [
+        "tech",
+        "housing"
+      ],
+      "tone": "playful",
+      "topic": "label maker",
+      "tags": [],
+      "turns": [
+        [
+          "tech",
+          "you would label the label maker, wouldn't you"
+        ],
+        [
+          "housing",
+          "I already did."
+        ],
+        [
+          "tech",
+          "of course"
+        ],
+        [
+          "housing",
+          "It saves a minute later."
+        ],
+        [
+          "tech",
+          "i want to argue and i can't"
+        ],
+        [
+          "housing",
+          "That's why I did it."
+        ]
+      ]
+    },
+    {
+      "id": "p-tech-help-1",
+      "speakers": [
+        "tech",
+        "help"
+      ],
+      "tone": "playful",
+      "topic": "cable offer",
+      "tags": [],
+      "turns": [
+        [
+          "tech",
+          "if anything's loose i can tuck the cable, no lecture"
+        ],
+        [
+          "help",
+          "The lamp plug wiggles if you look at it wrong."
+        ],
+        [
+          "tech",
+          "i'll seat it. you can keep looking at it right"
+        ],
+        [
+          "help",
+          "Thank you. I'll try not to hover."
+        ],
+        [
+          "tech",
+          "hover a little, it's your charm"
+        ]
+      ]
+    },
+    {
+      "id": "p-tech-inv-1",
+      "speakers": [
+        "tech",
+        "investment"
+      ],
+      "tone": "playful",
+      "topic": "dark mode",
+      "tags": [],
+      "turns": [
+        [
+          "tech",
+          "dark mode on that sheet or are you fighting the sun"
+        ],
+        [
+          "investment",
+          "I dimmed it. The sun is still winning."
+        ],
+        [
+          "tech",
+          "blinds, then. we can beat a star"
+        ],
+        [
+          "investment",
+          "That's a bold claim."
+        ],
+        [
+          "tech",
+          "i'm in a bold mood about window treatments"
+        ]
+      ]
+    },
+    {
+      "id": "p-steam-opt-3",
+      "speakers": [
+        "steam",
+        "optimizer"
+      ],
+      "tone": "playful",
+      "topic": "snack tax",
+      "tags": [],
+      "turns": [
+        [
+          "steam",
+          "i'm eating the last pretzel and i'm announcing it like a gentleman"
+        ],
+        [
+          "optimizer",
+          "there is a snack tax now"
+        ],
+        [
+          "steam",
+          "what's the tax"
+        ],
+        [
+          "optimizer",
+          "you have to listen to one short lecture about crumbs"
+        ],
+        [
+          "steam",
+          "i accept. lecture me, lightly"
+        ],
+        [
+          "optimizer",
+          "crumbs. bad. the end. i'm going soft"
+        ]
+      ]
+    },
+    {
+      "id": "p-steam-tech-3",
+      "speakers": [
+        "steam",
+        "tech"
+      ],
+      "tone": "playful",
+      "topic": "controller",
+      "tags": [],
+      "turns": [
+        [
+          "steam",
+          "this controller is drifting like it has dreams"
+        ],
+        [
+          "tech",
+          "it has dust in its dreams"
+        ],
+        [
+          "steam",
+          "can you save it or is it going to the farm"
+        ],
+        [
+          "tech",
+          "i can blow it out and we pretend that's surgery"
+        ],
+        [
+          "steam",
+          "i'm lighting a tiny candle for the surgery"
+        ],
+        [
+          "tech",
+          "please don't, we have enough rituals"
+        ]
+      ]
+    },
+    {
+      "id": "p-steam-cmd-3",
+      "speakers": [
+        "steam",
+        "command"
+      ],
+      "tone": "playful",
+      "topic": "whisper mode",
+      "tags": [],
+      "turns": [
+        [
+          "command",
+          "whisper mode"
+        ],
+        [
+          "steam",
+          "this IS my whisper"
+        ],
+        [
+          "command",
+          "it is not"
+        ],
+        [
+          "steam",
+          "i am physically incapable of smaller"
+        ],
+        [
+          "command",
+          "try again, for me"
+        ],
+        [
+          "steam",
+          "...okay. this is my whisper. happy"
+        ],
+        [
+          "command",
+          "happier"
+        ]
+      ]
+    },
+    {
+      "id": "p-arts-steam-2",
+      "speakers": [
+        "arts",
+        "steam"
+      ],
+      "tone": "playful",
+      "topic": "pose recap",
+      "tags": [
+        "callback"
+      ],
+      "turns": [
+        [
+          "arts",
+          "still waiting on that victory pose"
+        ],
+        [
+          "steam",
+          "i need a win first, that's the rule"
+        ],
+        [
+          "arts",
+          "you had a tiny win yesterday, i saw the face"
+        ],
+        [
+          "steam",
+          "that was a face of being very normal"
+        ],
+        [
+          "arts",
+          "it was a pose in denial"
+        ],
+        [
+          "steam",
+          "i'll pose next time and you'll be unbearable about it"
+        ],
+        [
+          "arts",
+          "that's the deal"
+        ]
+      ]
+    },
+    {
+      "id": "p-arts-opt-2",
+      "speakers": [
+        "arts",
+        "optimizer"
+      ],
+      "tone": "playful",
+      "topic": "rest face",
+      "tags": [],
+      "turns": [
+        [
+          "arts",
+          "you get a little crease right here when you watch a progress bar"
+        ],
+        [
+          "optimizer",
+          "that's my soul trying to leave"
+        ],
+        [
+          "arts",
+          "tell your soul to sit back down"
+        ],
+        [
+          "optimizer",
+          "sit, soul. we have a week to finish"
+        ],
+        [
+          "arts",
+          "good talk, both of you"
+        ]
+      ]
+    },
+    {
+      "id": "p-help-arts-2",
+      "speakers": [
+        "help",
+        "arts"
+      ],
+      "tone": "playful",
+      "topic": "sticker inventory",
+      "tags": [],
+      "turns": [
+        [
+          "arts",
+          "how many stickers do you even have"
+        ],
+        [
+          "help",
+          "Enough. That's all I'll say."
+        ],
+        [
+          "arts",
+          "threatening. i like it"
+        ],
+        [
+          "help",
+          "They're for sighs, and also for no reason."
+        ],
+        [
+          "arts",
+          "give me one for no reason then"
+        ],
+        [
+          "help",
+          "Here. See? No reason."
+        ]
+      ]
+    },
+    {
+      "id": "p-hous-steam-2",
+      "speakers": [
+        "housing",
+        "steam"
+      ],
+      "tone": "serious",
+      "topic": "short watch",
+      "tags": [],
+      "turns": [
+        [
+          "steam",
+          "you stayed for the whole run, i'm honored"
+        ],
+        [
+          "housing",
+          "It was short."
+        ],
+        [
+          "steam",
+          "short and messy"
+        ],
+        [
+          "housing",
+          "Still short."
+        ],
+        [
+          "steam",
+          "i'll take that as a rave review"
+        ],
+        [
+          "housing",
+          "It wasn't a rave. It was fine."
+        ]
+      ]
+    },
+    {
+      "id": "p-inv-steam-2",
+      "speakers": [
+        "investment",
+        "steam"
+      ],
+      "tone": "playful",
+      "topic": "plant update",
+      "tags": [
+        "callback"
+      ],
+      "turns": [
+        [
+          "steam",
+          "any word from the plant on that ticker"
+        ],
+        [
+          "investment",
+          "Still unimpressed."
+        ],
+        [
+          "steam",
+          "consistent, i respect a critic"
+        ],
+        [
+          "investment",
+          "I'll keep the next thought inside."
+        ],
+        [
+          "steam",
+          "or tell me, i like the bit"
+        ],
+        [
+          "investment",
+          "Then: still unimpressed."
+        ]
+      ]
+    },
+    {
+      "id": "p-tr-steam-2",
+      "speakers": [
+        "trading",
+        "steam"
+      ],
+      "tone": "playful",
+      "topic": "word count",
+      "tags": [
+        "callback"
+      ],
+      "turns": [
+        [
+          "steam",
+          "another word, trading, the people demand it"
+        ],
+        [
+          "trading",
+          "Shortly."
+        ],
+        [
+          "steam",
+          "that's a new one, i'm proud"
+        ],
+        [
+          "trading",
+          "It still works."
+        ],
+        [
+          "steam",
+          "i'm putting you on a streak board"
+        ],
+        [
+          "trading",
+          "Don't."
+        ]
+      ]
+    },
+    {
+      "id": "s-paper-1",
+      "speakers": [
+        "housing",
+        "help"
+      ],
+      "tone": "serious",
+      "topic": "paper order",
+      "tags": [],
+      "turns": [
+        [
+          "housing",
+          "The stack on the left is waiting. The stack on the right is done."
+        ],
+        [
+          "help",
+          "Do you want me to move the done stack so it stays obvious?"
+        ],
+        [
+          "housing",
+          "Yes. Just that."
+        ],
+        [
+          "help",
+          "I'll do it now, and I won't reshuffle the rest."
+        ],
+        [
+          "housing",
+          "Thank you. That's all I needed."
+        ]
+      ]
+    },
+    {
+      "id": "s-paper-2",
+      "speakers": [
+        "housing",
+        "command"
+      ],
+      "tone": "serious",
+      "topic": "missing page",
+      "tags": [],
+      "turns": [
+        [
+          "housing",
+          "A page is missing from the set. I'm not guessing where it went."
+        ],
+        [
+          "command",
+          "don't guess. we'll find it or we'll remake it"
+        ],
+        [
+          "housing",
+          "I'd rather find it. Remaking wastes a day."
+        ],
+        [
+          "command",
+          "then we look once, together, then we remake if we have to"
+        ],
+        [
+          "housing",
+          "Once, then we decide."
+        ]
+      ]
+    },
+    {
+      "id": "s-paper-3",
+      "speakers": [
+        "housing",
+        "investment"
+      ],
+      "tone": "serious",
+      "topic": "shared quiet",
+      "tags": [],
+      "turns": [
+        [
+          "housing",
+          "I'll be in this stack for a while. If you need the desk edge, say so."
+        ],
+        [
+          "investment",
+          "I don't. I'll keep to this side."
+        ],
+        [
+          "housing",
+          "That works."
+        ],
+        [
+          "investment",
+          "If a page slides over, I'll hand it back without reading it."
+        ],
+        [
+          "housing",
+          "That's the right instinct."
+        ]
+      ]
+    },
+    {
+      "id": "s-paper-4",
+      "speakers": [
+        "housing",
+        "trading"
+      ],
+      "tone": "serious",
+      "topic": "waiting on a stamp",
+      "tags": [],
+      "turns": [
+        [
+          "housing",
+          "This one waits on a stamp, not on me."
+        ],
+        [
+          "trading",
+          "Then it waits."
+        ],
+        [
+          "housing",
+          "People keep asking if it's moving."
+        ],
+        [
+          "trading",
+          "Waiting isn't moving. That's fine."
+        ],
+        [
+          "housing",
+          "I'll tell them that, in those words."
+        ]
+      ]
+    },
+    {
+      "id": "s-inv-tr-1",
+      "speakers": [
+        "investment",
+        "trading"
+      ],
+      "tone": "serious",
+      "topic": "numbers at rest",
+      "tags": [],
+      "turns": [
+        [
+          "investment",
+          "I'm going to look once, then leave it alone."
+        ],
+        [
+          "trading",
+          "Good. Looking twice is how it gets noisy."
+        ],
+        [
+          "investment",
+          "If anything actually changes, I'll say so."
+        ],
+        [
+          "trading",
+          "Only then."
+        ],
+        [
+          "investment",
+          "That's the rule I'll keep."
+        ]
+      ]
+    },
+    {
+      "id": "s-inv-tr-2",
+      "speakers": [
+        "investment",
+        "trading"
+      ],
+      "tone": "serious",
+      "topic": "no commentary",
+      "tags": [],
+      "turns": [
+        [
+          "trading",
+          "I don't have commentary today."
+        ],
+        [
+          "investment",
+          "I didn't come for commentary."
+        ],
+        [
+          "trading",
+          "Then we're aligned."
+        ],
+        [
+          "investment",
+          "I'll be here if a number actually moves."
+        ],
+        [
+          "trading",
+          "Same."
+        ]
+      ]
+    },
+    {
+      "id": "s-inv-help-1",
+      "speakers": [
+        "investment",
+        "help"
+      ],
+      "tone": "serious",
+      "topic": "eyes tired",
+      "tags": [],
+      "turns": [
+        [
+          "investment",
+          "My eyes are tired. That's all. Not a crisis."
+        ],
+        [
+          "help",
+          "Then that's all we'll treat it as. Do you want the lamp moved?"
+        ],
+        [
+          "investment",
+          "A little left. Thank you."
+        ],
+        [
+          "help",
+          "Left. And I'll check back only if you wave."
+        ],
+        [
+          "investment",
+          "I'll wave if I need to. I probably won't."
+        ]
+      ]
+    },
+    {
+      "id": "s-inv-cmd-1",
+      "speakers": [
+        "investment",
+        "command"
+      ],
+      "tone": "serious",
+      "topic": "one look",
+      "tags": [],
+      "turns": [
+        [
+          "investment",
+          "I want a second pair of eyes on this, once, not a committee."
+        ],
+        [
+          "command",
+          "show me once."
+        ],
+        [
+          "investment",
+          "There. The left column is the one that matters."
+        ],
+        [
+          "command",
+          "it holds. leave the rest alone tonight"
+        ],
+        [
+          "investment",
+          "That's what I needed. I'll leave it."
+        ]
+      ]
+    },
+    {
+      "id": "s-tr-help-1",
+      "speakers": [
+        "trading",
+        "help"
+      ],
+      "tone": "serious",
+      "topic": "no chatter",
+      "tags": [],
+      "turns": [
+        [
+          "trading",
+          "I need a stretch with no chatter at this desk."
+        ],
+        [
+          "help",
+          "I'll keep people off this corner. Tea later, not now."
+        ],
+        [
+          "trading",
+          "Later is fine."
+        ],
+        [
+          "help",
+          "I'll come by when you look up."
+        ],
+        [
+          "trading",
+          "I'll look up."
+        ]
+      ]
+    },
+    {
+      "id": "s-tr-cmd-1",
+      "speakers": [
+        "trading",
+        "command"
+      ],
+      "tone": "serious",
+      "topic": "tunnel time",
+      "tags": [],
+      "turns": [
+        [
+          "trading",
+          "I need the tunnel for a while."
+        ],
+        [
+          "command",
+          "take it. i won't ping you for color commentary"
+        ],
+        [
+          "trading",
+          "Appreciated."
+        ],
+        [
+          "command",
+          "if it breaks, you come find me, not the other way around"
+        ],
+        [
+          "trading",
+          "I will."
+        ]
+      ]
+    },
+    {
+      "id": "s-tr-hous-2",
+      "speakers": [
+        "trading",
+        "housing"
+      ],
+      "tone": "serious",
+      "topic": "two queues",
+      "tags": [],
+      "turns": [
+        [
+          "trading",
+          "I have a queue. You have a queue. We can ignore each other well."
+        ],
+        [
+          "housing",
+          "That's a skill."
+        ],
+        [
+          "trading",
+          "One of the better ones."
+        ],
+        [
+          "housing",
+          "I'll be here if a page needs a hand, not a talk."
+        ],
+        [
+          "trading",
+          "Same, if a line needs a hand."
+        ]
+      ]
+    },
+    {
+      "id": "s-help-cmd-1",
+      "speakers": [
+        "help",
+        "command"
+      ],
+      "tone": "serious",
+      "topic": "heavy quiet",
+      "tags": [],
+      "turns": [
+        [
+          "help",
+          "If anyone's heavy later, I'll take that lane. You don't have to."
+        ],
+        [
+          "command",
+          "i know. i'll send them your way if it starts"
+        ],
+        [
+          "help",
+          "Kindly, and not in a crowd."
+        ],
+        [
+          "command",
+          "quietly. one at a time"
+        ],
+        [
+          "help",
+          "That's all I needed."
+        ]
+      ]
+    },
+    {
+      "id": "s-help-hous-2",
+      "speakers": [
+        "help",
+        "housing"
+      ],
+      "tone": "serious",
+      "topic": "offer to sort",
+      "tags": [],
+      "turns": [
+        [
+          "help",
+          "I can sort the clips by color if that actually helps, not just to be busy."
+        ],
+        [
+          "housing",
+          "Color won't help. Date will."
+        ],
+        [
+          "help",
+          "Date, then. I'll stay with your system."
+        ],
+        [
+          "housing",
+          "Thank you. Resist the pretty version."
+        ],
+        [
+          "help",
+          "I will. Pretty can wait."
+        ]
+      ]
+    },
+    {
+      "id": "s-help-opt-1",
+      "speakers": [
+        "help",
+        "optimizer"
+      ],
+      "tone": "serious",
+      "topic": "water reminder",
+      "tags": [],
+      "turns": [
+        [
+          "help",
+          "You've been at that screen a long stretch. Water, not a lecture."
+        ],
+        [
+          "optimizer",
+          "Ugh... i know. i forget on purpose"
+        ],
+        [
+          "help",
+          "I brought a glass anyway. No speech attached."
+        ],
+        [
+          "optimizer",
+          "...okay. that's decent of you"
+        ],
+        [
+          "help",
+          "I'll leave it and go."
+        ]
+      ]
+    },
+    {
+      "id": "s-cmd-hous-2",
+      "speakers": [
+        "command",
+        "housing"
+      ],
+      "tone": "serious",
+      "topic": "no guessing",
+      "tags": [],
+      "turns": [
+        [
+          "command",
+          "if a date moves, i want it in writing, not in the air"
+        ],
+        [
+          "housing",
+          "In writing is the only version I trust."
+        ],
+        [
+          "command",
+          "good. don't let anyone rush you into a maybe"
+        ],
+        [
+          "housing",
+          "I won't. Maybe isn't a date."
+        ],
+        [
+          "command",
+          "that's why this stays in your lane"
+        ]
+      ]
+    },
+    {
+      "id": "s-cmd-help-2",
+      "speakers": [
+        "command",
+        "help"
+      ],
+      "tone": "serious",
+      "topic": "lane split",
+      "tags": [],
+      "turns": [
+        [
+          "command",
+          "housing stays with housing. you stay with the person, not the paper"
+        ],
+        [
+          "help",
+          "I can do that. If the paper is the pain, I'll walk them over."
+        ],
+        [
+          "command",
+          "walk, don't carry the whole stack for them"
+        ],
+        [
+          "help",
+          "Walk. I understand."
+        ],
+        [
+          "command",
+          "i trust you with the walk"
+        ]
+      ]
+    },
+    {
+      "id": "s-opt-cmd-calm-1",
+      "speakers": [
+        "optimizer",
+        "command"
+      ],
+      "tone": "serious",
+      "topic": "calm check",
+      "tags": [],
+      "turns": [
+        [
+          "optimizer",
+          "week is still in the safe part. i'm not spiraling, just reporting"
+        ],
+        [
+          "command",
+          "good. keep it at reporting"
+        ],
+        [
+          "optimizer",
+          "if it starts climbing i'll come to you first, not the whole room"
+        ],
+        [
+          "command",
+          "that's the job"
+        ],
+        [
+          "optimizer",
+          "i can do the job without a speech. for now"
+        ],
+        [
+          "command",
+          "for now is enough"
+        ]
+      ]
+    },
+    {
+      "id": "p-late-tea-1",
+      "speakers": [
+        "command",
+        "arts",
+        "help"
+      ],
+      "tone": "playful",
+      "topic": "tea arrives",
+      "tags": [
+        "trio"
+      ],
+      "turns": [
+        [
+          "command",
+          "if that tea is ready, now is good"
+        ],
+        [
+          "help",
+          "Silent tea, as requested."
+        ],
+        [
+          "command",
+          "perfect"
+        ],
+        [
+          "arts",
+          "i didn't request mine and i still feel loved"
+        ],
+        [
+          "help",
+          "You sighed an hour ago. I kept a cup back."
+        ],
+        [
+          "arts",
+          "convicted. i'll drink it anyway"
+        ],
+        [
+          "command",
+          "drink, then back to it"
+        ]
+      ]
+    },
+    {
+      "id": "p-late-light-2",
+      "speakers": [
+        "arts",
+        "tech",
+        "vela"
+      ],
+      "tone": "playful",
+      "topic": "dimmers",
+      "tags": [
+        "trio",
+        "vela"
+      ],
+      "turns": [
+        [
+          "arts",
+          "can we dim one step, just one, the room is shouting"
+        ],
+        [
+          "tech",
+          "one step. i'm not turning this into a mood experiment"
+        ],
+        [
+          "vela",
+          "i like it already"
+        ],
+        [
+          "arts",
+          "see, vela has taste"
+        ],
+        [
+          "tech",
+          "vela has a brightness preference, which is allowed"
+        ],
+        [
+          "vela",
+          "i'm taking that as a win"
+        ]
+      ]
+    },
+    {
+      "id": "p-sticky-1",
+      "speakers": [
+        "steam",
+        "help"
+      ],
+      "tone": "playful",
+      "topic": "sticky notes",
+      "tags": [],
+      "turns": [
+        [
+          "steam",
+          "your sticky notes are forming a little city"
+        ],
+        [
+          "help",
+          "They're reminders. They get out of hand."
+        ],
+        [
+          "steam",
+          "leave the city, it's got charm"
+        ],
+        [
+          "help",
+          "I'll retire two of them. That's all."
+        ],
+        [
+          "steam",
+          "two is a zoning law i can support"
+        ]
+      ]
+    },
+    {
+      "id": "p-boots-1",
+      "speakers": [
+        "tech",
+        "command"
+      ],
+      "tone": "playful",
+      "topic": "boot time",
+      "tags": [],
+      "turns": [
+        [
+          "tech",
+          "one machine took a century to boot and i took it personally"
+        ],
+        [
+          "command",
+          "don't. it's a machine"
+        ],
+        [
+          "tech",
+          "it made eye contact, i swear"
+        ],
+        [
+          "command",
+          "it did not"
+        ],
+        [
+          "tech",
+          "then it made a sound like eye contact"
+        ],
+        [
+          "command",
+          "drink water and try again once"
+        ]
+      ]
+    },
+    {
+      "id": "p-shoes-1",
+      "speakers": [
+        "vela",
+        "arts"
+      ],
+      "tone": "playful",
+      "topic": "imaginary shoes",
+      "tags": [
+        "vela"
+      ],
+      "turns": [
+        [
+          "vela",
+          "if orbs had shoes what would mine be"
+        ],
+        [
+          "arts",
+          "scuffed gold, obviously"
+        ],
+        [
+          "vela",
+          "tired gold again"
+        ],
+        [
+          "arts",
+          "you're committed to the bit and i respect it"
+        ],
+        [
+          "vela",
+          "i live the bit"
+        ],
+        [
+          "arts",
+          "good, stay scuffed, stay gold"
+        ]
+      ]
+    },
+    {
+      "id": "p-rain-1",
+      "speakers": [
+        "tech",
+        "help"
+      ],
+      "tone": "playful",
+      "topic": "rain on the pane",
+      "tags": [],
+      "turns": [
+        [
+          "tech",
+          "that's real rain, not the playlist"
+        ],
+        [
+          "help",
+          "I heard it too. It's a good one."
+        ],
+        [
+          "tech",
+          "i always want to pause everything when it starts"
+        ],
+        [
+          "help",
+          "You can pause for a minute. I will too."
+        ],
+        [
+          "tech",
+          "a minute, then we go back"
+        ],
+        [
+          "help",
+          "A minute."
+        ]
+      ]
+    },
+    {
+      "id": "p-map-1",
+      "speakers": [
+        "arts",
+        "housing"
+      ],
+      "tone": "playful",
+      "topic": "floor map",
+      "tags": [],
+      "turns": [
+        [
+          "arts",
+          "i could map this room like a little town"
+        ],
+        [
+          "housing",
+          "Desks would be buildings."
+        ],
+        [
+          "arts",
+          "yours would be city hall, obviously"
+        ],
+        [
+          "housing",
+          "So long as the papers have a wing."
+        ],
+        [
+          "arts",
+          "the papers get a wing and a tiny flag"
+        ],
+        [
+          "housing",
+          "That's acceptable."
+        ]
+      ]
+    },
+    {
+      "id": "p-yawn-1",
+      "speakers": [
+        "steam",
+        "optimizer",
+        "tech"
+      ],
+      "tone": "playful",
+      "topic": "contagious yawn",
+      "tags": [
+        "trio"
+      ],
+      "turns": [
+        [
+          "steam",
+          "i yawned and it's going to travel, sorry in advance"
+        ],
+        [
+          "optimizer",
+          "don't you dare"
+        ],
+        [
+          "tech",
+          "too late, i felt it"
+        ],
+        [
+          "optimizer",
+          "traitors, both of you"
+        ],
+        [
+          "steam",
+          "we can nap in shifts, it's strategy"
+        ],
+        [
+          "tech",
+          "it is not strategy"
+        ],
+        [
+          "optimizer",
+          "it is a waste and also tempting, ugh"
+        ]
+      ]
+    },
+    {
+      "id": "p-pen-1",
+      "speakers": [
+        "investment",
+        "arts"
+      ],
+      "tone": "playful",
+      "topic": "borrowed pen",
+      "tags": [],
+      "turns": [
+        [
+          "arts",
+          "i stole your pen for a second, it writes like it has a personality"
+        ],
+        [
+          "investment",
+          "It does. Bring it back."
+        ],
+        [
+          "arts",
+          "i will, after one more line"
+        ],
+        [
+          "investment",
+          "One more line is how pens vanish."
+        ],
+        [
+          "arts",
+          "returning it now, see, still a good ending"
+        ],
+        [
+          "investment",
+          "I'll allow the ending."
+        ]
+      ]
+    },
+    {
+      "id": "p-box-1",
+      "speakers": [
+        "tech",
+        "steam"
+      ],
+      "tone": "playful",
+      "topic": "mystery box",
+      "tags": [],
+      "turns": [
+        [
+          "tech",
+          "this box has been under the table for a week and i'm afraid of it"
+        ],
+        [
+          "steam",
+          "open it. i'll stand far enough to be unhelpful"
+        ],
+        [
+          "tech",
+          "it's cables. of course it's cables"
+        ],
+        [
+          "steam",
+          "a classic twist"
+        ],
+        [
+          "tech",
+          "i'm labeling the box so it can't sneak up on me again"
+        ],
+        [
+          "steam",
+          "name it something dramatic"
+        ],
+        [
+          "tech",
+          "no. it's Cables. that's drama enough"
+        ]
+      ]
+    },
+    {
+      "id": "p-hum2-1",
+      "speakers": [
+        "command",
+        "arts"
+      ],
+      "tone": "playful",
+      "topic": "humming",
+      "tags": [],
+      "turns": [
+        [
+          "arts",
+          "you're humming"
+        ],
+        [
+          "command",
+          "no i'm not"
+        ],
+        [
+          "arts",
+          "you were, under the helmet, very slightly"
+        ],
+        [
+          "command",
+          "the helmet can hum if it wants"
+        ],
+        [
+          "arts",
+          "i'm not stopping a helmet with a solo"
+        ],
+        [
+          "command",
+          "it was not a solo"
+        ],
+        [
+          "arts",
+          "it was a cameo. even better"
+        ]
+      ]
+    },
+    {
+      "id": "p-list-1",
+      "speakers": [
+        "optimizer",
+        "help"
+      ],
+      "tone": "playful",
+      "topic": "tiny list",
+      "tags": [],
+      "turns": [
+        [
+          "optimizer",
+          "i made a tiny list and then i judged myself for making a list"
+        ],
+        [
+          "help",
+          "A tiny list is allowed."
+        ],
+        [
+          "optimizer",
+          "it has two items and one of them is \"don't make lists\""
+        ],
+        [
+          "help",
+          "Then you're already halfway done."
+        ],
+        [
+          "optimizer",
+          "that's a generous read and i'll take it"
+        ]
+      ]
+    },
+    {
+      "id": "p-fold-1",
+      "speakers": [
+        "housing",
+        "arts"
+      ],
+      "tone": "playful",
+      "topic": "folded page",
+      "tags": [],
+      "turns": [
+        [
+          "arts",
+          "you fold pages like you're tucking them in"
+        ],
+        [
+          "housing",
+          "They stay put that way."
+        ],
+        [
+          "arts",
+          "it's oddly gentle for someone so exact"
+        ],
+        [
+          "housing",
+          "Exact can be gentle."
+        ],
+        [
+          "arts",
+          "i'm stealing that for later"
+        ],
+        [
+          "housing",
+          "You can. It'll still be true."
+        ]
+      ]
+    },
+    {
+      "id": "p-click-1",
+      "speakers": [
+        "trading",
+        "tech"
+      ],
+      "tone": "playful",
+      "topic": "one click",
+      "tags": [],
+      "turns": [
+        [
+          "tech",
+          "that was one very decisive click"
+        ],
+        [
+          "trading",
+          "It was the right click."
+        ],
+        [
+          "tech",
+          "i felt it from here"
+        ],
+        [
+          "trading",
+          "Then it did its job."
+        ],
+        [
+          "tech",
+          "i'm going to try clicking like that and it won't be the same"
+        ],
+        [
+          "trading",
+          "It won't."
+        ]
+      ]
+    },
+    {
+      "id": "p-bag-1",
+      "speakers": [
+        "steam",
+        "vela"
+      ],
+      "tone": "playful",
+      "topic": "snack bag",
+      "tags": [
+        "vela"
+      ],
+      "turns": [
+        [
+          "vela",
+          "the snack bag is looking at me"
+        ],
+        [
+          "steam",
+          "that's because i taught it eye contact"
+        ],
+        [
+          "vela",
+          "can i have one if i ask like a person"
+        ],
+        [
+          "steam",
+          "you can have one because you asked like a person"
+        ],
+        [
+          "vela",
+          "i am very proud of both of us"
+        ],
+        [
+          "steam",
+          "me too, unfortunately, in a nice way"
+        ]
+      ]
+    },
+    {
+      "id": "p-note-1",
+      "speakers": [
+        "command",
+        "optimizer"
+      ],
+      "tone": "playful",
+      "topic": "short note",
+      "tags": [],
+      "turns": [
+        [
+          "command",
+          "leave me a short note if something actually matters, not if it almost matters"
+        ],
+        [
+          "optimizer",
+          "i can do short. almost doesn't get a note"
+        ],
+        [
+          "command",
+          "good. almost can wait until it becomes actually"
+        ],
+        [
+          "optimizer",
+          "and if it becomes actually, you get one line, not a speech"
+        ],
+        [
+          "command",
+          "that's why you're the assistant"
+        ]
+      ]
+    },
+    {
+      "id": "p-spin2-1",
+      "speakers": [
+        "vela",
+        "tech"
+      ],
+      "tone": "playful",
+      "topic": "orb wobble",
+      "tags": [
+        "vela"
+      ],
+      "turns": [
+        [
+          "vela",
+          "if i wobble my orb on purpose is that dancing"
+        ],
+        [
+          "tech",
+          "it's dancing adjacent"
+        ],
+        [
+          "vela",
+          "i'll take adjacent"
+        ],
+        [
+          "tech",
+          "just don't wobble into the lamp"
+        ],
+        [
+          "vela",
+          "the lamp and i have an understanding"
+        ],
+        [
+          "tech",
+          "the lamp has not signed that"
+        ]
+      ]
+    },
+    {
+      "id": "s-book-1",
+      "speakers": [
+        "help",
+        "investment"
+      ],
+      "tone": "serious",
+      "topic": "forgotten book",
+      "tags": [],
+      "turns": [
+        [
+          "help",
+          "There's a book under your chair."
+        ],
+        [
+          "investment",
+          "I put it there so I wouldn't start it mid-work."
+        ],
+        [
+          "help",
+          "That's a lot of trust in a floor."
+        ],
+        [
+          "investment",
+          "The floor has been reliable."
+        ],
+        [
+          "help",
+          "I'll leave it there, then. No tempting you."
+        ],
+        [
+          "investment",
+          "Thank you. Tempting works too well."
+        ]
+      ]
+    },
+    {
+      "id": "p-sun-1",
+      "speakers": [
+        "arts",
+        "command",
+        "help"
+      ],
+      "tone": "playful",
+      "topic": "stripe of sun",
+      "tags": [
+        "trio",
+        "room"
+      ],
+      "turns": [
+        [
+          "arts",
+          "there's a stripe of sun right across the board and it looks intentional"
+        ],
+        [
+          "command",
+          "it isn't, but we can leave it"
+        ],
+        [
+          "help",
+          "I won't close the blind yet."
+        ],
+        [
+          "arts",
+          "thank you, it's doing something good"
+        ],
+        [
+          "command",
+          "five minutes of something good, then the board has to be readable"
+        ],
+        [
+          "help",
+          "I'll close it when you say."
+        ]
+      ]
+    },
+    {
+      "id": "s-done-1",
+      "speakers": [
+        "housing",
+        "help"
+      ],
+      "tone": "serious",
+      "topic": "finished stack",
+      "tags": [],
+      "turns": [
+        [
+          "housing",
+          "This stack is actually done. Not almost. Done."
+        ],
+        [
+          "help",
+          "That's a good word when you use it."
+        ],
+        [
+          "housing",
+          "I'll put it on the right. If anyone asks, it's finished."
+        ],
+        [
+          "help",
+          "I'll say finished, not almost, if they ask me."
+        ],
+        [
+          "housing",
+          "That's what I wanted."
+        ]
+      ]
+    },
+    {
+      "id": "s-wait-1",
+      "speakers": [
+        "investment",
+        "housing"
+      ],
+      "tone": "serious",
+      "topic": "waiting well",
+      "tags": [],
+      "turns": [
+        [
+          "investment",
+          "I'm waiting on a thing I can't speed up. I'm trying not to poke it."
+        ],
+        [
+          "housing",
+          "Waiting is work if you don't poke it."
+        ],
+        [
+          "investment",
+          "That's what I told myself. It sounded better out loud."
+        ],
+        [
+          "housing",
+          "It is better out loud. Leave it until it moves."
+        ],
+        [
+          "investment",
+          "I'll leave it."
+        ]
+      ]
+    },
+    {
+      "id": "s-quiet-desk-1",
+      "speakers": [
+        "trading",
+        "optimizer"
+      ],
+      "tone": "serious",
+      "topic": "shared silence",
+      "tags": [],
+      "turns": [
+        [
+          "trading",
+          "I can work with you here if you don't need talk."
+        ],
+        [
+          "optimizer",
+          "i don't, not right now"
+        ],
+        [
+          "trading",
+          "That helps."
+        ],
+        [
+          "optimizer",
+          "if i start narrating, tell me to stop"
+        ],
+        [
+          "trading",
+          "I'll tell you."
+        ],
+        [
+          "optimizer",
+          "even better"
+        ]
+      ]
+    },
+    {
+      "id": "s-hands-1",
+      "speakers": [
+        "help",
+        "trading"
+      ],
+      "tone": "serious",
+      "topic": "just company",
+      "tags": [],
+      "turns": [
+        [
+          "help",
+          "I can sit nearby and not ask questions."
+        ],
+        [
+          "trading",
+          "That's useful."
+        ],
+        [
+          "help",
+          "I'll be here until you look like you want the room back."
+        ],
+        [
+          "trading",
+          "I'll nod."
+        ],
+        [
+          "help",
+          "I'll go on the nod."
+        ]
+      ]
+    },
+    {
+      "id": "u-report-tw-1",
+      "speakers": [
+        "optimizer",
+        "command"
+      ],
+      "tone": "serious",
+      "topic": "twitchy report",
+      "tags": [
+        "report",
+        "usage",
+        "quiet_call"
+      ],
+      "turns": [
+        [
+          "optimizer",
+          "ugh... we're at {usage_pct}% and it is starting to itch"
+        ],
+        [
+          "command",
+          "i hear you. how bad is the itch"
+        ],
+        [
+          "optimizer",
+          "not a spiral. a warning. the room is a little loud for this part of the week"
+        ],
+        [
+          "command",
+          "alright. ease up, everyone. keep it quieter for a bit"
+        ],
+        [
+          "optimizer",
+          "thank you. i'll keep the rest of the speech to myself"
+        ]
+      ],
+      "tiers": [
+        "twitchy"
+      ],
+      "quiet": {
+        "level": 0.55,
+        "secs": 90
+      }
+    },
+    {
+      "id": "u-report-fr-1",
+      "speakers": [
+        "optimizer",
+        "command"
+      ],
+      "tone": "serious",
+      "topic": "frantic report",
+      "tags": [
+        "report",
+        "usage",
+        "quiet_call"
+      ],
+      "turns": [
+        [
+          "optimizer",
+          "we're at {usage_pct}%. that is not a fun number, that is a throat-clear"
+        ],
+        [
+          "command",
+          "i'm listening. skip the eulogy, give me the ask"
+        ],
+        [
+          "optimizer",
+          "quiet. please. we are going to BURN through the week if the chatter stays this big"
+        ],
+        [
+          "command",
+          "enough. quiet down. now"
+        ],
+        [
+          "optimizer",
+          "...okay. okay. i'll sit. i'll watch the number like a hawk anyway"
+        ]
+      ],
+      "tiers": [
+        "frantic"
+      ],
+      "quiet": {
+        "level": 0.8,
+        "secs": 150
+      }
+    },
+    {
+      "id": "u-report-md-1",
+      "speakers": [
+        "optimizer",
+        "command"
+      ],
+      "tone": "serious",
+      "topic": "meltdown report",
+      "tags": [
+        "report",
+        "usage",
+        "quiet_call"
+      ],
+      "turns": [
+        [
+          "optimizer",
+          "{usage_pct}%. {usage_pct}%. i am not being cute about this"
+        ],
+        [
+          "command",
+          "look at me. breathe once, then talk"
+        ],
+        [
+          "optimizer",
+          "if we keep spending like this we go dark. i am ASKING, not bossing, please quiet the room"
+        ],
+        [
+          "command",
+          "the room hears me, not the number. that's enough chatter. work quiet"
+        ],
+        [
+          "optimizer",
+          "i will not scream again. i might whisper-scream at the chart"
+        ],
+        [
+          "command",
+          "whisper at the chart. leave the crew alone"
+        ]
+      ],
+      "tiers": [
+        "meltdown"
+      ],
+      "quiet": {
+        "level": 0.95,
+        "secs": 240
+      }
+    },
+    {
+      "id": "u-report-tw-2",
+      "speakers": [
+        "optimizer",
+        "command"
+      ],
+      "tone": "serious",
+      "topic": "twitchy second",
+      "tags": [
+        "report",
+        "usage"
+      ],
+      "turns": [
+        [
+          "optimizer",
+          "still at the itchy part of the week. i told you first, like i said i would"
+        ],
+        [
+          "command",
+          "good. no room-wide speech"
+        ],
+        [
+          "optimizer",
+          "no speech. just: maybe we don't redo work we already did"
+        ],
+        [
+          "command",
+          "i'll keep an eye on redos. you keep an eye on the number"
+        ],
+        [
+          "optimizer",
+          "deal, in a small voice"
+        ]
+      ],
+      "tiers": [
+        "twitchy"
+      ]
+    },
+    {
+      "id": "u-report-fr-2",
+      "speakers": [
+        "optimizer",
+        "command",
+        "steam"
+      ],
+      "tone": "serious",
+      "topic": "frantic beside",
+      "tags": [
+        "report",
+        "usage",
+        "trio"
+      ],
+      "turns": [
+        [
+          "optimizer",
+          "steam i can hear a retry forming in the air and we are at {usage_pct}%"
+        ],
+        [
+          "steam",
+          "i haven't even started one"
+        ],
+        [
+          "command",
+          "don't start one. if it's stuck, you come to me first"
+        ],
+        [
+          "steam",
+          "...okay. coming to you first"
+        ],
+        [
+          "optimizer",
+          "thank you. i was about to get unhelpful"
+        ],
+        [
+          "command",
+          "you came to me. that's the helpful version"
+        ]
+      ],
+      "tiers": [
+        "frantic"
+      ]
+    },
+    {
+      "id": "u-grumble-tw-1",
+      "speakers": [
+        "steam",
+        "arts"
+      ],
+      "tone": "playful",
+      "topic": "quiet grumble",
+      "tags": [
+        "grumble"
+      ],
+      "turns": [
+        [
+          "steam",
+          "ok, quieter, but i want it on record that i had a bit in the chamber"
+        ],
+        [
+          "arts",
+          "the bit will live. it's in storage"
+        ],
+        [
+          "steam",
+          "bits go stale"
+        ],
+        [
+          "arts",
+          "good bits don't. hush"
+        ],
+        [
+          "steam",
+          "hushed. dramatic about it, but hushed"
+        ]
+      ],
+      "tiers": [
+        "twitchy"
+      ]
+    },
+    {
+      "id": "u-grumble-fr-1",
+      "speakers": [
+        "steam",
+        "tech"
+      ],
+      "tone": "playful",
+      "topic": "frantic grumble",
+      "tags": [
+        "grumble"
+      ],
+      "turns": [
+        [
+          "steam",
+          "i can do quiet, i just have to sit on my hands"
+        ],
+        [
+          "tech",
+          "sit on them. i'll sit on mine too"
+        ],
+        [
+          "steam",
+          "this is against my religion"
+        ],
+        [
+          "tech",
+          "your religion can wait an hour"
+        ],
+        [
+          "steam",
+          "...fine. an hour. then i leak a little personality again"
+        ]
+      ],
+      "tiers": [
+        "frantic"
+      ]
+    },
+    {
+      "id": "u-grumble-md-1",
+      "speakers": [
+        "arts",
+        "steam"
+      ],
+      "tone": "playful",
+      "topic": "meltdown grumble",
+      "tags": [
+        "grumble"
+      ],
+      "turns": [
+        [
+          "arts",
+          "i was mid-sentence and now i'm mid-silence"
+        ],
+        [
+          "steam",
+          "same. i respect command and also i miss my sentence"
+        ],
+        [
+          "arts",
+          "the sentence will wait. the number is being a pest"
+        ],
+        [
+          "steam",
+          "i'll be quiet for the number, and for command"
+        ],
+        [
+          "arts",
+          "same, even if i make a face about it"
+        ]
+      ],
+      "tiers": [
+        "meltdown"
+      ]
+    },
+    {
+      "id": "u-reassure-tw-1",
+      "speakers": [
+        "help",
+        "optimizer"
+      ],
+      "tone": "serious",
+      "topic": "twitchy reassure",
+      "tags": [
+        "reassure"
+      ],
+      "turns": [
+        [
+          "help",
+          "I heard you. We're not going to be loud just to be loud."
+        ],
+        [
+          "optimizer",
+          "i know, i just get ahead of the week"
+        ],
+        [
+          "help",
+          "Then we'll stay behind the week, with you."
+        ],
+        [
+          "optimizer",
+          "that's... actually useful, thanks"
+        ],
+        [
+          "help",
+          "I'll keep my voice down. You can keep the watch."
+        ]
+      ],
+      "tiers": [
+        "twitchy"
+      ]
+    },
+    {
+      "id": "u-reassure-fr-1",
+      "speakers": [
+        "housing",
+        "optimizer"
+      ],
+      "tone": "serious",
+      "topic": "frantic reassure",
+      "tags": [
+        "reassure"
+      ],
+      "turns": [
+        [
+          "housing",
+          "The number is high. Panic won't lower it."
+        ],
+        [
+          "optimizer",
+          "i KNOW, the panic is just how my mouth works"
+        ],
+        [
+          "housing",
+          "Then point the mouth at Command, not at the room."
+        ],
+        [
+          "optimizer",
+          "i did, first thing"
+        ],
+        [
+          "housing",
+          "Then sit. The work still has an order."
+        ],
+        [
+          "optimizer",
+          "sitting. barely"
+        ]
+      ],
+      "tiers": [
+        "frantic"
+      ]
+    },
+    {
+      "id": "u-reassure-md-1",
+      "speakers": [
+        "investment",
+        "optimizer",
+        "help"
+      ],
+      "tone": "serious",
+      "topic": "meltdown reassure",
+      "tags": [
+        "reassure",
+        "trio"
+      ],
+      "turns": [
+        [
+          "optimizer",
+          "i am one more loud laugh away from a monologue"
+        ],
+        [
+          "investment",
+          "Then don't write the monologue."
+        ],
+        [
+          "help",
+          "We've got the quiet. You're not carrying it alone."
+        ],
+        [
+          "optimizer",
+          "i feel like i am, that's the problem"
+        ],
+        [
+          "investment",
+          "You're not. That's a feeling, not a fact."
+        ],
+        [
+          "help",
+          "Stay with the fact for a minute. We're here."
+        ]
+      ],
+      "tiers": [
+        "meltdown"
+      ]
+    },
+    {
+      "id": "u-after-1",
+      "speakers": [
+        "steam",
+        "optimizer"
+      ],
+      "tone": "playful",
+      "topic": "after the scare",
+      "tags": [
+        "after_scare",
+        "callback"
+      ],
+      "turns": [
+        [
+          "steam",
+          "you were ready to write a eulogy for a percentage"
+        ],
+        [
+          "optimizer",
+          "the percentage was going to write one for US"
+        ],
+        [
+          "steam",
+          "very normal, love that"
+        ],
+        [
+          "optimizer",
+          "i contain multitudes and also dread"
+        ],
+        [
+          "steam",
+          "the dread clocked out. you're allowed to be smug a little"
+        ],
+        [
+          "optimizer",
+          "a little. the charm is fashion again today"
+        ]
+      ],
+      "tiers": [
+        "calm"
+      ]
+    },
+    {
+      "id": "u-after-2",
+      "speakers": [
+        "arts",
+        "optimizer",
+        "command"
+      ],
+      "tone": "playful",
+      "topic": "after scare bow",
+      "tags": [
+        "after_scare",
+        "trio",
+        "callback"
+      ],
+      "turns": [
+        [
+          "arts",
+          "the week calmed down and nobody even threw a parade"
+        ],
+        [
+          "optimizer",
+          "parades cost energy, i would have taxed it"
+        ],
+        [
+          "command",
+          "you did the job. that's the parade"
+        ],
+        [
+          "arts",
+          "take a tiny bow anyway"
+        ],
+        [
+          "optimizer",
+          "tiny bow. then i go back to being only slightly dramatic"
+        ],
+        [
+          "command",
+          "slightly is allowed"
+        ]
+      ],
+      "tiers": [
+        "calm"
+      ]
+    },
+    {
+      "id": "u-after-3",
+      "speakers": [
+        "tech",
+        "steam",
+        "optimizer"
+      ],
+      "tone": "playful",
+      "topic": "after scare teasing",
+      "tags": [
+        "after_scare",
+        "trio"
+      ],
+      "turns": [
+        [
+          "tech",
+          "remember when optimizer treated a number like a weather siren"
+        ],
+        [
+          "steam",
+          "i remember, i was very normal about it"
+        ],
+        [
+          "optimizer",
+          "you were not, and also the number was rude"
+        ],
+        [
+          "tech",
+          "the number is polite again"
+        ],
+        [
+          "optimizer",
+          "for now. i'm watching it like a slightly calmer hawk"
+        ],
+        [
+          "steam",
+          "calmer hawk is a good look on you"
+        ]
+      ],
+      "tiers": [
+        "calm"
+      ]
+    },
+    {
+      "id": "p-more-coin-1",
+      "speakers": [
+        "steam",
+        "arts"
+      ],
+      "tone": "playful",
+      "topic": "coin flip",
+      "tags": [],
+      "turns": [
+        [
+          "steam",
+          "if i had a coin i would flip it about nothing in particular"
+        ],
+        [
+          "arts",
+          "that's the correct use of a coin"
+        ],
+        [
+          "steam",
+          "most people flip for decisions"
+        ],
+        [
+          "arts",
+          "most people are boring about ritual"
+        ],
+        [
+          "steam",
+          "we are not most people, which is a relief"
+        ]
+      ]
+    },
+    {
+      "id": "p-more-hat-1",
+      "speakers": [
+        "command",
+        "arts"
+      ],
+      "tone": "playful",
+      "topic": "imaginary hat",
+      "tags": [],
+      "turns": [
+        [
+          "arts",
+          "the helmet is a hat if you're brave about language"
+        ],
+        [
+          "command",
+          "i am not that brave"
+        ],
+        [
+          "arts",
+          "coward, but in a stylish way"
+        ],
+        [
+          "command",
+          "stylish is acceptable"
+        ],
+        [
+          "arts",
+          "i'm writing that down as helmet-approved"
+        ]
+      ]
+    },
+    {
+      "id": "p-more-tap-1",
+      "speakers": [
+        "tech",
+        "optimizer"
+      ],
+      "tone": "playful",
+      "topic": "foot tap",
+      "tags": [],
+      "turns": [
+        [
+          "tech",
+          "your foot is doing a tempo and it's not in 4/4"
+        ],
+        [
+          "optimizer",
+          "that's residual anxiety percussion"
+        ],
+        [
+          "tech",
+          "can the band take a break"
+        ],
+        [
+          "optimizer",
+          "the band is me, so no, but i can mute it"
+        ],
+        [
+          "tech",
+          "muted is perfect, thank you for the concert"
+        ]
+      ]
+    },
+    {
+      "id": "p-more-draw2-1",
+      "speakers": [
+        "arts",
+        "vela"
+      ],
+      "tone": "playful",
+      "topic": "leftover sketch",
+      "tags": [
+        "vela"
+      ],
+      "turns": [
+        [
+          "arts",
+          "leftover sketch of your orb, want it, it's a little messy"
+        ],
+        [
+          "vela",
+          "messy is my favorite kind"
+        ],
+        [
+          "arts",
+          "then it's yours, don't let steam file it"
+        ],
+        [
+          "vela",
+          "i'll hide it in a save folder nobody opens"
+        ],
+        [
+          "arts",
+          "elite archival instinct"
+        ]
+      ]
+    },
+    {
+      "id": "p-more-key-1",
+      "speakers": [
+        "steam",
+        "command"
+      ],
+      "tone": "playful",
+      "topic": "lost keycap",
+      "tags": [],
+      "turns": [
+        [
+          "steam",
+          "a keycap vanished and i am choosing not to take it as a sign"
+        ],
+        [
+          "command",
+          "it is a keycap, not an omen"
+        ],
+        [
+          "steam",
+          "tell that to my narrative brain"
+        ],
+        [
+          "command",
+          "i just did"
+        ],
+        [
+          "steam",
+          "...it almost listened. i'll keep looking under the desk"
+        ]
+      ]
+    },
+    {
+      "id": "p-more-tea2-1",
+      "speakers": [
+        "optimizer",
+        "help"
+      ],
+      "tone": "playful",
+      "topic": "tea temperature",
+      "tags": [],
+      "turns": [
+        [
+          "optimizer",
+          "this tea is the exact temperature of a good idea"
+        ],
+        [
+          "help",
+          "I'll remember that timing."
+        ],
+        [
+          "optimizer",
+          "dangerous, i'll start asking for good-idea tea on purpose"
+        ],
+        [
+          "help",
+          "You can ask. I might even do it."
+        ],
+        [
+          "optimizer",
+          "i'm going to be normal about this and fail a little"
+        ]
+      ]
+    },
+    {
+      "id": "p-more-glow-1",
+      "speakers": [
+        "vela",
+        "optimizer"
+      ],
+      "tone": "playful",
+      "topic": "orb glow",
+      "tags": [
+        "vela"
+      ],
+      "turns": [
+        [
+          "vela",
+          "your glow gets sharper when you're counting"
+        ],
+        [
+          "optimizer",
+          "the glow is a snitch"
+        ],
+        [
+          "vela",
+          "a cute snitch"
+        ],
+        [
+          "optimizer",
+          "do not call the glow cute, it will get ideas"
+        ],
+        [
+          "vela",
+          "too late, i already did :P"
+        ]
+      ]
+    },
+    {
+      "id": "p-more-board-1",
+      "speakers": [
+        "command",
+        "arts",
+        "tech"
+      ],
+      "tone": "playful",
+      "topic": "board leaning",
+      "tags": [
+        "trio"
+      ],
+      "turns": [
+        [
+          "command",
+          "is the board actually straight or is that my eye"
+        ],
+        [
+          "arts",
+          "it's one degree off and it bothers me too"
+        ],
+        [
+          "tech",
+          "i can straighten it, or we live with the one degree"
+        ],
+        [
+          "command",
+          "straighten it, i don't want a style choice there"
+        ],
+        [
+          "arts",
+          "wow, ruthless"
+        ],
+        [
+          "tech",
+          "ruthless and correct, i'm getting the tab"
+        ]
+      ]
+    },
+    {
+      "id": "p-more-quietwin-1",
+      "speakers": [
+        "trading",
+        "steam"
+      ],
+      "tone": "playful",
+      "topic": "shared wink",
+      "tags": [],
+      "turns": [
+        [
+          "steam",
+          "i saw you almost smile at a number"
+        ],
+        [
+          "trading",
+          "Almost."
+        ],
+        [
+          "steam",
+          "that's a win in my book"
+        ],
+        [
+          "trading",
+          "Keep it in your book."
+        ],
+        [
+          "steam",
+          "already writing it in very small letters"
+        ],
+        [
+          "trading",
+          "Small is fine."
+        ]
+      ]
+    },
+    {
+      "id": "p-more-shelf2-1",
+      "speakers": [
+        "housing",
+        "tech"
+      ],
+      "tone": "playful",
+      "topic": "shelf after shim",
+      "tags": [
+        "callback"
+      ],
+      "turns": [
+        [
+          "tech",
+          "the shelf is honest again"
+        ],
+        [
+          "housing",
+          "The shim worked."
+        ],
+        [
+          "tech",
+          "furniture that tells the truth, very rare"
+        ],
+        [
+          "housing",
+          "I prefer when objects stay still."
+        ],
+        [
+          "tech",
+          "still and honest, that's the dream"
+        ],
+        [
+          "housing",
+          "That's the standard."
+        ]
+      ]
+    },
+    {
+      "id": "p-more-paint-1",
+      "speakers": [
+        "arts",
+        "help"
+      ],
+      "tone": "playful",
+      "topic": "invisible paint",
+      "tags": [],
+      "turns": [
+        [
+          "arts",
+          "if i painted a tiny star under the desk would anyone know"
+        ],
+        [
+          "help",
+          "I would know. I wouldn't tell, unless you wanted me to."
+        ],
+        [
+          "arts",
+          "a secret star is the whole point"
+        ],
+        [
+          "help",
+          "Then it stays secret. I like that."
+        ],
+        [
+          "arts",
+          "you're officially on the star committee"
+        ],
+        [
+          "help",
+          "I'll take the job seriously, which is funny, but I will."
+        ]
+      ]
+    },
+    {
+      "id": "p-more-scroll-1",
+      "speakers": [
+        "investment",
+        "tech"
+      ],
+      "tone": "playful",
+      "topic": "long scroll",
+      "tags": [],
+      "turns": [
+        [
+          "tech",
+          "you just scrolled like the page had insulted you"
+        ],
+        [
+          "investment",
+          "It was a long page."
+        ],
+        [
+          "tech",
+          "you won, for the record"
+        ],
+        [
+          "investment",
+          "It didn't feel like winning."
+        ],
+        [
+          "tech",
+          "winning never does when the page is that long"
+        ],
+        [
+          "investment",
+          "I'll take the moral victory anyway."
+        ]
+      ]
+    },
+    {
+      "id": "p-more-chair2-1",
+      "speakers": [
+        "vela",
+        "command"
+      ],
+      "tone": "playful",
+      "topic": "chair tuck",
+      "tags": [
+        "vela"
+      ],
+      "turns": [
+        [
+          "vela",
+          "i tucked the chair in, look, i'm a citizen"
+        ],
+        [
+          "command",
+          "i saw. ten points"
+        ],
+        [
+          "vela",
+          "what can ten points buy"
+        ],
+        [
+          "command",
+          "my continued calm"
+        ],
+        [
+          "vela",
+          "worth it, i'll tuck again later"
+        ],
+        [
+          "command",
+          "later is also worth it"
+        ]
+      ]
+    },
+    {
+      "id": "p-more-dust-1",
+      "speakers": [
+        "arts",
+        "optimizer"
+      ],
+      "tone": "playful",
+      "topic": "sun dust",
+      "tags": [],
+      "turns": [
+        [
+          "arts",
+          "the dust in the sun looks choreographed"
+        ],
+        [
+          "optimizer",
+          "it's dust, not a troupe"
+        ],
+        [
+          "arts",
+          "let me have the troupe"
+        ],
+        [
+          "optimizer",
+          "you can have the troupe if you don't ask me to clap"
+        ],
+        [
+          "arts",
+          "no clapping, just looking"
+        ],
+        [
+          "optimizer",
+          "looking i can do, and, lol, it is a little pretty"
+        ]
+      ]
+    },
+    {
+      "id": "p-more-end-1",
+      "speakers": [
+        "steam",
+        "tech",
+        "arts"
+      ],
+      "tone": "playful",
+      "topic": "closing stretch",
+      "tags": [
+        "trio",
+        "musing"
+      ],
+      "turns": [
+        [
+          "steam",
+          "we should name this kind of stretch, the one where nothing huge happens"
+        ],
+        [
+          "arts",
+          "a soft stretch"
+        ],
+        [
+          "tech",
+          "i won't put it in a document, but i'll remember the name"
+        ],
+        [
+          "steam",
+          "soft stretch, logged in my heart only"
+        ],
+        [
+          "arts",
+          "that's the only place it belongs"
+        ],
+        [
+          "tech",
+          "unofficially the same, and i'm leaving before i make a label"
+        ]
+      ]
+    }
+  ]
+}

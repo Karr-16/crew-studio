@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>
+  // GitHub Pages serves /crew-studio and /crew-studio/ alike; relative assets need the trailing slash.
+  (function () {
+    var p = location.pathname, last = p.slice(p.lastIndexOf("/") + 1);
+    if (last && last.indexOf(".") === -1) location.replace(p + "/" + location.search + location.hash);
+  })();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0e14">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Crew">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="static/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="static/icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="static/icons/icon-512.png">
+<title>Crew Studio · 3D</title>
+<link rel="stylesheet" href="static/css/base.css?v=public1">
+<link rel="stylesheet" href="static/css/studio.css?v=public1">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./static/vendor/three/three.module.js"
+  }
+}
+</script>
+</head>
+<body class="studio">
+  <div id="canvas-wrap">
+    <div id="loading">
+      <div class="spin" aria-hidden="true"></div>
+      <p>Opening the studio…</p>
+    </div>
+  </div>
+  <header class="hud">
+    <span class="brand">Crew Studio</span>
+    <span class="pill snapshot" id="live" title="Usage snapshot (not live)"><span class="dot"></span><span id="live-text">Snapshot</span></span>
+    <span class="week-use" id="usage-week" hidden></span>
+    <span class="refreshed">Usage as of <time id="updated">—</time></span>
+    <button class="chat-btn" id="chat-btn" type="button" aria-expanded="false" aria-controls="crew-chat">Crew chat</button>
+  </header>
+  <p class="hint" id="hint">Drag to look · pinch to zoom · double-tap a bot</p>
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="panel sheet" id="panel" hidden aria-label="Bot details">
+    <div class="sheet-handle" aria-hidden="true"><span></span></div>
+    <header class="phead">
+      <div class="pava"><img alt="" hidden><span></span></div>
+      <div class="pwho"><h2 class="pname"></h2><div class="plane"></div><div class="pusage" hidden></div></div>
+      <button class="pclose" type="button" aria-label="Close">&times;</button>
+    </header>
+    <div class="pbody"></div>
+  </aside>
+  <section class="board-overlay sheet" id="board-overlay" hidden aria-label="Crew board">
+    <div class="sheet-handle" aria-hidden="true"><span></span></div>
+    <header class="clog-head">
+      <h2>Crew board</h2>
+      <button class="clog-close" id="board-close" type="button" aria-label="Close board">&times;</button>
+    </header>
+    <div class="kanban" id="kanban"></div>
+  </section>
+  <section class="crew-chat sheet" id="crew-chat" hidden aria-label="Crew chat">
+    <div class="sheet-handle" aria-hidden="true"><span></span></div>
+    <header class="clog-head">
+      <div class="clog-tabs" role="tablist" aria-label="Chat channels">
+        <button class="clog-tab" id="tab-chat" type="button" role="tab" aria-selected="true" aria-controls="chat-log" tabindex="0">Crew chat</button>
+        <button class="clog-tab" id="tab-ops" type="button" role="tab" aria-selected="false" aria-controls="ops-log" tabindex="-1">Ops</button>
+      </div>
+      <button class="clog-close" id="chat-close" type="button" aria-label="Close chat">&times;</button>
+    </header>
+    <div class="clog" id="chat-log" role="tabpanel log" aria-labelledby="tab-chat" aria-live="polite"></div>
+    <div class="clog" id="ops-log" role="tabpanel log" aria-labelledby="tab-ops" hidden></div>
+  </section>
+  <script type="module" src="static/js/studio.js?v=public1"></script>
+</body>
+</html>

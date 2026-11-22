@@ -1,0 +1,39 @@
+{
+  "as_of": "2026-11-22T04:33:52-05:00",
+  "percent": 50.2,
+  "tier": "twitchy",
+  "reset_at": "2026-11-27T12:16:00-05:00",
+  "period": "this_week",
+  "bots": {
+    "command": {
+      "share": 64
+    },
+    "steam": {
+      "share": 10
+    },
+    "investment": {
+      "share": 6
+    },
+    "trading": {
+      "share": 4
+    },
+    "tech": {
+      "share": 4
+    },
+    "help": {
+      "share": 3
+    },
+    "optimizer": {
+      "share": 2
+    },
+    "housing": {
+      "share": 2
+    },
+    "arts": {
+      "share": 2
+    }
+  },
+  "missing": [
+    "vela"
+  ]
+}
