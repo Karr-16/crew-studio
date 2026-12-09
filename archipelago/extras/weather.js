@@ -5,7 +5,7 @@
 // (or ?weather=0.55 to pin the weather clock to a schedule position).
 
 const STATES = {            // target weights: cover, fog, rain, storm, rainbow
-  clear:   [0.45, 0, 0, 0, 0],
+  clear:   [0.55, 0, 0, 0, 0],
   fog:     [0.2, 1, 0, 0, 0],
   rain:    [1, 0.15, 1, 0, 0],
   rainbow: [0.5, 0, 0, 0, 1],
@@ -251,7 +251,7 @@ export default {
       const rainW = bump(c, 0.47, 0.60, 0.045);
       const rbW = bump(c, 0.585, 0.70, 0.035);
       const stW = bump(cs, 0.84, 1.07, 0.05);
-      T[0] = Math.min(1, 0.44 + 0.56 * rainW + 0.66 * stW + 0.15 * rbW - 0.15 * fogW);
+      T[0] = Math.min(1, 0.52 + 0.48 * rainW + 0.66 * stW + 0.15 * rbW - 0.15 * fogW);
       T[1] = Math.max(fogW, 0.25 * stW, 0.12 * rainW);
       T[2] = Math.max(rainW, 0.9 * stW);
       T[3] = stW;
@@ -281,7 +281,7 @@ export default {
         flashT += dt;
         if (stormW > 0.3) {
           nextStrike -= dt * stormW;
-          if (nextStrike <= 0) { strike(); flashT = 0; pulses = 1 + Math.floor(rng() * 3); nextStrike = 2.5 + rng() * 6; }
+          if (nextStrike <= 0) { strike(); flashT = 0; pulses = 1 + Math.floor(rng() * 3); nextStrike = 1.5 + rng() * 4.5; }
         }
         flash = 0;
         for (let p = 0; p < pulses; p++) { const s = flashT - p * 0.13; if (s >= 0) flash = Math.max(flash, Math.exp(-s * 14) * (1 - p * 0.2)); }
@@ -307,10 +307,11 @@ export default {
         lights.sun.intensity *= 1 - 0.62 * heavy - 0.25 * fogW;
         lights.moon.intensity *= 1 - 0.5 * heavy;
         lights.hemi.intensity *= 1 - 0.12 * heavy;
-        lights.hemi.intensity += flash * 1.8;
+        lights.hemi.intensity += flash * 1.2;
         lights.hemi.color.lerp(flashCol, flash);
         overcast(ocean.material.color, rainSea, heavy * 0.5, heavy * 0.1);
-        ocean.material.color.lerp(cB, fogW * 0.2);
+        ocean.material.color.lerp(cB, fogW * 0.4);
+        lights.hemi.intensity *= 1 + 0.35 * fogW;
 
         // ----- clouds -----
         windA += dt * 0.004;
@@ -318,7 +319,7 @@ export default {
         cloudMat.color.copy(white).lerp(cloudGrey, rainW * 0.85).lerp(cloudStorm, stormW * 0.9);
         cloudMat.emissive.copy(hor).multiplyScalar(0.32 * (1 - 0.5 * heavy) + 0.15 * night);
         cloudMat.emissive.r += 0.025 * night; cloudMat.emissive.g += 0.03 * night; cloudMat.emissive.b += 0.05 * night;
-        cloudMat.emissive.lerp(flashCol, flash * 0.9);
+        cloudMat.emissive.lerp(flashCol, flash * 0.6);
         const sd = env.sunDir, sy = Math.max(sd.y, 0.35);
         shadowMat.opacity = 0.3 * day * (1 - 0.75 * heavy) * (1 - fogW);
         let si = 0;

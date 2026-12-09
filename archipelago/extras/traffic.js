@@ -43,7 +43,7 @@ export default {
           } else _c.setHex(cc);
           for (let j = 0; j < 3; j++) { const q = (o + i + j) * 3; col[q] = _c.r; col[q + 1] = _c.g; col[q + 2] = _c.b; }
         }
-        o += cnt; g.dispose && g !== p && null;
+        o += cnt;
       }
       const geo = new THREE.BufferGeometry();
       geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
@@ -899,7 +899,7 @@ export default {
         if (h.mode === 1) k = night * (h.obj && buoysBlink(h));
         else if (h.mode === 2) k = 0.12 + 0.95 * night;
         else if (h.mode === 3) k = night * (0.75 + 0.15 * Math.sin(t * 11 + h.ph) + 0.1 * Math.sin(t * 27 + h.ph));
-        gpCol[g * 3] = h.r * k; gpCol[g * 3 + 1] = h.g * k; gpCol[g * 3 + 2] = h.b * k; gpSize[g] = h.size;
+        gpCol[g * 3] = h.r * k; gpCol[g * 3 + 1] = h.g * k; gpCol[g * 3 + 2] = h.b * k; gpSize[g] = h.size * 1.4;
       }
       gpGeo.attributes.position.needsUpdate = true; gpGeo.attributes.aCol.needsUpdate = true; gpGeo.attributes.aSize.needsUpdate = true;
       gpGeo.setDrawRange(0, gpN);
