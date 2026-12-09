@@ -47,6 +47,7 @@ export default {
       r -= 17 * Math.exp(-Math.pow(angDiff(th, Math.PI / 2 + 0.25) / 0.7, 2));   // back: cliffs straight into the sea
       r -= 15 * Math.exp(-Math.pow(angDiff(th, BAY) / 0.28, 2));                 // the bay
       r += 6 * Math.exp(-Math.pow(angDiff(th, BAY + 0.62) / 0.22, 2));           // headland closing the bay
+      r += 12 * Math.exp(-Math.pow(angDiff(th, -Math.PI / 2) / 0.12, 2));        // shingle spit: the landing, facing the ring centre
       return Math.min(r, 63);
     };
     // waterfall geometry: river on the plateau -> lip -> pool -> stream -> bay
@@ -220,6 +221,7 @@ export default {
       { x: 57, z: 17, h: 22, r: 4.8 },
       { x: 33, z: 55, h: 15, r: 4.0 },
       { x: -55, z: 27, h: 19, r: 4.5 },
+      { x: 50, z: -33, h: 13, r: 3.6, bunting: true },   // faces Lanternhaven: its gannets line their nests with stolen bunting
     ];
     const nestSpots = [];
     {
@@ -250,6 +252,7 @@ export default {
         const cap = new THREE.CylinderGeometry(r * 0.95, r * 1.05, 1.0, 7);
         jitter(cap, 0.35);
         parts.push({ g: cap, m: M(s.x, s.h + 0.3, s.z), c: (px, py) => py > s.h + 0.5 ? C(rng() < 0.4 ? 0xe9e6d8 : 0x7e9c47) : C(0x8f8a7a) });
+        if (s.bunting) s.n0 = nestSpots.length;
         for (let i = 0; i < Math.round(s.r * 3.4); i++) {
           const a = rng() * Math.PI * 2, rr = Math.sqrt(rng()) * r * 0.8;
           nestSpots.push([s.x + Math.cos(a) * rr, s.h + 0.85, s.z + Math.sin(a) * rr]);
@@ -257,6 +260,68 @@ export default {
       }
       group.add(new THREE.Mesh(merge(parts), matFlat));
     }
+    // ---------- the stack facing Lanternhaven: gannets have woven its bunting into their nests
+    const BS = stacks.find((q) => q.bunting);
+    const FLAGCOL = [0xe04a3a, 0xf2c14e, 0x3a7fc2, 0xf4f1ea, 0x4aa36a];   // Lanternhaven's bunting colours
+    const flagGeo = new THREE.BufferGeometry();
+    flagGeo.setAttribute('position', new THREE.Float32BufferAttribute([-0.4, 0, 0, 0.4, 0, 0, 0, -0.8, 0], 3)); flagGeo.computeVertexNormals();
+    const flagMat = new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: 0.8, flatShading: true });
+    const flagList = [];
+    {
+      const nn = Math.round(BS.r * 3.4);
+      for (let i = BS.n0; i < BS.n0 + nn; i++) {
+        const p = nestSpots[i];
+        for (let k = 0; k < 3; k++) { const a = rng() * 6.28; flagList.push({ x: p[0] + Math.cos(a) * 0.55, y: p[1] - 0.25, z: p[2] + Math.sin(a) * 0.55, ry: a + Math.PI / 2, rx: -1.1 - rng() * 0.4, amp: 0.12, ph: rng() * 6.28, s: 0.9 }); }
+      }
+      // a torn length snagged on the summit, draped down the face toward Lanternhaven
+      const dL = Math.atan2(-0.59, 0.81), pts = [];
+      for (let k = 0; k <= 14; k++) {
+        const t = k / 14, a = dL - 0.8 + t * 1.5, y = BS.h + 0.9 - t * 6.5 - Math.sin(Math.PI * t) * 1.6;
+        const rr = BS.r * (0.95 + t * 0.35) + 0.35;
+        pts.push(new THREE.Vector3(BS.x + Math.cos(a) * rr, y, BS.z + Math.sin(a) * rr));
+        if (k > 0 && k < 14) flagList.push({ x: pts[k].x, y: pts[k].y, z: pts[k].z, ry: -a + Math.PI / 2, rx: 0, amp: 0.45, ph: k * 0.7, s: 1.5 });
+      }
+      const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0x3a332c }));
+      group.add(line);
+    }
+    const flags = new THREE.InstancedMesh(flagGeo, flagMat, flagList.length);
+    flagList.forEach((f, i) => flags.setColorAt(i, tmpC.setHex(FLAGCOL[i % FLAGCOL.length])));
+    flags.castShadow = false; group.add(flags);
+
+    // ---------- the landing: a shingle spit ending in flat, wave-washed basalt shelves (facing the ring centre)
+    const LAND = { x: 0, z: -63 }, tidePools = [];
+    {
+      const parts = [];
+      const slabs = [[0, -63.6, 3.3, 1.35], [-3.4, -61.0, 2.5, 1.0], [3.3, -60.6, 2.3, 1.6], [1.4, -66.6, 1.9, 0.55], [-2.2, -65.8, 1.5, 0.3]];
+      for (const [x, z, r, top] of slabs) {
+        const g = new THREE.CylinderGeometry(r, r * 1.2, top + 5, 8, 2); jitter(g, 0.35);
+        const a = g.attributes.position.array;
+        for (let i = 0; i < a.length; i += 3) if (a[i + 1] > (top + 5) / 2 - 0.01) a[i + 1] = (top + 5) / 2 + (rng() - 0.5) * 0.12;   // flat, walkable tops
+        parts.push({ g, m: M(x, top - (top + 5) / 2, z, 0, rng() * 6, 0), c: (px, py, pz) => {
+          if (py > top - 0.15) return vary(C(rng() < 0.2 ? 0x8a9460 : 0x9a928a), 0.12);
+          if (py < 0.6) return vary(C(rng() < 0.25 ? 0xd8d4c8 : 0x4f5e3f), 0.15);   // algae and barnacles at the tide line
+          return vary(C(0x6e6760), 0.12);
+        } });
+      }
+      // driftwood log washed up on the spit
+      const lx = -4.5, lz = -57.5, ly = height(lx, lz);
+      parts.push({ g: new THREE.CylinderGeometry(0.32, 0.42, 6.5, 6), m: M(lx, ly + 0.25, lz, 0, 0.5, Math.PI / 2 - 0.05), c: (px, py) => vary(C(0xcdc2b0), 0.1) });
+      parts.push({ g: new THREE.CylinderGeometry(0.08, 0.2, 1.8, 4), m: M(lx + 1.6, ly + 0.9, lz - 0.6, 0.3, 0, -0.6), c: 0xbdb2a0 });
+      parts.push({ g: new THREE.CylinderGeometry(0.42, 0.42, 0.06, 6), m: M(lx - 2.75, ly + 0.43, lz + 1.58, 0, 0.5, Math.PI / 2 - 0.05), c: 0x9a8a70 });
+      // starfish and urchins in the tide pools
+      const star = new THREE.Shape();
+      for (let i = 0; i < 10; i++) { const a = (i / 10) * Math.PI * 2, rr = i % 2 ? 0.14 : 0.42; i ? star.lineTo(Math.cos(a) * rr, Math.sin(a) * rr) : star.moveTo(rr, 0); }
+      const starG = new THREE.ExtrudeGeometry(star, { depth: 0.08, bevelEnabled: false }); starG.rotateX(-Math.PI / 2);
+      const pools = [[0.6, -63.2, 1.35, 1.1], [-3.1, -61.2, 1.0, 0.8], [3.0, -60.9, 1.6, 0.7]];
+      for (const [x, z, y, r] of pools) {
+        tidePools.push([x, y, z, r]);
+        for (let k = 0; k < 2; k++) parts.push({ g: starG, m: M(x + (rng() - 0.5) * r, y + 0.07, z + (rng() - 0.5) * r, 0, rng() * 6, 0), c: [0xe8742c, 0x9a3fa8, 0xd8b04a][Math.floor(rng() * 3)] });
+        const u = new THREE.IcosahedronGeometry(0.2, 0); jitter(u, 0.12);
+        parts.push({ g: u, m: M(x + (rng() - 0.5) * r, y + 0.1, z + (rng() - 0.5) * r), c: 0x3a1f4a });
+      }
+      group.add(new THREE.Mesh(merge(parts), matFlat));
+    }
+
     // ledge nests on the plateau rim
     for (let i = 0; i < 900 && nestSpots.length < 170; i++) {
       const th = rng() * Math.PI * 2, rb = rbAt(th);
@@ -441,6 +506,7 @@ export default {
       const x = Math.cos(th) * rr, z = Math.sin(th) * rr; spots.rock.push([x, height(x, z), z, 0]);
     }
     // seal haul-out rocks on the headland side of the bay
+    spots.rock = spots.rock.filter((p) => (p[0] - LAND.x) ** 2 + (p[2] - LAND.z) ** 2 > 64);
     const SEAL_ROCK = { x: Math.cos(BAY - 0.55) * (rcAt(BAY - 0.55) + 6), z: Math.sin(BAY - 0.55) * (rcAt(BAY - 0.55) + 6) };
     instance(rockGeo, matFlat, spots.rock.concat([[SEAL_ROCK.x, -1.5, SEAL_ROCK.z, -1], [SEAL_ROCK.x + 3.5, -1.8, SEAL_ROCK.z + 2, -2]]), (d, p) => {
       let s = 0.6 + rng() * 1.6;
@@ -508,6 +574,9 @@ export default {
     {
       const pool = new THREE.Mesh(new THREE.CircleGeometry(5.6, 18), streamMat);
       pool.rotation.x = -Math.PI / 2; pool.position.set(POOL.x, poolH - 0.4, POOL.z); pool.castShadow = false; group.add(pool);
+    }
+    for (const [x, y, z, r] of tidePools) {
+      const pool = new THREE.Mesh(new THREE.CircleGeometry(r, 10), streamMat); pool.rotation.x = -Math.PI / 2; pool.position.set(x, y + 0.04, z); pool.castShadow = false; group.add(pool);
     }
     // spray / mist puffs at the plunge pool
     const mistMat = new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.55, roughness: 1, flatShading: true, emissive: 0x6fd8ff, emissiveIntensity: 0 });
@@ -692,17 +761,23 @@ export default {
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
       return merge([{ g, c: (x) => (Math.abs(x) > 1.9 ? C(0x1d1d22) : C(0xf4f4f0)) }]);
     };
-    const NB = 38;
+    const NB = 44, NCARRY = 3;
     const birdsB = new THREE.InstancedMesh(birdBody, birdMat, NB), birdsR = new THREE.InstancedMesh(wingGeo(1), birdMat, NB), birdsL = new THREE.InstancedMesh(wingGeo(-1), birdMat, NB);
     for (const b of [birdsB, birdsR, birdsL]) { b.castShadow = false; b.frustumCulled = false; group.add(b); }
     const gyres = [
       { x: 44, z: 40, y: 40, r: 14 }, { x: 14, z: 16, y: 58, r: 9 }, { x: 52, z: 22, y: 30, r: 11 }, { x: -20, z: -30, y: 22, r: 16 },
     ];
+    const buntGyre = { x: BS.x - 2, z: BS.z + 2, y: BS.h + 9, r: 9 };
     const birds = [];
     for (let i = 0; i < NB; i++) {
-      const g = gyres[i % gyres.length];
+      const g = i >= NB - 6 ? buntGyre : gyres[i % gyres.length];
       birds.push({ g, a: rng() * 6.28, sp: (0.25 + rng() * 0.25) * (rng() < 0.5 ? 1 : -1), r: g.r * (0.6 + rng() * 0.7), y: g.y - rng() * 8, ph: rng() * 6.28, s: 0.8 + rng() * 0.4, fl: 7 + rng() * 3 });
     }
+    // three of them fly home trailing scraps of bunting
+    const pennants = new THREE.InstancedMesh(flagGeo, flagMat, NCARRY * 2);
+    for (let i = 0; i < NCARRY * 2; i++) pennants.setColorAt(i, tmpC.setHex(FLAGCOL[(i * 2 + 1) % 3]));
+    pennants.castShadow = false; pennants.frustumCulled = false; group.add(pennants);
+    const mP = new THREE.Matrix4(), mQ = new THREE.Matrix4();
     // nesting colony (static-ish, heads turn)
     const nestGeo = merge([
       { g: new THREE.OctahedronGeometry(0.42, 0), m: M(0, 0.4, 0, 0.3, 0, 0, 0.9, 1.1, 1.3), c: (x, y, z) => (z < -0.1 ? C(0xbfc3c6) : C(0xf8f8f4)) },
@@ -830,7 +905,7 @@ export default {
       });
       tail.add(new THREE.Mesh(fl, matFlat));
     }
-    const WH = { x: Math.cos(BAY) * 57, z: Math.sin(BAY) * 57, tx: -Math.sin(BAY), tz: Math.cos(BAY) };   // swims across the mouth of the bay
+    const WA = BAY - 0.12, WH = { x: Math.cos(WA) * 56, z: Math.sin(WA) * 56, tx: -Math.sin(WA), tz: Math.cos(WA) };   // swims across the mouth of the bay
     whale.scale.setScalar(1.15);
     whale.position.set(WH.x, -12, WH.z);
     group.add(whale);
@@ -909,8 +984,22 @@ export default {
           const f = glide ? 0.08 : Math.sin(t * b.fl + b.ph) * 0.6;
           mW.makeRotationZ(f); mT.multiplyMatrices(dummy.matrix, mW); birdsR.setMatrixAt(i, mT);
           mW.makeRotationZ(-f); mT.multiplyMatrices(dummy.matrix, mW); birdsL.setMatrixAt(i, mT);
+          const c = i - (NB - NCARRY);
+          if (c >= 0) for (let k = 0; k < 2; k++) {
+            // hangs from the beak and streams back beneath the body
+            mQ.makeRotationX(-1.25 + Math.sin(t * 9 + k * 1.7 + b.ph) * 0.25); mQ.setPosition(0, -0.15 - k * 0.05, 1.1 - k * 0.75);
+            mP.multiplyMatrices(dummy.matrix, mQ); pennants.setMatrixAt(c * 2 + k, mP);
+          }
         }
         birdsB.instanceMatrix.needsUpdate = birdsR.instanceMatrix.needsUpdate = birdsL.instanceMatrix.needsUpdate = true;
+        pennants.instanceMatrix.needsUpdate = true;
+        // bunting: nest scraps stir, the snagged string flutters
+        for (let i = 0; i < flagList.length; i++) {
+          const f = flagList[i];
+          dummy.position.set(f.x, f.y, f.z); dummy.rotation.set(f.rx + Math.sin(t * 3.1 + f.ph) * f.amp, f.ry, 0); dummy.scale.setScalar(f.s);
+          dummy.updateMatrix(); flags.setMatrixAt(i, dummy.matrix);
+        }
+        flags.instanceMatrix.needsUpdate = true;
 
         // nesting colony: birds turn and preen
         for (let i = 0; i < nestN; i++) {
@@ -933,7 +1022,7 @@ export default {
         // humpback cycle (28s): swim deep -> surface & blow twice -> arch and fluke-up dive
         const T = 28, tw = t + T * 0.3, cyc = Math.floor(tw / T), s = (tw % T) / T;
         if (cyc !== prevCycle) { prevCycle = cyc; blows = 0; }
-        const travel = (s - 0.5) * 28;
+        const travel = (s - 0.5) * 20;
         let y = -12, pitch = 0, show = true;
         if (s < 0.28) { y = -12; show = false; }
         else if (s < 0.36) { const k = (s - 0.28) / 0.08; y = -12 + (12 - 1.0) * (1 - (1 - k) * (1 - k)); pitch = 0.25 * (1 - k); }

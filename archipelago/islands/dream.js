@@ -96,6 +96,8 @@ export default {
       return mat;
     }
 
+    let crescentMat = null, dockLampMat = null, dreamLamp = null; const dockGlows = [];
+
     // ---------------- the island ----------------
     {
       const g = new THREE.IcosahedronGeometry(1, 5);
@@ -596,10 +598,133 @@ export default {
     const fireflies = new THREE.Points(ffGeo, ffMat);
     group.add(fireflies);
 
+    // ---------------- the dream-pier: stepping stones of light to a floating crescent ----------------
+    // Boats from the other islands arrive at local (0, 0, -66), facing the ring's centre.
+    const pierMat = shimmerize(new THREE.MeshStandardMaterial({ color: 0xffffff, flatShading: true, roughness: 0.35, metalness: 0.1, emissive: 0xffffff, emissiveIntensity: 0.08 }), 0.2);
+    const NST = 9;
+    const stoneGeo = (() => {   // a moonstone disc: bevelled hexagon top, tapering to a crystal keel
+      const g = new THREE.LatheGeometry([[0, -2.2], [0.55, -1.0], [1.0, -0.3], [1.05, 0.1], [0.85, 0.3], [0, 0.32]].map(([x, y]) => new THREE.Vector2(x, y)), 6);
+      g.computeVertexNormals(); return g;
+    })();
+    const stones = new THREE.InstancedMesh(stoneGeo, pierMat, NST); stones.castShadow = false;
+    const stoneBase = [];
+    {
+      const c = new THREE.Color(), pal = [0xd9ccff, 0xbfefff, 0xffd6f0];
+      for (let i = 0; i < NST; i++) {
+        const k = i / (NST - 1), z = -37 - k * 18.5, x = Math.sin(k * 3.6) * 3.2;
+        const y = Math.max(groundY(x, z) + 0.4, 2.2 + k * 0.9);
+        const sc = 1.9 - k * 0.25 + (i % 2) * 0.2;
+        stoneBase.push({ x, y, z, sc, rot: rng() * TAU, ph: rng() * TAU });
+        stones.setColorAt(i, c.setHex(pal[i % 3]));
+      }
+    }
+    group.add(stones);
+    const dock = new THREE.Group(); dock.position.set(0, 3.4, -60); group.add(dock);
+    {
+      const pts = [];
+      for (let i = 0; i <= 28; i++) { const a = THREE.MathUtils.degToRad(40 + (i / 28) * 280); pts.push(new THREE.Vector2(Math.cos(a) * 7, Math.sin(a) * 7)); }
+      for (let i = 0; i <= 20; i++) { const a = THREE.MathUtils.degToRad(301.5 - (i / 20) * 243); pts.push(new THREE.Vector2(2.6 + Math.cos(a) * 5.25, Math.sin(a) * 5.25)); }
+      const g = new THREE.ExtrudeGeometry(new THREE.Shape(pts), { depth: 0.9, bevelEnabled: true, bevelThickness: 0.35, bevelSize: 0.35, bevelSegments: 2 });
+      g.rotateX(-Math.PI / 2); g.rotateY(Math.PI / 2);
+      crescentMat = new THREE.MeshStandardMaterial({ color: 0xece8ff, flatShading: true, roughness: 0.4, emissive: 0x9fb0ff, emissiveIntensity: 0.1 });
+      const crescent = new THREE.Mesh(g, crescentMat);
+      dock.add(crescent);
+      // crystal keel hanging beneath the crescent
+      for (let i = 0; i < 9; i++) {
+        const a = THREE.MathUtils.degToRad(70 + i * 27), r = 6.2;
+        const k = new THREE.Mesh(crystalGeo, crystalMat); k.castShadow = false;
+        const h = 1.2 + (1 - Math.abs(i - 4) / 4) * 1.8;
+        k.scale.set(0.55, h, 0.55); k.rotation.x = Math.PI;
+        const sx = Math.cos(a) * r, sy = Math.sin(a) * r;          // in shape space (x, y)
+        k.position.set(-sy, -h * 0.7, -sx);                         // after rotateX(-90) + rotateY(90)
+        dock.add(k);
+      }
+      // two moon-lanterns on the horns, guiding boats in
+      const lampMat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xdfe8ff, emissiveIntensity: 0.4 });
+      const postCol = (u, dy, c) => c.setHex(0xb4acd8).lerp(new THREE.Color(0xf6f3ff), u);
+      for (const sgn of [-1, 1]) {
+        const base = V3(sgn * 4.6, 1.1, -5.0);
+        const curve = new THREE.CatmullRomCurve3([base, base.clone().add(V3(0, 3, 0.3)), base.clone().add(V3(-sgn * 0.6, 5.6, -0.6)), base.clone().add(V3(-sgn * 1.8, 6.2, -1.2))]);
+        dock.add(new THREE.Mesh(taperTube(curve, 14, 5, u => 0.35 - u * 0.22, postCol), woodMat));
+        const orb = new THREE.Mesh(new THREE.IcosahedronGeometry(0.75, 2), lampMat); orb.castShadow = false;
+        orb.position.copy(curve.getPointAt(1)).add(V3(0, -1.0, 0)); dock.add(orb);
+        const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: sparkTex, color: 0xcfdcff, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0 }));
+        glow.scale.set(5, 5, 1); glow.position.copy(orb.position); dock.add(glow); dockGlows.push(glow);
+      }
+      dockLampMat = lampMat;
+    }
+
+    // ---------------- the serpent's dream: a bubble holding the neighbours ----------------
+    // She dreams of the islands next door: Lanternhaven's lighthouse, a Gearhaven gear,
+    // Axiom's golden knot and Gannet Holm's humpback, turning slowly in a soap-film bubble.
+    const bubbleC = snorePos.clone().add(V3(0, 16, -2));
+    const bubbleU = THREE.UniformsUtils.merge([THREE.UniformsLib.fog, { uTime: { value: 0 }, uNight: { value: 0 } }]);
+    const bubble = new THREE.Mesh(new THREE.IcosahedronGeometry(6.2, 4), new THREE.ShaderMaterial({
+      uniforms: bubbleU, transparent: true, depthWrite: false, fog: true,
+      vertexShader: `varying vec3 vN; varying vec3 vV; varying vec3 vP;
+        #include <fog_pars_vertex>
+        void main(){ vP = position; vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+          vN = normalize(normalMatrix * normal); vV = -mvPosition.xyz; gl_Position = projectionMatrix * mvPosition;
+          #include <fog_vertex>
+        }`,
+      fragmentShader: `uniform float uTime; uniform float uNight; varying vec3 vN; varying vec3 vV; varying vec3 vP;
+        #include <fog_pars_fragment>
+        void main(){
+          float fr = pow(1.0 - abs(dot(normalize(vN), normalize(vV))), 2.2);
+          float swirl = sin(vP.y * 1.3 + sin(vP.x * 0.9 + uTime * 0.6) * 2.0 + uTime * 0.4);
+          vec3 irid = 0.55 + 0.45 * cos(6.2831 * (fr * 0.9 + swirl * 0.12 + uTime * 0.03 + vec3(0.0, 0.33, 0.67)));
+          vec3 col = irid * (0.7 + 0.6 * uNight);
+          float a = clamp(fr * 0.95 + 0.06 + uNight * 0.06, 0.0, 0.92);
+          gl_FragColor = vec4(col, a);
+          #include <tonemapping_fragment>
+          #include <colorspace_fragment>
+          #include <fog_fragment>
+        }`,
+    }));
+    bubble.castShadow = false; bubble.renderOrder = 3; bubble.position.copy(bubbleC); group.add(bubble);
+    const dream = new THREE.Group(); dream.position.copy(bubbleC); dream.scale.setScalar(1.45); group.add(dream);
+    const ghost = hex => new THREE.MeshStandardMaterial({ color: hex, emissive: hex, emissiveIntensity: 0.25, flatShading: true, transparent: true, opacity: 0.88, roughness: 0.5 });
+    const dreamMats = [], dreamItems = [];
+    const addDream = (obj, mats, ang, y) => { obj.traverse(o => { if (o.isMesh) o.castShadow = false; }); dream.add(obj); dreamMats.push(...mats); dreamItems.push({ obj, ang, y }); };
+    {
+      // Gearhaven: a brass gear
+      const gm = ghost(0xe0a040), shape = new THREE.Shape(), teeth = 10;
+      for (let i = 0; i < teeth * 4; i++) {
+        const a = (i / (teeth * 4)) * TAU, r = (i % 4 < 2) ? 1.35 : 1.05;
+        i === 0 ? shape.moveTo(Math.cos(a) * r, Math.sin(a) * r) : shape.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+      }
+      const hole = new THREE.Path(); hole.absarc(0, 0, 0.4, 0, TAU, true); shape.holes.push(hole);
+      const gg = new THREE.ExtrudeGeometry(shape, { depth: 0.35, bevelEnabled: false, curveSegments: 6 }); gg.center();
+      const gear = new THREE.Mesh(gg, gm); const gh = new THREE.Group(); gh.add(gear);
+      addDream(gh, [gm], 0, 0.4);
+      // Axiom: the golden knot that never comes undone
+      const km = ghost(0xf2c14e);
+      addDream(new THREE.Mesh(new THREE.TorusKnotGeometry(0.75, 0.2, 72, 6), km), [km], TAU / 4, -0.3);
+      // Lanternhaven: a striped lighthouse with a blinking lamp
+      const lw = ghost(0xf4efe6), lr = ghost(0xd9573b), lamp = ghost(0xffd27a);
+      const lh = new THREE.Group();
+      for (let i = 0; i < 4; i++) {
+        const seg = new THREE.Mesh(new THREE.CylinderGeometry(0.42 - i * 0.05 - 0.05, 0.42 - i * 0.05, 0.55, 8), i % 2 ? lr : lw);
+        seg.position.y = -0.8 + i * 0.55; lh.add(seg);
+      }
+      const lt = new THREE.Mesh(new THREE.IcosahedronGeometry(0.3, 1), lamp); lt.position.y = 1.65; lh.add(lt);
+      const cap = new THREE.Mesh(new THREE.ConeGeometry(0.35, 0.4, 8), lr); cap.position.y = 2.05; lh.add(cap);
+      addDream(lh, [lw, lr], TAU / 2, -0.4); dreamLamp = lamp;
+      // Gannet Holm: a humpback diving through the dream
+      const wm = ghost(0x4a6a9a), wb = ghost(0xdfe6f2);
+      const whale = new THREE.Group();
+      const body = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 1), wm); body.scale.set(0.55, 0.48, 1.4); whale.add(body);
+      const belly = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 1), wb); belly.scale.set(0.45, 0.3, 1.2); belly.position.y = -0.18; whale.add(belly);
+      const fluke = new THREE.Mesh(new THREE.ConeGeometry(0.55, 0.9, 4), wm); fluke.scale.set(1.6, 1, 0.3); fluke.rotation.x = -Math.PI / 2; fluke.position.z = -1.6; whale.add(fluke);
+      for (const s of [-1, 1]) { const fin = new THREE.Mesh(new THREE.ConeGeometry(0.15, 1.1, 4), wm); fin.rotation.z = s * 1.9; fin.position.set(s * 0.7, -0.15, 0.4); whale.add(fin); }
+      addDream(whale, [wm, wb], TAU * 0.75, 0.1);
+    }
+
     // ---------------- animation ----------------
     const eyeMats = [];
     head.traverse(o => { if (o.isMesh && o.material.emissive && o.material.color.getHex() === 0x2a2056) eyeMats.push(o.material); });
     const eyeMat = eyeMats[0];
+    const _m = new THREE.Matrix4(), _p = new THREE.Vector3(), _q = new THREE.Quaternion(), _s = new THREE.Vector3(), _up = new THREE.Vector3(0, 1, 0);
     return {
       group,
       update(t, dt, env) {
@@ -632,7 +757,7 @@ export default {
         for (let i = 0; i < NZ; i++) {
           const k = (zK[i] + t * 0.06) % 1;
           zPos[i * 3] = snorePos.x + Math.sin(k * 9 + i) * k * 2;
-          zPos[i * 3 + 1] = snorePos.y + k * 14;
+          zPos[i * 3 + 1] = snorePos.y + k * 11;
           zPos[i * 3 + 2] = snorePos.z + Math.cos(k * 7 + i) * k * 2;
         }
         zGeo.attributes.position.needsUpdate = true;
@@ -657,6 +782,32 @@ export default {
           r.holder.position.set(Math.cos(a) * r.orbitR, r.y + Math.sin(t * 0.6 + r.bob) * 1.4, Math.sin(a) * r.orbitR);
           r.holder.rotation.y = t * r.spin;
         }
+
+        // the dream-pier: stones bob on their own breaths, crescent sways, lanterns light up at dusk
+        for (let i = 0; i < NST; i++) {
+          const b = stoneBase[i];
+          _m.compose(_p.set(b.x, b.y + Math.sin(t * 0.9 + b.ph) * 0.35, b.z), _q.setFromAxisAngle(_up, b.rot + Math.sin(t * 0.3 + b.ph) * 0.2), _s.set(b.sc, b.sc, b.sc));
+          stones.setMatrixAt(i, _m);
+        }
+        stones.instanceMatrix.needsUpdate = true;
+        pierMat.emissiveIntensity = 0.08 + n * (0.9 + Math.sin(t * 1.1) * 0.15);
+        dock.position.y = 3.4 + Math.sin(t * 0.7) * 0.3; dock.rotation.z = Math.sin(t * 0.5) * 0.02;
+        dockLampMat.emissiveIntensity = 0.4 + n * 2.0;
+        crescentMat.emissiveIntensity = 0.1 + n * 0.7;
+        for (const g of dockGlows) g.material.opacity = n * 0.9;
+
+        // the dream bubble breathes with her; the neighbours drift inside it
+        const bs = 1 + br * 0.04; bubble.scale.set(bs, bs, bs);
+        bubble.position.y = bubbleC.y + Math.sin(t * 0.5) * 0.5; dream.position.y = bubble.position.y;
+        bubbleU.uTime.value = t; bubbleU.uNight.value = n;
+        dream.rotation.y = t * 0.25;
+        for (let i = 0; i < dreamItems.length; i++) {
+          const d = dreamItems[i];
+          d.obj.position.set(Math.cos(d.ang) * 2.2, d.y + Math.sin(t * 0.8 + i) * 0.3, Math.sin(d.ang) * 2.2);
+          d.obj.rotation.y = t * 0.6 + i; d.obj.rotation.x = Math.sin(t * 0.4 + i) * 0.3;
+        }
+        for (const mm of dreamMats) mm.emissiveIntensity = 0.25 + n * 0.8;
+        dreamLamp.emissiveIntensity = 0.3 + (0.5 + n * 2.5) * (Math.sin(t * 2.5) > 0.6 ? 1 : 0.15);
 
         ffMat.opacity = Math.max(0, n - 0.15) * 1.1;
         fireflies.rotation.y = t * 0.03;

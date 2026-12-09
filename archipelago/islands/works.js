@@ -173,7 +173,7 @@ export default {
       if (x < -26 && x > -52 && z < -48) h = Math.min(h, lerp(h, -9, ss(-48, -51, z)));
       return h;
     }
-    const roads = [[46, -6, 26, -4], [26, -4, 28, 24], [26, -4, 10, -28], [10, -28, -4, -38], [10, -28, 4, -20]];
+    const roads = [[46, -6, 26, -4], [26, -4, 28, 24], [26, -4, 10, -28], [10, -28, -4, -38], [10, -28, 4, -20], [-4, -38, 7.5, -39]];
     function roadD(x, z) {
       let m = 1e9;
       for (const [ax, az, bx, bz] of roads) {
@@ -237,7 +237,7 @@ export default {
       for (let i = 0; i < 70; i++) {
         const a = rng() * TAU, r = 41 + rng() * 9, x = Math.cos(a) * r, z = Math.sin(a) * r;
         if (x > 34 && z > -24 && z < 8) continue;           // quay
-        if (z < -40 && x > -50 && x < 6) continue;           // tide house
+        if (z < -36 && x > -50 && x < 18) continue;           // tide house
         const s = 0.8 + rng() * 2.2;
         rk.add(x, ground(x, z) + s * 0.2, z, s * (0.8 + rng() * 0.5), s * (0.5 + rng() * 0.4), s * (0.8 + rng() * 0.5), rng(), rng() * 6, rng());
       }
@@ -866,6 +866,116 @@ export default {
       lampPost(px - 8, pz - 6); lampPost(px + 6, pz - 8);
     }
 
+    // ------------------------------------------------------------------ STEAMER JETTY facing the ring centre (pier head at local z -66)
+    {
+      const dy = 2.7;
+      mesh(paint(new THREE.BoxGeometry(5, 0.5, 22, 1, 1, 22), (x, y, z) => (y > 0.2 ? ((Math.floor(z + 50) % 2) ? 0x9a7652 : 0x8c6a48) : 0x6b5038)), mat.vcol, group, 7.5, dy - 0.25, -50);
+      mesh(paint(new THREE.BoxGeometry(20, 0.5, 6, 20, 1, 1), (x, y) => (y > 0.2 ? ((Math.floor(x + 30) % 2) ? 0x9a7652 : 0x8c6a48) : 0x6b5038)), mat.vcol, group, 4, dy - 0.25, -63);
+      const jp = Inst(group, cyl(0.38, 0.45, 1, 6), mat.woodDark);
+      for (let z = -41; z > -60; z -= 3) for (const x of [5.3, 9.7]) jp.add(x, (dy - 8.5) / 2, z, 1, dy + 8.5, 1);
+      for (let x = -5.6; x <= 13.7; x += 2.4) for (const z of [-65.6, -60.4]) jp.add(x, (dy - 8.5) / 2, z, 1, dy + 8.5, 1);
+      jp.done();
+      const jb = Inst(group, lathe([[0.42, 0], [0.36, 0.45], [0.28, 0.65], [0.5, 0.82], [0.5, 0.95], [0, 1.0]], 8), mat.iron);
+      for (const x of [-4.5, 1, 7, 12.8]) jb.add(x, dy, -65.3);
+      jb.done();
+      const jt = Inst(group, new THREE.TorusGeometry(0.55, 0.22, 4, 10), mat.rubber);
+      for (const x of [-3, 3, 9]) jt.add(x, dy - 1.0, -66.15);
+      jt.done();
+      const jr = Beams(group, mat.woodDark);
+      railingLine(jr, 9.9, -40, 9.9, -60, dy, 1.0, 1.4, 0.1);
+      ladder(jr, 5.5, -66.2, -3, dy + 0.8, 1, 0, 0.7);
+      jr.done();
+      lampPost(9.6, -47, dy); lampPost(-5.4, -61, dy); lampPost(13.6, -61, dy);
+      // tide office on the pier head
+      const ho = new THREE.Group(); ho.position.set(11.6, dy, -61.8); group.add(ho);
+      mesh(box(3.6, 2.8, 2.6), mat.cream, ho, 0, 1.4, 0);
+      mesh(new THREE.ConeGeometry(2.9, 1.5, 4).rotateY(Math.PI / 4), mat.green, ho, 0, 3.55, 0).scale.set(1.05, 1, 0.8);
+      win(-0.7, 0.9, -1.32, Math.PI, 0.8, 0.8, ho); win(1.82, 0.9, 0, Math.PI / 2, 0.8, 0.8, ho);
+      mesh(box(1, 2, 0.12), mat.woodDark, ho, 0.8, 1.0, -1.33);
+      // harbour light on the end post
+      mesh(cyl(0.15, 0.2, 3.4, 6), mat.white, group, -5.7, dy + 1.7, -65.6);
+      const nl = mesh(new THREE.IcosahedronGeometry(0.32, 0), greenMat, group, -5.7, dy + 3.6, -65.6, false); void nl;
+      // moored rowing boat
+      const rb = new THREE.Group(); group.add(rb);
+      const hullG = new THREE.BoxGeometry(1.5, 0.7, 4.2, 2, 1, 4); const hp = hullG.attributes.position;
+      for (let i = 0; i < hp.count; i++) { const z = hp.getZ(i), y = hp.getY(i); const k = 1 - Math.pow(Math.abs(z) / 2.1, 2) * 0.85; hp.setX(i, hp.getX(i) * k * (y < 0 ? 0.6 : 1)); if (z > 1.5) hp.setY(i, y + 0.15); }
+      hullG.computeVertexNormals();
+      mesh(paint(hullG, (x, y) => (y > 0.2 ? 0xf4f2ec : 0x2f6fa8)), mat.vcol, rb, 0, 0.3, 0);
+      for (const z of [-0.8, 0.6]) mesh(box(1.2, 0.08, 0.35), mat.wood, rb, 0, 0.55, z);
+      const oar = Beams(rb, mat.wood); oar.seg(-0.6, 0.6, -0.2, -1.9, 0.1, 1.4, 0.08); oar.seg(0.6, 0.6, -0.2, 1.7, 0.2, 1.6, 0.08); oar.done();
+      anim.row = { rb, x: -1.8, z: -68.2, wx: null, wz: null };
+    }
+
+    // ------------------------------------------------------------------ MOONWELL LIFT-GAUGE
+    // A neighbourly instrument: it samples the sea that Moonwell makes fall upward. Moonwater rises
+    // up a glass column and hangs from the top; a dial and a drum recorder log it, and a brass
+    // theodolite on top keeps its eye on the moon caught in Moonwell's tree.
+    {
+      const gx = -34, gz = -24, gy = ground(gx, gz) - 0.2;
+      const G = new THREE.Group(); G.position.set(gx, gy, gz); group.add(G);
+      mesh(cyl(4.4, 5.0, 1.8, 8), mat.concrete, G, 0, 0.2, 0);
+      mesh(lathe([[2.7, 0], [2.9, 0.2], [2.9, 1.0], [2.55, 1.1], [2.45, 0.3], [0, 0.3]], 18), mat.stone, G, 0, 1.1, 0);
+      const moonWater = glow(0x7c70c8, 0xb8a8ff, 0.2, 1.7);
+      mesh(new THREE.CircleGeometry(2.45, 18).rotateX(-Math.PI / 2), moonWater, G, 0, 1.95, 0, false);
+      const tw = Beams(G, mat.brass);
+      latticeTower(tw, 0, 0, 1.1, 24, 6.2, 2.6, 2.3, 0.13);
+      tw.done();
+      const tl = Beams(G, mat.iron);
+      ladder(tl, 0, 2.1, 1.1, 24.2, 1, 0, 0.6);
+      railingCircle(tl, 0, 24.4, 0, 2.3, 14, 0.9, 0.07);
+      tl.done();
+      mesh(cyl(2.4, 2.4, 0.3, 14), mat.iron, G, 0, 24.25, 0);
+      const glass = M(0xd8ecff, { transparent: true, opacity: 0.3, roughness: 0.08, metalness: 0.1, depthWrite: false, flatShading: false });
+      mesh(new THREE.CylinderGeometry(0.95, 0.95, 21.6, 16, 1, true), glass, G, 0, 13.2, 0, false);
+      for (let y = 2.6; y < 24; y += 3.6) mesh(new THREE.TorusGeometry(1.0, 0.13, 4, 16).rotateX(Math.PI / 2), mat.brass, G, 0, y, 0, false);
+      mesh(new THREE.LatheGeometry([new THREE.Vector2(0.95, 0), new THREE.Vector2(2.1, -1.1)], 16), M(0xd9a845, { metalness: 0.7, roughness: 0.35, side: THREE.DoubleSide }), G, 0, 2.6, 0);
+      const colMat = glow(0x9a90e8, 0xb4a6ff, 0.3, 3.2, { transparent: true, opacity: 0.85 });
+      const column = mesh(new THREE.CylinderGeometry(0.8, 0.8, 1, 14), colMat, G, 0, 23, 0, false);
+      const NDROP = 26;
+      const drops = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.2, 0), colMat, NDROP);
+      drops.frustumCulled = false; drops.castShadow = false; G.add(drops);
+      const dropSeed = new Float32Array(NDROP * 2); for (let i = 0; i < dropSeed.length; i++) dropSeed[i] = rng();
+      // dial on the front
+      const cv = document.createElement('canvas'); cv.width = cv.height = 256; const g = cv.getContext('2d');
+      g.fillStyle = '#f4ead0'; g.beginPath(); g.arc(128, 128, 122, 0, TAU); g.fill(); g.lineWidth = 9; g.strokeStyle = '#3a2a1a'; g.stroke();
+      g.strokeStyle = '#2a1f14';
+      for (let i = 0; i <= 20; i++) { const a = -Math.PI * 1.25 + i / 20 * Math.PI * 1.5; g.lineWidth = i % 5 ? 2 : 5; g.beginPath(); g.moveTo(128 + Math.cos(a) * 108, 128 + Math.sin(a) * 108); g.lineTo(128 + Math.cos(a) * (i % 5 ? 96 : 86), 128 + Math.sin(a) * (i % 5 ? 96 : 86)); g.stroke(); }
+      g.strokeStyle = '#8a6fe0'; g.lineWidth = 10; g.beginPath(); g.arc(128, 128, 102, -Math.PI * 0.05, Math.PI * 0.25); g.stroke();
+      g.fillStyle = '#2a1f14'; g.font = 'bold 20px serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText('MOONWELL', 128, 160); g.font = 'italic 15px serif'; g.fillText('upward fall', 128, 182);
+      const dtex = new THREE.CanvasTexture(cv); dtex.colorSpace = THREE.SRGBColorSpace;
+      const dialMat = glow(0xffffff, 0xffe8c0, 0.0, 0.9, { map: dtex, emissiveMap: dtex, flatShading: false });
+      const dial = mesh(new THREE.CircleGeometry(2.0, 28), dialMat, G, 0, 9.5, -2.75, false); dial.rotation.y = Math.PI;
+      mesh(new THREE.TorusGeometry(2.05, 0.18, 4, 28), mat.brass, G, 0, 9.5, -2.76, false);
+      const needle = new THREE.Group(); needle.position.set(0, 9.5, -2.9); G.add(needle);
+      mesh(box(0.14, 1.7, 0.05), mat.red, needle, 0, 0.7, 0, false);
+      mesh(cyl(0.18, 0.18, 0.1, 8).rotateX(Math.PI / 2), mat.brass, G, 0, 9.5, -2.95, false);
+      // drum chart recorder
+      const dcv = document.createElement('canvas'); dcv.width = 256; dcv.height = 64; const dg = dcv.getContext('2d');
+      dg.fillStyle = '#f4efe2'; dg.fillRect(0, 0, 256, 64); dg.strokeStyle = '#c8bca0'; dg.lineWidth = 1;
+      for (let x = 0; x < 256; x += 16) { dg.beginPath(); dg.moveTo(x, 0); dg.lineTo(x, 64); dg.stroke(); }
+      dg.strokeStyle = '#6a4fd0'; dg.lineWidth = 2.5; dg.beginPath();
+      for (let x = 0; x <= 256; x += 2) { const k = (x / 256 * 3) % 1, v = k < 0.8 ? k / 0.8 : (1 - k) / 0.2; const y = 54 - v * 44; if (x) dg.lineTo(x, y); else dg.moveTo(x, y); }
+      dg.stroke();
+      const drt = new THREE.CanvasTexture(dcv); drt.colorSpace = THREE.SRGBColorSpace;
+      const drum = mesh(new THREE.CylinderGeometry(0.75, 0.75, 1.3, 20), M(0xffffff, { map: drt, flatShading: false }), G, 3.2, 2.0, -2.4);
+      mesh(box(2.2, 0.9, 1.6), mat.green, G, 3.2, 0.95, -2.4);
+      mesh(cyl(0.8, 0.8, 0.12, 20), mat.brass, G, 3.2, 2.7, -2.4, false);
+      // theodolite on top, tracking Moonwell's moon
+      const yaw = new THREE.Group(); yaw.position.set(0, 24.4, 0); G.add(yaw);
+      mesh(cyl(0.7, 0.9, 0.6, 10), mat.iron, yaw, 0, 0.3, 0);
+      for (const x of [-0.6, 0.6]) mesh(box(0.18, 1.6, 0.5), mat.brass, yaw, x, 1.2, 0);
+      const pitch = new THREE.Group(); pitch.position.set(0, 1.7, 0); yaw.add(pitch);
+      mesh(lathe([[0.32, -1.6], [0.36, 1.4], [0.5, 1.5], [0.5, 2.2], [0.42, 2.25], [0.0, -1.7]], 12).rotateX(Math.PI / 2), mat.brass, pitch);
+      mesh(new THREE.CircleGeometry(0.4, 12), glow(0x2a2440, 0xc8b8ff, 0.3, 3.0, { flatShading: false }), pitch, 0, 0, 2.27, false);
+      mesh(cyl(0.12, 0.12, 1.3, 6).rotateZ(Math.PI / 2), mat.iron, pitch);
+      const sigMat = M(0x2a2440, { emissive: 0xb8a8ff, emissiveIntensity: 0.3 });
+      mesh(new THREE.IcosahedronGeometry(0.4, 1), sigMat, G, 0, 27.6, 0, false);
+      mesh(cyl(0.07, 0.07, 1.4, 4), mat.iron, G, 0, 26.7, 0, false);
+      anim.gauge = { G, column, drops, dropSeed, NDROP, needle, drum, yaw, pitch, sigMat, gx, gy, gz, ready: false };
+      lampPost(gx + 5.5, gz - 4);
+    }
+
     // a few more lamp posts along the roads
     lampPost(30, -2); lampPost(18, -16); lampPost(4, -33); lampPost(-6, 1.5); lampPost(9, 1);
 
@@ -894,7 +1004,7 @@ export default {
 
     // ------------------------------------------------------------------ animation
     let W = 0, wheelSpeed = 0.25;
-    const tmpV = new THREE.Vector3();
+    const tmpV = new THREE.Vector3(), moonLocal = new THREE.Vector3();
     const TRAIN_SPD = 0.22;
     const P = 64;  // rocket cycle seconds
     const ease = k => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
@@ -932,8 +1042,40 @@ export default {
         for (let i = 0; i < mills.length; i++) { const m = mills[i]; m.sails.rotation.z = m.ph - t * m.speed * gust; m.fan.rotation.z = t * 2.0 + m.ph; }
 
         // observatory
-        anim.dome.rotation.y = t * 0.06;
-        anim.tel.rotation.z = 0.75 + 0.25 * Math.sin(t * 0.11);
+        const ga = anim.gauge, nk = ss(0.3, 0.85, night);
+        if (!ga.ready) {
+          // where is Moonwell? islands sit on a ring of 210 and Moonwell is the next one round (+72 degrees)
+          group.updateWorldMatrix(true, false); tmpV.setFromMatrixPosition(group.matrixWorld);
+          const ang = Math.atan2(tmpV.z, tmpV.x) + TAU / 5, rr = Math.hypot(tmpV.x, tmpV.z) || 210;
+          moonLocal.set(Math.cos(ang) * rr, 41, Math.sin(ang) * rr); group.worldToLocal(moonLocal);
+          const dx = moonLocal.x - ga.gx, dz = moonLocal.z - ga.gz, dyy = moonLocal.y - (ga.gy + 26.1);
+          ga.yawT = Math.atan2(dx, dz); ga.pitchT = Math.atan2(dyy, Math.hypot(dx, dz));
+          const ox2 = moonLocal.x - OBS[0], oz2 = moonLocal.z - OBS[1], hd = Math.hypot(ox2, oz2) || 1;
+          ga.domeT = Math.atan2(oz2 / hd, -ox2 / hd);
+          ga.telT = Math.PI / 2 - Math.max(0.12, Math.atan2(moonLocal.y - PH - 18, hd));
+          ga.ready = true;
+        }
+        let dsc = (t * 0.06) % TAU, dd = ga.domeT - dsc; dd = Math.atan2(Math.sin(dd), Math.cos(dd));
+        anim.dome.rotation.y = dsc + dd * nk;
+        anim.tel.rotation.z = lerp(0.75 + 0.25 * Math.sin(t * 0.11), ga.telT, nk);
+        // lift-gauge: moonwater rises up the tube and hangs from the top, then lets go
+        {
+          const cyc = (t % 30) / 30, L = cyc < 0.8 ? 0.6 + 18 * ss(0, 0.8, cyc) : 18.6 * (1 - ss(0.8, 1, cyc)) + 0.6;
+          ga.column.scale.y = L; ga.column.position.y = 23.8 - L / 2;
+          const bottom = 23.8 - L;
+          for (let i = 0; i < ga.NDROP; i++) {
+            const k = (t * (0.18 + ga.dropSeed[i * 2] * 0.12) + ga.dropSeed[i * 2 + 1]) % 1, y = 1.6 + k * (bottom - 1.6);
+            const a = ga.dropSeed[i * 2] * TAU + t * 0.7, r = 0.45 * ga.dropSeed[i * 2 + 1];
+            _p.set(Math.cos(a) * r, y, Math.sin(a) * r); const sc = 0.6 + 0.6 * Math.sin(k * Math.PI); _s.set(sc * 0.8, sc * 1.4, sc * 0.8);
+            ga.drops.setMatrixAt(i, _m4.compose(_p, _q0, _s));
+          }
+          ga.drops.instanceMatrix.needsUpdate = true;
+          ga.needle.rotation.z = 2.36 - (L / 18.6) * 4.71;
+          ga.drum.rotation.y = -t * 0.21;
+          ga.yaw.rotation.y = ga.yawT + Math.sin(t * 0.5) * 0.02 * (1 - nk) + (1 - nk) * Math.sin(t * 0.07) * 0.6;
+          ga.pitch.rotation.x = -(ga.pitchT + (1 - nk) * 0.25);
+          ga.sigMat.emissiveIntensity = (0.3 + night * 2.5) * (0.55 + 0.45 * Math.sin(t * 1.3));
+        }
         anim.dish.pan.rotation.y = Math.sin(t * 0.09) * 1.6;
         anim.dish.tilt.rotation.x = -0.6 - 0.35 * Math.sin(t * 0.13);
 
@@ -962,6 +1104,13 @@ export default {
         c.hook.position.y = -drop - 0.6;
         c.hook.rotation.z = Math.sin(t * 0.9) * 0.04; c.hook.rotation.y = Math.sin(t * 0.37) * 0.3;
 
+        // rowing boat at the jetty
+        {
+          const ro = anim.row;
+          if (ro.wx === null) { group.updateWorldMatrix(true, false); tmpV.set(ro.x, 0, ro.z).applyMatrix4(group.matrixWorld); ro.wx = tmpV.x; ro.wz = tmpV.z; }
+          ro.rb.position.set(ro.x + Math.sin(t * 0.3) * 0.4, env.waveHeight(ro.wx, ro.wz, t) * 0.9 - 0.05, ro.z);
+          ro.rb.rotation.set((env.waveHeight(ro.wx, ro.wz + 1.5, t) - env.waveHeight(ro.wx, ro.wz - 1.5, t)) * 0.12, Math.PI / 2 + Math.sin(t * 0.25) * 0.15, (env.waveHeight(ro.wx + 1, ro.wz, t) - env.waveHeight(ro.wx - 1, ro.wz, t)) * 0.15);
+        }
         // tug bobbing on real waves
         const tg = anim.tug;
         if (tg.wx === null) { group.updateWorldMatrix(true, false); tmpV.set(tg.x, 0, tg.z).applyMatrix4(group.matrixWorld); tg.wx = tmpV.x; tg.wz = tmpV.z; }

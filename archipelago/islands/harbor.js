@@ -479,6 +479,8 @@ export default {
 
     // ---------------------------------------------------------------- church on the hill
     const bell = new THREE.Group();
+    const telescope = new THREE.Group(), scope = new THREE.Group();
+    let chGroup = null;
     const chGlow = [];
     {
       const ch = new THREE.Group(); ch.position.set(CH.x, sites[0][3] - 0.2, CH.z); ch.rotation.y = chRot;
@@ -552,6 +554,18 @@ export default {
         const a = i * Math.PI / 2, m = new THREE.Mesh(new THREE.CircleGeometry(1.4, 16), clockMat);
         m.position.set(tx + Math.sin(a) * 2.53, 14.5, tz + Math.cos(a) * 2.53); m.rotation.y = a; m.castShadow = false; ch.add(m);
       }
+      // brass telescope on the plaza, trained on Moonwell (aimed in update)
+      telescope.position.set(-7.5, 0.25, 3.5); telescope.scale.setScalar(1.7);
+      telescope.add(new THREE.Mesh(merge([
+        ...[0, 1, 2].map(i => P(new THREE.CylinderGeometry(0.06, 0.08, 2.4, 5), M.woodD, [Math.sin(i * 2.1) * 0.45, 1.1, Math.cos(i * 2.1) * 0.45], [Math.cos(i * 2.1) * 0.38, 0, -Math.sin(i * 2.1) * 0.38])),
+        P(new THREE.CylinderGeometry(0.16, 0.16, 0.3, 8), M.brass, [0, 2.3, 0]),
+      ]), vcMatS));
+      scope.position.y = 2.45; telescope.add(scope);
+      const tubeP = [[0, -1.1], [0.22, -1.1], [0.2, -0.4], [0.17, -0.38], [0.16, 0.6], [0.13, 0.62], [0.12, 1.35], [0.15, 1.4], [0, 1.4]].map(([x, y]) => new THREE.Vector2(x, y));
+      const tube = new THREE.Mesh(merge([P(new THREE.LatheGeometry(tubeP, 10), M.brass, [0, 0, 0], [Math.PI / 2, 0, 0]), P(BOXC, M.iron, [0, -0.15, 0], 0, [0.12, 0.3, 0.12])]),
+        new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.55, roughness: 0.35, flatShading: true }));
+      scope.add(tube);
+      ch.add(telescope); chGroup = ch;
       // swinging bell
       bell.position.set(tx, 21.6, tz);
       const bellProf = [[0, -2.0], [1.1, -2.0], [1.0, -1.8], [0.75, -1.3], [0.65, -0.5], [0.55, -0.1], [0, 0]].map(([x, y]) => new THREE.Vector2(x, y));
@@ -666,7 +680,7 @@ export default {
     {
       const rocks = [], tops = [];
       for (const s of [-1, 1]) {
-        const a = [s * (BAY_R + 4.5), BAY_Z - 5], b = [s * 6.5, -64];
+        const a = [s * (BAY_R + 4.5), BAY_Z - 5], b = [s * 6.5, -60];
         const rot = Math.atan2(b[0] - a[0], b[1] - a[1]), L = Math.hypot(b[0] - a[0], b[1] - a[1]);
         for (let i = 0; i <= 10; i++) {
           const k = i / 10, x = lerp(a[0], b[0], k), z = lerp(a[1], b[1], k);
@@ -693,6 +707,65 @@ export default {
       }
       inst(BOX, plainMat, tops);
       inst(new THREE.DodecahedronGeometry(1, 0), new THREE.MeshStandardMaterial({ flatShading: true, roughness: 1 }), rocks);
+    }
+
+    // ---------------------------------------------------------------- visitors' landing: a slip between two finger jetties at the
+    // harbour mouth, facing the ring's centre (local -z). Boats from the other islands berth at (0, -66).
+    const signArms = [];
+    {
+      const parts = [], DY = 2.5;
+      for (const sx of [-4.3, 4.3]) {
+        const z0 = -61.2, z1 = -68.2, n = 12;
+        for (let i = 0; i < n; i++) parts.push(P(BOXC, i % 3 ? M.wood : 0x8a6442, [sx, DY, lerp(z0, z1, (i + 0.5) / n)], [0, 0, (rng() - 0.5) * 0.03], [1.8, 0.16, (z0 - z1) / n - 0.05]));
+        parts.push(P(BOXC, M.woodD, [sx - Math.sign(sx) * 0.95, DY + 0.05, (z0 + z1) / 2], 0, [0.14, 0.22, z0 - z1]));
+        for (let i = 0; i < 4; i++) for (const ox of [-0.8, 0.8]) {
+          const z = lerp(z0, z1, i / 3);
+          parts.push(P(new THREE.CylinderGeometry(0.17, 0.2, 9, 6), M.woodD, [sx + ox, DY - 4.3, z]));
+          parts.push(P(new THREE.CylinderGeometry(0.2, 0.2, 0.25, 6), 0xd8d0c0, [sx + ox, DY + 0.25, z]));
+        }
+        // rope rail on the outer edge + lifebuoy + lantern post at the seaward end
+        for (let i = 0; i < 3; i++) parts.push(P(BOXC, 0xc9b28a, [sx + Math.sign(sx) * 0.8, DY + 0.9, lerp(z0, z1, (i + 0.5) / 3)], 0, [0.05, 0.05, (z0 - z1) / 3]));
+        for (let i = 0; i <= 3; i++) parts.push(P(BOXC, M.woodD, [sx + Math.sign(sx) * 0.8, DY + 0.5, lerp(z0, z1, i / 3)], 0, [0.12, 0.9, 0.12]));
+        parts.push(P(new THREE.TorusGeometry(0.42, 0.13, 4, 10), 0xe8502e, [sx + Math.sign(sx) * 0.86, DY + 0.75, -64.5], [0, Math.PI / 2, 0]));
+        parts.push(P(new THREE.CylinderGeometry(0.1, 0.13, 3.2, 6), M.iron, [sx, DY + 1.6, z1 + 0.3]));
+        parts.push(P(new THREE.ConeGeometry(0.4, 0.4, 6), M.iron, [sx, DY + 3.9, z1 + 0.3]));
+      }
+      // Gearhaven trade crates (orange, brass-banded) and an Axiom paper boat waiting on the jetty
+      for (const [x, z, y, r] of [[4.2, -62.4, 0, 0.1], [4.0, -63.6, 0, -0.2], [4.2, -63.0, 1, 0.4]]) {
+        parts.push(P(BOX, 0xe0892f, [x, DY + 0.08 + y, z], [0, r, 0], [1, 1, 1]));
+        parts.push(P(BOX, M.brass, [x, DY + 0.08 + y + 0.42, z], [0, r, 0], [1.04, 0.14, 1.04]));
+      }
+      parts.push(P(new THREE.ConeGeometry(0.4, 0.5, 4), 0xf6efdc, [-4.3, DY + 0.33, -63.3], [0, 0.6, 0], [1.6, 1, 0.7]));
+      group.add(new THREE.Mesh(merge(parts), vcMatS));
+      inst(new THREE.CylinderGeometry(0.28, 0.2, 0.6, 6), glowMat, [{ p: [-4.3, DY + 3.5, -67.9] }, { p: [4.3, DY + 3.5, -67.9] }], false);
+
+      // signpost at the head of the pier, one arm per neighbour (aimed in update once the island's place on the ring is known)
+      const NB = [['GANNET HOLM', '#3f7f5a', '#f4f1ea'], ['GEARHAVEN', '#e0892f', '#2a1a0a'], ['MOONWELL', '#b9a8ff', '#1e1840'], ['AXIOM', '#e8b84a', '#2a1a0a']];
+      const post = new THREE.Group(); post.position.set(-3.2, QUAY_H, BAY_Z + BAY_R + 2.6);
+      post.add(new THREE.Mesh(merge([
+        P(new THREE.CylinderGeometry(0.14, 0.18, 5.2, 6), M.woodD, [0, 2.6, 0]),
+        P(new THREE.ConeGeometry(0.26, 0.4, 6), M.terra, [0, 5.4, 0]),
+        P(new THREE.CylinderGeometry(0.45, 0.5, 0.3, 6), M.stone, [0, 0.15, 0]),
+      ]), vcMatS));
+      NB.forEach(([name, bg, fg], i) => {
+        const tex = canvasTex(256, 48, g => {
+          g.fillStyle = bg; g.fillRect(0, 0, 256, 48);
+          g.strokeStyle = 'rgba(255,255,255,0.5)'; g.lineWidth = 3; g.strokeRect(3, 3, 250, 42);
+          g.fillStyle = fg; g.font = 'bold 28px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(name, 120, 26);
+        });
+        const arm = new THREE.Group(); arm.position.y = 4.6 - i * 0.62;
+        const sh = new THREE.Shape(); sh.moveTo(0.1, -0.24); sh.lineTo(2.3, -0.24); sh.lineTo(2.65, 0); sh.lineTo(2.3, 0.24); sh.lineTo(0.1, 0.24); sh.lineTo(0.1, -0.24);
+        const board = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.07, bevelEnabled: false }), new THREE.MeshStandardMaterial({ color: bg, flatShading: true }));
+        board.position.z = -0.035; arm.add(board);
+        const lm = new THREE.MeshStandardMaterial({ map: tex, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0, roughness: 0.8 });
+        for (const side of [1, -1]) {
+          const label = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 0.4), lm);
+          label.position.set(1.22, 0, side * 0.045); if (side < 0) label.rotation.y = Math.PI; label.castShadow = false; arm.add(label);
+        }
+        chGlow.push(lm);
+        post.add(arm); signArms.push(arm);
+      });
+      group.add(post);
     }
 
     // ---------------------------------------------------------------- quay: wall, bollards, lamps, bunting with festoon bulbs, stalls, pier, props
@@ -953,7 +1026,7 @@ export default {
     const moored = [];
     const moorSpots = [
       ['fish', 0x2f6fa8, -4.6, -37.8, 0.15], ['fish', 0xc23a30, 4.8, -38, -0.12], ['sail', 0xf2efe6, -9.8, -42.5, 0.75],
-      ['fish', 0x3a8a5a, 10.5, -43, -0.8], ['row', 0xe0b040, -2.2, -45.5, 2.2], ['sail', 0x2f4a6a, 7, -53, 1.5], ['row', 0x3a7fc2, 12.6, -47.8, -1.3], ['fish', 0xe0b040, -8.5, -54, 2.8],
+      ['fish', 0x3a8a5a, 10.5, -43, -0.8], ['row', 0xe0b040, -5.2, -44.5, 2.2], ['sail', 0x2f4a6a, 7, -53, 1.5], ['row', 0x3a7fc2, 12.6, -47.8, -1.3], ['fish', 0xe0b040, -8.5, -54, 2.8],
     ];
     for (const [kind, c, x, z, r] of moorSpots) {
       const b = makeBoat(kind, c, null); b.position.set(x, 0, z); b.rotation.y = r; group.add(b);
@@ -962,7 +1035,7 @@ export default {
     const traveller = makeBoat('sail', 0x2f4a6a, 0xd2553c);
     group.add(traveller);
     const route = new THREE.CatmullRomCurve3([
-      [0, -42], [0, -58], [-12, -68], [-38, -62], [-64, -16], [-63, 22], [-44, 52], [-6, 64], [32, 56], [60, 26], [63, -14], [40, -54], [14, -68], [1, -60],
+      [1.2, -60], [3, -53], [0, -49.5], [-3, -53], [-1.2, -60], [-1.8, -67], [-16, -65.5], [-38, -58], [-64, -16], [-63, 22], [-44, 52], [-6, 64], [32, 56], [60, 26], [63, -14], [40, -54], [16, -65.5], [1.8, -67],
     ].map(([x, z]) => new THREE.Vector3(x, 0, z)), true, 'centripetal');
     const routeLen = route.getLength();
 
@@ -1006,6 +1079,27 @@ export default {
     // ---------------------------------------------------------------- animation
     const tmp = new THREE.Vector3(), tan = new THREE.Vector3(), wp = new THREE.Vector3();
     let ox = 0, oz = 0, haveOrigin = false;
+    // The ring: islands sit at RING radius, evenly spaced, in manifest order (Lanternhaven first). Work out where the
+    // neighbours are from our own world position, then turn the signpost arms and the telescope toward them.
+    function aimAtNeighbours() {
+      const ringR = Math.hypot(ox, oz), my = Math.atan2(oz, ox), N = 5;
+      if (ringR < 1) return;
+      const v = new THREE.Vector3(), o = new THREE.Vector3();
+      const post = signArms[0].parent; post.getWorldPosition(o); group.worldToLocal(o);
+      signArms.forEach((arm, k) => {
+        const a = my + (k + 1) / N * TAU;
+        v.set(Math.cos(a) * ringR, 0, Math.sin(a) * ringR); group.worldToLocal(v);
+        arm.rotation.y = Math.atan2(-(v.z - o.z), v.x - o.x);
+      });
+      if (chGroup) {
+        const a = my + 3 / N * TAU;   // Moonwell
+        v.set(Math.cos(a) * ringR, 40, Math.sin(a) * ringR);
+        chGroup.updateWorldMatrix(true, false); chGroup.worldToLocal(v);
+        telescope.rotation.y = Math.atan2(v.x - telescope.position.x, v.z - telescope.position.z);
+        scopePitch = -Math.atan2(v.y - 4.4, Math.hypot(v.x - telescope.position.x, v.z - telescope.position.z));
+      }
+    }
+    let scopePitch = -0.1;
     let nextFlip = 0, seed = 12345;
     const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     const nPanes = H.panes.length;
@@ -1015,7 +1109,7 @@ export default {
     return {
       group,
       update(t, dt, env) {
-        if (!haveOrigin) { group.updateWorldMatrix(true, false); group.getWorldPosition(wp); ox = wp.x; oz = wp.z; haveOrigin = true; }
+        if (!haveOrigin) { group.updateWorldMatrix(true, false); group.getWorldPosition(wp); ox = wp.x; oz = wp.z; haveOrigin = true; aimAtNeighbours(); }
         curEnv = env; curT = t;
         const n = env.night;
 
@@ -1040,6 +1134,7 @@ export default {
         beaconMats[1].emissiveIntensity = (0.3 + n * 3) * (Math.sin(t * 2.2 + 2) > 0.3 ? 1 : 0.15);
 
         sails.rotation.z = -t * 0.7;
+        scope.rotation.x = scopePitch + Math.sin(t * 0.23) * 0.025;
         bell.rotation.x = Math.sin(t * 2.2) * 0.35 * Math.max(0, Math.sin(t * 0.15));
 
         for (let i = 0; i < flagData.length; i++) {

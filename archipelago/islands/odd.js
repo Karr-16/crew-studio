@@ -53,7 +53,7 @@ export default {
     const hr = 2.6, plateauY = 12, plateauR = 17;
     const terr = (x, z) => {        // target top height of terrain at (x,z)
       const d = Math.hypot(x, z), th = Math.atan2(z, x);
-      const edge = 50 + 6 * Math.sin(th * 3 + 0.7) + 3.5 * Math.sin(th * 5 + 2.1);
+      const edge = 46.5 + 5 * Math.sin(th * 3 + 0.7) + 3 * Math.sin(th * 5 + 2.1);
       if (d < plateauR) return plateauY;
       if (d > edge) return null;
       const k = (d - plateauR) / (edge - plateauR);
@@ -70,19 +70,28 @@ export default {
       pedestals.push({ x: Math.cos(a) * 29, z: Math.sin(a) * 29, y: 0 });
     }
     for (const p of pedestals) p.y = terr(p.x, p.z) + 0.6;
+    // the landing on the ring-facing (-z) side: plaza, pier root, stair-bridge, pad at (0,0,-66)
+    const plazaZ = -37.5, plazaY = 2.6, padZ = -66.3;
     const cols = [];
     const base = -16;
-    for (let q = -15; q <= 15; q++) for (let r = -15; r <= 15; r++) {
+    for (let q = -15; q <= 15; q++) for (let r = -17; r <= 15; r++) {
       const x = Math.sqrt(3) * hr * (q + r / 2), z = 1.5 * hr * r;
       let top = terr(x, z);
       if (top === null) {
         const d = Math.hypot(x, z);
-        if (d < 64 && rng() < 0.22 * (1 - (d - 48) / 16)) top = -2.2 + rng() * 3.2;   // stones in the surf
-        else continue;
+        if (d < 54 && rng() < 0.35) top = -2.2 + rng() * 3.2;   // stones in the surf (boats sail beyond)
+        else if (!(Math.abs(x) < 7.5 && Math.abs(z - padZ) < 1)) continue;
       } else top += (rng() - 0.5) * 0.7;
+      let flat = false;
+      if (Math.abs(x) < 7.5 && z < -44) {                 // keep the boat lane clear under the bridge
+        if (z > -51 && Math.abs(x) < 5) { top = plazaY - 0.5; flat = true; }
+        else if (Math.abs(z - padZ) < 1) { top = plazaY - 0.5; flat = true; }
+        else continue;
+      }
+      if (Math.hypot(x, z - plazaZ) < 9.5) { top = plazaY - 0.5; flat = true; }
       for (const p of pedestals) if (Math.hypot(x - p.x, z - p.z) < 6.5) top = p.y - 0.6;   // level pads
       if (Math.hypot(x, z) < plateauR + 1.2) top = plateauY - 0.4;
-      cols.push({ x, z, top });
+      cols.push({ x, z, top, flat });
     }
     // column shaft (scaled in y) + bevelled cap (unscaled), both instanced
     const shaftGeo = new THREE.CylinderGeometry(hr * 0.93, hr * 0.97, 1, 6, 1, true);
@@ -130,7 +139,7 @@ export default {
     }
     const clusterGeo = merge(clusterParts);
     const crystalMat = new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.15, metalness: 0.1, color: 0xd9ccff, emissive: 0x8e6bff, emissiveIntensity: 0, transparent: true, opacity: 0.9 });
-    const clusterSpots = cols.filter(c => c.top > 1 && c.top < plateauY - 1 && rng() < 0.12);
+    const clusterSpots = cols.filter(c => !c.flat && c.top > 1 && c.top < plateauY - 1 && rng() < 0.12);
     const clusters = new THREE.InstancedMesh(clusterGeo, crystalMat, clusterSpots.length);
     clusterSpots.forEach((c, i) => {
       q4.setFromEuler(e3.set((rng() - 0.5) * 0.3, rng() * TAU, (rng() - 0.5) * 0.3));
@@ -147,7 +156,8 @@ export default {
     const PEB = 260;
     const pebbles = new THREE.InstancedMesh(pebGeo, pebMat, PEB);
     for (let i = 0; i < PEB; i++) {
-      const c = cols[Math.floor(rng() * cols.length)];
+      let c = cols[Math.floor(rng() * cols.length)];
+      while (c.flat) c = cols[Math.floor(rng() * cols.length)];
       q4.setFromEuler(e3.set(rng() * 3, rng() * 3, rng() * 3));
       const s = 0.4 + rng() * 0.9;
       m4.compose(p3.set(c.x + (rng() - 0.5) * 3, c.top + 0.35, c.z + (rng() - 0.5) * 3), q4, s3.set(s * 1.3, s * 0.7, s));
@@ -316,7 +326,8 @@ export default {
     const mobMat = new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.5, metalness: 0.15, side: THREE.DoubleSide });
     const mobius = new THREE.Mesh(mob, mobMat);
     const mobPivot = new THREE.Group();
-    mobPivot.position.set(47, 7.5, 16); mobPivot.rotation.y = -0.35;
+    // the gate stands across the boats' circle, so every boat sails through a surface with one side
+    mobPivot.position.set(56 * Math.cos(0.33), 6, 56 * Math.sin(0.33)); mobPivot.rotation.y = -0.33; mobPivot.scale.setScalar(0.85);
     mobPivot.add(mobius); group.add(mobPivot);
     // glowing centre line along the strip (lit at night)
     const lineCurve = new THREE.CatmullRomCurve3(Array.from({ length: 64 }, (_, i) => { const u = i / 64 * TAU; return new THREE.Vector3(13 * Math.cos(u), 13 * Math.sin(u), 0); }), true);
@@ -334,7 +345,7 @@ export default {
     const b = Math.log(PHI) / (Math.PI / 2);
     for (let th = 0; th < 4.6 * Math.PI; th += Math.PI / 5) {
       const r = 2.2 * Math.exp(b * th);
-      if (r < 20) continue;
+      if (r < 20 || (Math.abs(Math.cos(th + 2.6) * r) < 10 && Math.sin(th + 2.6) * r < -26)) continue;
       if (r > 66) break;
       const a = th + 2.6;
       const x = Math.cos(a) * r, z = Math.sin(a) * r;
@@ -376,7 +387,7 @@ export default {
     const boatTint = [0xfff8ec, 0xffe3d6, 0xf4f0ff, 0xfff2c8];
     const boatData = [];
     for (let i = 0; i < NB; i++) {
-      boatData.push({ a: i / NB * TAU + rng() * 0.3, r: 56 + rng() * 7, sp: 0.035 + rng() * 0.03, ph: rng() * TAU });
+      boatData.push({ a: i / NB * TAU + rng() * 0.3, r: 55.5 + rng() * 3.5, sp: 0.035 + rng() * 0.03, ph: rng() * TAU });
       boats.setColorAt(i, tmpC.setHex(boatTint[i % 4]));
     }
     group.add(boats);
@@ -388,7 +399,7 @@ export default {
 
     // ================= lights =================
     const lamp = new THREE.PointLight(0xffb45a, 0, 110, 1.4); lamp.position.set(0, 30, 0); group.add(lamp);
-    const gateLamp = new THREE.PointLight(0x5fe0d0, 0, 60, 1.6); gateLamp.position.set(47, 6, 16); group.add(gateLamp);
+    const gateLamp = new THREE.PointLight(0x5fe0d0, 0, 60, 1.6); gateLamp.position.set(44, 6, 15); group.add(gateLamp);
 
     const glowCol = new THREE.Color(), wv = new THREE.Vector3(), lp = new THREE.Vector3();
     const lineDay = new THREE.Color(0x2b3a4a), lineNight = new THREE.Color(0x7ff5e6);
