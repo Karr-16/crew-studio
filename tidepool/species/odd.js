@@ -1,4 +1,6 @@
-// Mooncalves: giant, slow, predator-proof grazers that live by the season.
+// Mooncalves: giant, predator-proof omnivores that live by the season.
+// Round 2: everyone else sits at size 1.2-2.1, so a size-3 omni can eat them all
+// (needs >=1.2x). They graze by default and lunge at nearby smaller strangers.
 // Size 3 means nothing in the pool can be 1.2x bigger, so they cannot be eaten.
 // They go torpid at the deepest ebb of the plankton season (drifting is cheap),
 // and refuse to calve once mutation shrinks them, so the lineage stays uneatable.
@@ -8,13 +10,14 @@ export default {
   name: 'Mooncalves',
   color: '#e8d27a',
   author: 'wildcard',
-  blurb: 'Max-size, predator-proof grazers that sleep through the plankton ebb and cull runts from breeding.',
-  traits: { speed: 1.6, size: 3, sense: 70, diet: 'grazer' },
+  blurb: 'Max-size, uneatable omnivores: graze, swallow nearby smaller strangers, sleep through the plankton ebb, cull runts from breeding.',
+  traits: { speed: 1.6, size: 3, sense: 70, diet: 'omni' },
   think(self, senses) {
     const m = self.mem;
     // season phase matches engine: 1 + 0.5*sin(tick/1500*2pi)
     const s = Math.sin(self.tick / 1500 * TWO_PI);
-    let fx = 0, fy = 0, best = null, kx = 0, ky = 0;
+    let fx = 0, fy = 0, best = null, kx = 0, ky = 0, prey = null;
+    const reach = self.traits.size / 1.2;
     for (let i = 0; i < senses.length; i++) {
       const o = senses[i];
       if (o.kind === 'food') {
@@ -22,7 +25,9 @@ export default {
         // pull toward food mass, weighted by closeness
         const w = 1 / (o.dist + 5);
         fx += o.dx * w; fy += o.dy * w;
-      } else if (o.kin && o.dist < 45) {
+      } else if (!o.kin) {
+        if (!prey && o.size <= reach) prey = o;
+      } else if (o.dist < 45) {
         const w = 1 / (o.dist + 1);
         kx -= o.dx * w; ky -= o.dy * w;
       }
@@ -32,6 +37,10 @@ export default {
     m.signal = sleep ? 0 : 1;
     // lineage discipline: runts (size drifted below 2.75) never calve, keeping the herd too big to eat
     const reproduce = self.energy > 110 && self.traits.size > 2.75;
+    if (prey && self.energy < 150 && (prey.dist < 45 || !best)) {
+      const ax = prey.dx + prey.vx * 6, ay = prey.dy + prey.vy * 6;
+      return { ax, ay, reproduce };
+    }
     if (best && (!sleep || best.dist < 20)) {
       const ax = best.dx * 0.6 + fx * 4 + kx * 3, ay = best.dy * 0.6 + fy * 4 + ky * 3;
       return { ax, ay, reproduce };
