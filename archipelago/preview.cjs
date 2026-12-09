@@ -1,5 +1,5 @@
 // Screenshot the world without a web server.
-// node preview.cjs [--only file.js] [--phase 0.5] [--out shot.png] [--wait 4000]
+// node preview.cjs [--extras a.js,b.js|none] [--only file.js] [--phase 0.5] [--out shot.png] [--wait 4000]
 const { chromium } = require('playwright');
 const path = require('path'), fs = require('fs');
 const root = path.resolve(__dirname, '..');
@@ -18,6 +18,7 @@ const types = { '.js': 'text/javascript', '.html': 'text/html', '.json': 'applic
   });
   const q = new URLSearchParams();
   if (arg('only')) q.set('only', arg('only'));
+  if (arg('extras')) q.set('extras', arg('extras'));
   q.set('phase', arg('phase', '0.42'));
   await p.goto('http://pool.local/archipelago/index.html?' + q);
   await p.waitForTimeout(+arg('wait', 5000));

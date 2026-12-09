@@ -136,6 +136,7 @@ export class World {
 
     this.phase = 0.42;  // time of day
     this.islands = [];
+    this.extras = [];
     this.env = { t: 0, phase: this.phase, night: 0, sunDir: new THREE.Vector3(), waveHeight };
   }
 
@@ -154,6 +155,24 @@ export class World {
     const entry = { def, root, update: built.update, angle };
     this.islands.push(entry);
     return entry;
+  }
+
+  // A world-wide system (traffic, weather...). Runs after all islands each frame, so it may
+  // adjust fog, lights and sky that step() just set from the time-of-day palette.
+  addExtra(def, seed) {
+    const islands = this.islands.map(i => ({ name: i.def.name, position: i.root.position.clone(), angle: i.angle, radius: SLOT_RADIUS }));
+    const ctx = { THREE, rng: makeRng(seed), scene: this.scene, camera: this.camera, renderer: this.renderer,
+      islands, RING, waveHeight,
+      lights: { sun: this.sun, moon: this.moon, hemi: this.hemi }, fog: this.scene.fog,
+      sky: this.sky.uniforms, ocean: { material: this.ocean.mesh.material, mesh: this.ocean.mesh }, stars: this.stars };
+    let built;
+    try { built = def.build(ctx) || {}; }
+    catch (e) { console.error(`extra ${def.name} failed to build`, e); return; }
+    if (built.group) {
+      built.group.traverse(o => { if (o.isMesh && o.castShadow === undefined) o.castShadow = true; });
+      this.scene.add(built.group);
+    }
+    this.extras.push({ def, update: built.update });
   }
 
   resize(w, h) { this.renderer.setSize(w, h, false); this.camera.aspect = w / h; this.camera.updateProjectionMatrix(); }
@@ -184,6 +203,10 @@ export class World {
     for (const isl of this.islands) {
       if (!isl.update) continue;
       try { isl.update(t, dt, this.env); } catch (e) { console.error(`island ${isl.def.name} update`, e); isl.update = null; }
+    }
+    for (const ex of this.extras) {
+      if (!ex.update) continue;
+      try { ex.update(t, dt, this.env); } catch (e) { console.error(`extra ${ex.def.name} update`, e); ex.update = null; }
     }
     this.renderer.render(this.scene, this.camera);
   }

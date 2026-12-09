@@ -65,6 +65,16 @@ for (const f of files) {
 const count = Math.max(defs.length, 5);
 defs.forEach((d, i) => world.addIsland(d, i, count, 1000 + i));
 
+// World-wide systems (traffic, weather...) from extras/*.js. ?extras=none disables, ?extras=file.js picks one.
+let extraFiles = [];
+try { extraFiles = await (await fetch('extras/manifest.json')).json(); } catch (e) {}
+if (params.get('extras') === 'none') extraFiles = [];
+else if (params.get('extras')) extraFiles = params.get('extras').split(',');
+for (const f of extraFiles) {
+  try { world.addExtra((await import('./extras/' + f)).default, 5000 + extraFiles.indexOf(f)); }
+  catch (e) { document.getElementById('err').textContent += `Could not load ${f}. `; console.error(e); }
+}
+
 // Camera flights
 let flight = null;
 function flyTo(pos, target, dur = 2.2) {
