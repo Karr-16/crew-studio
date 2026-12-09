@@ -440,16 +440,16 @@ export default {
     // The five islands sit on a ring at equal angles: a regular pentagon. Its diagonal over its side is phi,
     // the same ratio that lays out the sunflower. The map is oriented truly; the sighting obelisks point at each neighbour.
     const ISLES = [0xe07a4f, 0x3f7f5a, 0xe0892f, 0xb9a8ff, 0xe8b84a];   // Lanternhaven, Gannet Holm, Gearhaven Works, Moonwell, Axiom
-    const tableBase = new THREE.Mesh(pedGeo, pedMat); tableBase.scale.set(0.6, 0.42, 0.6); tableBase.position.set(0, plazaY, plazaZ); group.add(tableBase);
-    const tableTop = new THREE.Mesh(paint(new THREE.CylinderGeometry(4.4, 3.9, 0.5, 40), (x, y, z, c) => c.copy(y > 0 ? P.ink : P.chalk)), marbleMat);
+    const tableBase = new THREE.Mesh(pedGeo, pedMat); tableBase.scale.set(0.75, 0.42, 0.75); tableBase.position.set(0, plazaY, plazaZ); group.add(tableBase);
+    const tableTop = new THREE.Mesh(paint(new THREE.CylinderGeometry(5.6, 4.8, 0.5, 40), (x, y, z, c) => c.copy(y > 0 ? P.ink : P.chalk)), marbleMat);
     tableTop.position.set(0, plazaY + 4.75, plazaZ); group.add(tableTop);
-    const tableRim = new THREE.Mesh(new THREE.TorusGeometry(4.4, 0.16, 5, 48), brassMat); tableRim.rotation.x = Math.PI / 2; tableRim.position.set(0, plazaY + 5, plazaZ); group.add(tableRim);
-    const mapG = new THREE.Group(); mapG.position.set(0, plazaY + 8.5, plazaZ); group.add(mapG);
-    const mapRad = 5.2;
+    const tableRim = new THREE.Mesh(new THREE.TorusGeometry(5.6, 0.18, 5, 48), brassMat); tableRim.rotation.x = Math.PI / 2; tableRim.position.set(0, plazaY + 5, plazaZ); group.add(tableRim);
+    const mapG = new THREE.Group(); mapG.position.set(0, plazaY + 7.6, plazaZ); group.add(mapG);
+    const mapRad = 6.4;
     const mapRing = new THREE.Mesh(new THREE.TorusGeometry(mapRad, 0.06, 4, 60), brassMat); mapRing.rotation.x = Math.PI / 2; mapG.add(mapRing);
     const beadMats = ISLES.map(c => new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 0.15, flatShading: true, roughness: 0.4 }));
     const beads = ISLES.map((c, j) => { const b = new THREE.Mesh(new THREE.IcosahedronGeometry(j === 4 ? 0.7 : 0.55, 1), beadMats[j]); mapG.add(b); return b; });
-    const barGeo = new THREE.CylinderGeometry(0.07, 0.07, 1, 5); barGeo.translate(0, 0.5, 0);
+    const barGeo = new THREE.CylinderGeometry(0.13, 0.13, 1, 5); barGeo.translate(0, 0.5, 0);
     const sideMat = new THREE.MeshStandardMaterial({ color: 0x2b3a4a, metalness: 0.5, roughness: 0.4 });
     const diagMat = new THREE.MeshStandardMaterial({ color: 0xe8b84a, emissive: 0xffb040, emissiveIntensity: 0.1, metalness: 0.6, roughness: 0.3 });
     const sides = [], diags = [];
@@ -468,7 +468,7 @@ export default {
       g.fillText('five islands, one ratio — 1.618…', 256, 142);
       const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
       const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthWrite: false, toneMapped: false }));
-      sp.scale.set(7.5, 2.8, 1); sp.position.set(0, 4.2, 0); return sp;
+      sp.scale.set(10, 3.75, 1); sp.position.set(0, 5.2, 0); return sp;
     })();
     mapG.add(card);
     // sighting obelisks, one aimed at each neighbour (placed once the island knows where it is)
