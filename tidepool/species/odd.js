@@ -1,21 +1,19 @@
 // Mooncalves: giant, slow, predator-proof grazers that live by the season.
 // Size 3 means nothing in the pool can be 1.2x bigger, so they cannot be eaten.
-// They pay for that bulk by sleeping through the lean half of the food cycle
-// (drifting costs only base upkeep), feeding hard in the bloom, and calving
-// only when the bloom is rising so young are born into plenty.
+// They go torpid at the deepest ebb of the plankton season (drifting is cheap),
+// and refuse to calve once mutation shrinks them, so the lineage stays uneatable.
 // Kin repel each other so the herd spreads across the pool instead of overgrazing one patch.
 const TWO_PI = Math.PI * 2;
 export default {
   name: 'Mooncalves',
   color: '#e8d27a',
   author: 'wildcard',
-  blurb: 'Giant, uneatable, seasonal sleepers: hibernate in the lean tide, gorge and calve in the bloom.',
-  traits: { speed: 0.7, size: 3, sense: 70, diet: 'grazer' },
+  blurb: 'Max-size, predator-proof grazers that sleep through the plankton ebb and cull runts from breeding.',
+  traits: { speed: 1.6, size: 3, sense: 70, diet: 'grazer' },
   think(self, senses) {
     const m = self.mem;
     // season phase matches engine: 1 + 0.5*sin(tick/1500*2pi)
     const s = Math.sin(self.tick / 1500 * TWO_PI);
-    const rising = Math.cos(self.tick / 1500 * TWO_PI) > -0.2;
     let fx = 0, fy = 0, best = null, kx = 0, ky = 0;
     for (let i = 0; i < senses.length; i++) {
       const o = senses[i];
@@ -29,11 +27,11 @@ export default {
         kx -= o.dx * w; ky -= o.dy * w;
       }
     }
-    // sleeping: lean season, or very fat; still snap at food that is right there
-    const hungry = self.energy < 70;
-    const sleep = (s < -0.25 && !hungry) || (self.energy > 160 && !best);
+    // torpor: deepest ebb of the plankton tide (if fed), or when gorged; still snap at food that is right there
+    const sleep = (s < -0.7 && self.energy > 90) || (self.energy > 160 && !best);
     m.signal = sleep ? 0 : 1;
-    const reproduce = self.energy > (rising && s > -0.3 ? 115 : 170);
+    // lineage discipline: runts (size drifted below 2.75) never calve, keeping the herd too big to eat
+    const reproduce = self.energy > 110 && self.traits.size > 2.75;
     if (best && (!sleep || best.dist < 20)) {
       const ax = best.dx * 0.6 + fx * 4 + kx * 3, ay = best.dy * 0.6 + fy * 4 + ky * 3;
       return { ax, ay, reproduce };
