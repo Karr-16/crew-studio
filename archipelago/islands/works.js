@@ -18,7 +18,7 @@ export default {
       iron: M(0x353a40, { metalness: 0.5, roughness: 0.55 }), steel: M(0x838c94, { metalness: 0.45, roughness: 0.5 }),
       brass: M(0xd9a845, { metalness: 0.7, roughness: 0.35 }), copper: M(0x63b5a2, { roughness: 0.6, metalness: 0.15 }),
       rust: M(0xb5582c), cream: M(0xeee4cd), white: M(0xf4f2ec), red: M(0xc93a2c), yellow: M(0xf2b22e),
-      wood: M(0x8c6644), woodDark: M(0x5b4130), concrete: M(0xb4ae a2 || 0xb4aea2), slate: M(0x4b5866),
+      wood: M(0x8c6644), woodDark: M(0x5b4130), concrete: M(0xb4aea2), slate: M(0x4b5866),
       canvas: M(0xeee3c8, { side: THREE.DoubleSide }), dark: M(0x24282d), green: M(0x2f6a4c),
       vcol: M(0xffffff, { vertexColors: true }), rubber: M(0x1d1f22), leaf: M(0x3d7a45), ore: M(0x4a4038),
     };
@@ -130,17 +130,26 @@ export default {
       const s = new THREE.Shape(); s.moveTo(-0.5, 0); s.lineTo(0.5, 0); s.lineTo(0.5, 1.5); s.absarc(0, 1.5, 0.5, 0, Math.PI, false); s.lineTo(-0.5, 0);
       const g = new THREE.ExtrudeGeometry(s, { depth: 0.2, bevelEnabled: false, curveSegments: 6 }); g.translate(0, 0, -0.1); return g;
     })();
-    const windows = Inst(group, archGeo, winMat, false);
-    const sills = Inst(group, unitBox, mat.stone, false);
-    // window on a wall: (x,y,z) sill centre, facing angle ry (0 => faces +z), size w
-    function win(x, y, z, ry, w = 1, h = 1) {
-      windows.add(x, y, z, w, h, 1, 0, ry, 0);
-      sills.add(x + Math.sin(ry) * 0.12, y - 0.08, z + Math.cos(ry) * 0.12, w * 1.35, 0.16, 0.35, 0, ry, 0);
+    const winSets = new Map();
+    // window on a wall: (x,y,z) sill centre in parent space, facing angle ry (0 => faces +z)
+    function win(x, y, z, ry, w = 1, h = 1, parent = group) {
+      let s = winSets.get(parent);
+      if (!s) { s = [Inst(parent, archGeo, winMat, false), Inst(parent, unitBox, mat.stone, false)]; winSets.set(parent, s); }
+      s[0].add(x, y, z, w, h, 1, 0, ry, 0);
+      s[1].add(x + Math.sin(ry) * 0.12, y - 0.08, z + Math.cos(ry) * 0.12, w * 1.35, 0.16, 0.35, 0, ry, 0);
     }
     const blinkers = Inst(group, new THREE.IcosahedronGeometry(0.32, 0), blinkMat, false);
     const lamps = Inst(group, new THREE.IcosahedronGeometry(0.38, 0), lampMat, false);
     const lampPoles = Beams(group, mat.iron, unitCyl);
+    const poolTex = (() => {
+      const cv = document.createElement('canvas'); cv.width = cv.height = 64; const g = cv.getContext('2d');
+      const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,200,120,1)'); gr.addColorStop(0.45, 'rgba(255,170,80,0.45)'); gr.addColorStop(1, 'rgba(255,150,60,0)');
+      g.fillStyle = gr; g.fillRect(0, 0, 64, 64); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t;
+    })();
+    const poolMat = new THREE.MeshBasicMaterial({ map: poolTex, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 });
+    const pools = Inst(group, new THREE.CircleGeometry(1, 20).rotateX(-Math.PI / 2), poolMat, false);
     function lampPost(x, z, y = ground(x, z), h = 4.2) {
+      pools.add(x + 0.6, y + 0.12, z, 5.5, 1, 5.5);
       lampPoles.seg(x, y - 0.3, z, x, y + h, z, 0.18);
       lampPoles.seg(x, y + h, z, x + 0.7, y + h + 0.2, z, 0.1);
       lamps.add(x + 0.75, y + h - 0.05, z, 1, 0.8, 1);
@@ -151,7 +160,7 @@ export default {
     const coastN = mkNoise([[2, 0.05], [3, 0.04], [5, 0.03], [9, 0.02], [14, 0.012]]);
     const platN = mkNoise([[2, 0.05], [3, 0.05], [6, 0.03], [11, 0.02], [17, 0.01]]);
     const rockN = mkNoise([[3, 0.12], [5, 0.08], [8, 0.05]]);
-    const PC = [0, 8], PR = 25, PH = 12.5, LH = [-38, 22];
+    const PC = [0, 8], PR = 27, PH = 12.5, LH = [-38, 22];
     function ground(x, z) {
       const d = Math.hypot(x, z), th = Math.atan2(z, x), rc = 45 * (1 + coastN(th)), k = d / rc;
       const bump = Math.sin(x * 0.31 + 1.3) * Math.cos(z * 0.27) * 0.45 + Math.sin(x * 0.11 - z * 0.13) * 0.6;
@@ -223,9 +232,7 @@ export default {
 
     // scatter: rocks, trees, bushes
     {
-      const rocks = Inst(group, new THREE.DodecahedronGeometry(1, 0), mat.vcol);
       const rockG = paint(new THREE.DodecahedronGeometry(1, 0), () => [0x7d6b5c, 0x6a5a4e, 0x8f7d6c][(rng() * 3) | 0]);
-      rocks.done && 0; // (replaced below with painted geometry)
       const rk = Inst(group, rockG, mat.vcol);
       for (let i = 0; i < 70; i++) {
         const a = rng() * TAU, r = 41 + rng() * 9, x = Math.cos(a) * r, z = Math.sin(a) * r;
@@ -237,7 +244,7 @@ export default {
       rk.done();
       const trunks = Inst(group, cyl(0.18, 0.28, 1, 5), mat.woodDark);
       const pines = Inst(group, paint(new THREE.ConeGeometry(1, 1, 7), () => [0x2f6b3e, 0x386f40, 0x2a5f39][(rng() * 3) | 0]), mat.vcol);
-      const spots = [[-10, -14], [-22, 2], [-20, -2], [8, 30], [-12, 30], [20, 6], [22, 12], [-4, -16], [-40, 28], [-43, 16], [-31, 27], [16, -2], [-26, -4], [-8, 4]];
+      const spots = [[-10, -14], [-22, 2], [-20, -2], [8, 30], [-12, 30], [20, 6], [22, 12], [-4, -16], [-40, 28], [-43, 16], [-31, 27], [16, -2], [-8, 4]];
       for (const [x, z] of spots) {
         const y = ground(x, z), h = 3 + rng() * 2.5;
         trunks.add(x, y + 0.8, z, 1, 1.6, 1);
@@ -268,7 +275,6 @@ export default {
       const rs = new THREE.Shape(); rs.moveTo(-5.2, 0); rs.lineTo(5.2, 0); rs.lineTo(0, 4.2); rs.lineTo(-5.2, 0);
       const roofG = new THREE.ExtrudeGeometry(rs, { depth: 33, bevelEnabled: false }); roofG.rotateY(-Math.PI / 2); roofG.translate(2.5, 0, 0);
       const roof = mesh(roofG, mat.slate, tg, 0, 14.6, -45.5);
-      roof.position.x = 0;
       // stone pier behind the wheel
       mesh(box(16, 10, 6), mat.stoneDark, tg, -38, -3, -47);
       // quoins (corner stones)
@@ -279,11 +285,22 @@ export default {
       for (const x of [-5.5, -1.5]) { win(x, 0.5, -50.05, Math.PI, 1.6, 1.6); win(x, 7.2, -50.05, Math.PI, 1.6, 1.4); }
       for (const z of [-48, -43.5]) { win(2.05, 0.5, z, Math.PI / 2, 1.6, 1.6); win(2.05, 7.2, z, Math.PI / 2, 1.6, 1.4); }
       for (let x = -27; x < 0; x += 4.5) win(x, 7.2, -40.95, 0, 1.6, 1.4);
+      // pilasters, drainpipes and a painted sign board
+      const pil = Inst(tg, unitBox, mat.stone);
+      for (const x of [-29.3, -22, -14.5, -8, 1.3]) { pil.add(x, 3, -50.25, 1.3, 22, 0.5); pil.add(x, -7.2, -50.4, 1.8, 1.6, 0.8); }
+      pil.done();
+      for (const x of [-26, -3.4]) mesh(cyl(0.18, 0.18, 20, 6), mat.iron, tg, x, 4, -50.4, false);
+      {
+        const cv = document.createElement('canvas'); cv.width = 512; cv.height = 64; const g = cv.getContext('2d');
+        g.fillStyle = '#23352e'; g.fillRect(0, 0, 512, 64); g.strokeStyle = '#d9a845'; g.lineWidth = 5; g.strokeRect(5, 5, 502, 54);
+        g.fillStyle = '#f0d58a'; g.font = 'bold 36px serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('GEARHAVEN  TIDE  WORKS', 256, 34);
+        const st = new THREE.CanvasTexture(cv); st.colorSpace = THREE.SRGBColorSpace;
+        const sm = glow(0xffffff, 0xffffff, 0.0, 0.5, { map: st, emissiveMap: st, flatShading: false });
+        const sign = mesh(new THREE.PlaneGeometry(13, 1.6), sm, tg, -19, 12.1, -50.55, false); sign.rotation.y = Math.PI;
+      }
       // ladder down to the water and a mooring ring
       const tb = Beams(tg, mat.iron);
       ladder(tb, 1.2, -50.3, -6, 14.6, 1, 0);
-      railingLine(tb, -9.8, -50.1, 2, -50.1, 15.0, 1.0);
-      railingLine(tb, -30, -50.1, -10.6, -50.1, 15.0, 1.0);
 
       // clock tower
       const ctG = paint(box(8, 16, 7), (x, y) => (Math.abs(y + 1.5) < 0.5 || y > 7.2 ? 0xd6cbb2 : [0xa04f38, 0x98492f, 0xa85640][(rng() * 3) | 0]));
@@ -337,9 +354,6 @@ export default {
         wb.seg(c * 4.6, s * 4.6, 0, c * 6.9, s * 6.9, 0, 0.16, 2.6);
       }
       wb.done();
-      const wpad = W.children[W.children.length - 1];
-      wpad.geometry = unitBox;
-      // paddles need rotation around the radial axis -> they are boxes thin in x (radial along y), wide in z: correct already
       mesh(cyl(0.9, 0.9, 3.0, 10).rotateX(Math.PI / 2), mat.iron, W);
       const wr = Inst(W, new THREE.OctahedronGeometry(0.12, 0), mat.iron, false);
       for (let i = 0; i < 40; i++) { const a = i / 40 * TAU; for (const z of [-1.4, 1.4]) wr.add(Math.cos(a) * 6.2, Math.sin(a) * 6.2, z); }
@@ -398,8 +412,8 @@ export default {
         return addGear(n, x, y, z, ratio, off, gm);
       };
       const coax = (A, n, z, gm) => addGear(n, A.x, A.y, z, A.ratio, A.off, gm);
-      const G1 = addGear(30, -38, 0.5, -54.5, 1, 0, mat.brass);
-      const G2 = mesh2(G1, 10, 35, -54.5, mat.iron);
+      const G1 = addGear(18, -38, 0.5, -54.5, 1, 0, mat.brass);
+      const G2 = mesh2(G1, 10, 30, -54.5, mat.iron);
       const G3 = coax(G2, 24, -55.6, mat.brass);
       const G4 = mesh2(G3, 10, -12, -55.6, mat.iron);
       const G5 = coax(G4, 20, -51.0, mat.brass);
@@ -433,7 +447,7 @@ export default {
       // pipes from the engine house up to the works
       const pts = [];
       for (let i = 0; i <= 14; i++) {
-        const k = i / 14, x = lerp(-24, -16, k), z = lerp(-41, 10, k);
+        const k = i / 14, x = lerp(-26, -23, k), z = lerp(-41, 11, k);
         pts.push(new THREE.Vector3(x, Math.max(ground(x, z) + 1.4, lerp(13.5, 14, k) * (k < 0.12 ? 1 : 0)), z));
       }
       const curve = new THREE.CatmullRomCurve3(pts);
@@ -459,8 +473,8 @@ export default {
       for (let k = 0; k < 8; k++) { const a = k / 8 * TAU; bs.seg(Math.cos(a) * 4.1, 0.9, Math.sin(a) * 4.1, Math.cos(a) * 5.0, 2.6, Math.sin(a) * 5.0, 0.16); }
       mesh(paint(cyl(2.3, 3.6, 10, 8, 12), (cx, cy) => ((Math.floor((cy + 20) * 1.2) % 2) ? 0xf1ebdc : 0xddd2bb)), mat.vcol, g, 0, 7.6, 0);
       // windows / door
-      win(0, 3.0, -3.45, Math.PI, 1.2, 1.3);
-      for (const [y, a] of [[6.5, 0.9], [9.5, -0.6], [6.5, 3.6], [10.5, 2.4]]) { const rr = lerp(3.6, 2.3, (y - 2.6) / 10) - 0.05; win(Math.sin(a + Math.PI) * rr, y, Math.cos(a + Math.PI) * rr, a + Math.PI, 0.8, 0.8); }
+      win(0, 3.0, -3.45, Math.PI, 1.2, 1.3, g);
+      for (const [y, a] of [[6.5, 0.9], [9.5, -0.6], [6.5, 3.6], [10.5, 2.4]]) { const rr = lerp(3.6, 2.3, (y - 2.6) / 10) - 0.05; win(Math.sin(a + Math.PI) * rr, y, Math.cos(a + Math.PI) * rr, a + Math.PI, 0.8, 0.8, g); }
       // cap
       const cap = mesh(lathe([[2.75, 0], [2.85, 0.35], [2.45, 1.5], [1.5, 2.35], [0.45, 2.75], [0, 2.8]], 10), mat.rust, g, 0, 12.6, 0);
       cap.scale.set(1, 1, 1.25);
@@ -498,8 +512,8 @@ export default {
       const og = new THREE.Group(); og.position.set(ox, y0, oz); group.add(og);
       const prof = [[0, 0], [6.3, 0], [6.3, 1.3], [5.7, 1.5], [5.1, 12], [5.8, 12.3], [5.8, 13.1], [5.2, 13.2], [5.2, 17], [0, 17]];
       mesh(paint(lathe(prof, 16), (x, y) => (y < 1.4 || (y > 11.9 && y < 13.3) ? 0xc9bea6 : ((Math.floor(y * 0.9) % 2) ? 0xeee4cd : 0xe5d9bf))), mat.vcol, og);
-      for (let i = 0; i < 6; i++) { const a = i / 6 * TAU + 0.3; for (const [y, rr] of [[4, 5.5], [8.5, 5.22]]) win(Math.sin(a) * rr, y, Math.cos(a) * rr, a, 0.9, 1.1); }
-      for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; win(Math.sin(a) * 5.25, 14.2, Math.cos(a) * 5.25, a, 0.8, 0.8); }
+      for (let i = 0; i < 6; i++) { const a = i / 6 * TAU + 0.3; for (const [y, rr] of [[4, 5.5], [8.5, 5.22]]) win(Math.sin(a) * rr, y, Math.cos(a) * rr, a, 0.9, 1.1, og); }
+      for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; win(Math.sin(a) * 5.25, 14.2, Math.cos(a) * 5.25, a, 0.8, 0.8, og); }
       // door with steps
       mesh(box(2, 3.2, 0.4), mat.woodDark, og, 0, 2.6, -5.6);
       for (let k = 0; k < 3; k++) mesh(box(3, 0.4, 1), mat.stoneDark, og, 0, 0.2 + k * 0.4, -6.8 + k * 0.4);
@@ -516,7 +530,7 @@ export default {
       for (let k = 0; k < 10; k++) {
         const a = 0.32 + k / 9 * (TAU - 0.64);
         const rib = mesh(new THREE.TorusGeometry(5.45, 0.09, 3, 14, Math.PI / 2), k === 0 || k === 9 ? mat.iron : mat.brass, dome, 0, 0, 0, false);
-        rib.rotation.order = 'YXZ'; rib.rotation.y = Math.PI - a; rib.rotation.x = 0;
+        rib.rotation.y = Math.PI + a;
         if (k === 0 || k === 9) rib.scale.set(1, 1, 3);
       }
       mesh(lathe([[0.5, 0], [0.4, 0.5], [0.15, 1.2], [0.05, 2.6], [0, 2.7]], 6), mat.brass, dome, 0, 5.3, 0);
@@ -527,7 +541,6 @@ export default {
       mesh(lathe([[0.75, -2.6], [0.8, 2.8], [0.95, 3.0], [0.95, 4.3], [0.85, 4.35], [0.85, 3.2], [0.55, -2.4], [0.0, -2.8]], 10), mat.white, tel);
       mesh(cyl(0.98, 0.98, 0.4, 10), mat.brass, tel, 0, 0.5, 0);
       mesh(cyl(0.25, 0.25, 1.6, 6), mat.brass, tel, 0.8, 1.2, 0).rotation.z = 0.1;
-      tel.rotation.order = 'YXZ'; tel.rotation.y = Math.PI;
       anim.dome = dome; anim.tel = tel;
 
       // radio dish
@@ -563,12 +576,11 @@ export default {
       mesh(box(1.2, 1.5, 1.4), mat.green, loco, -1.2, 1.65, 0);
       mesh(box(1.5, 0.12, 1.6), mat.dark, loco, -1.2, 2.45, 0);
       mesh(new THREE.ConeGeometry(0.6, 0.6, 4).rotateZ(-Math.PI / 2).rotateX(Math.PI / 4), mat.red, loco, 1.95, 0.75, 0);
-      lamps.add(0, -100, 0, 0.0001);
       const headlamp = mesh(new THREE.IcosahedronGeometry(0.2, 0), lampMat, loco, 1.6, 1.6, 0, false);
       const lw = Inst(loco, cyl(0.38, 0.38, 0.15, 10).rotateX(Math.PI / 2), mat.red);
       for (const x of [-1.1, 0.1, 1.2]) for (const z of [-0.55, 0.55]) lw.add(x, 0.45, z);
       lw.done();
-      win(-1.2, 1.55, 0.71, 0, 0.6, 0.45); win(-1.2, 1.55, -0.71, Math.PI, 0.6, 0.45);
+      win(-1.2, 1.55, 0.71, 0, 0.6, 0.45, loco); win(-1.2, 1.55, -0.71, Math.PI, 0.6, 0.45, loco);
       train.push([loco, 0]);
       for (let c = 1; c <= 2; c++) {
         const cart = new THREE.Group(); group.add(cart);
@@ -587,7 +599,7 @@ export default {
     // ------------------------------------------------------------------ FACTORY: sawtooth shed, chimneys, tanks
     const chimneyTops = [];
     {
-      const fx = -15, fz = 20, fy = ground(fx, fz);
+      const fx = -17, fz = 17, fy = ground(fx, fz);
       const fg = new THREE.Group(); fg.position.set(fx, fy, fz); group.add(fg);
       mesh(box(15, 1.2, 10), mat.stoneDark, fg, 0, -0.2, 0);
       mesh(paint(box(14, 4.4, 9), (x, y) => (y > 1.8 ? 0xd6cbb2 : [0xa04f38, 0x98492f, 0xa85640][(rng() * 3) | 0])), mat.vcol, fg, 0, 2.6, 0);
@@ -598,10 +610,10 @@ export default {
       const rg = new THREE.ExtrudeGeometry(s, { depth: 14, bevelEnabled: false }); rg.rotateY(-Math.PI / 2); rg.translate(7, 0, 0);
       mesh(rg, mat.slate, fg, 0, 4.8, 0);
       for (let i = 0; i < 3; i++) { const g = mesh(box(13.6, 2.0, 0.12), winMat, fg, 0, 5.85, -4.5 + i * 3 + 0.06, false); g.castShadow = false; }
-      for (let x = -5.5; x <= 5.5; x += 2.75) { win(x, 1.6, -4.55, Math.PI, 1.2, 1.2); win(x, 1.6, 4.55, 0, 1.2, 1.2); }
+      for (let x = -5.5; x <= 5.5; x += 2.75) { win(x, 1.6, -4.55, Math.PI, 1.2, 1.2, fg); win(x, 1.6, 4.55, 0, 1.2, 1.2, fg); }
       mesh(box(3, 3.2, 0.3), mat.woodDark, fg, 7.05, 1.6, 0).rotation.y = Math.PI / 2;
       // chimneys
-      for (const [cx, cz, h] of [[-4, 6.5, 16], [2.5, 7, 12.5]]) {
+      for (const [cx, cz, h] of [[-3, 5.5, 16], [3, 6, 12.5]]) {
         const p = [[1.7, 0], [1.7, 2.4], [1.35, 2.6], [0.95, h], [1.25, h + 0.25], [1.25, h + 1.0], [0.85, h + 1.05], [0.85, h + 0.6]];
         mesh(paint(lathe(p, 10), (x, y) => (y > h - 2.2 && y < h - 1.2 ? 0xf2efe6 : y > h - 0.2 ? 0x2b2b2b : [0x9c4632, 0xa85640, 0x8f3f2d][(rng() * 3) | 0])), mat.vcol, fg, cx, 0, cz);
         const cb = Beams(fg, mat.iron); ladder(cb, cx, cz - 1.3, 2.6, h, 1, 0, 0.5); cb.done();
@@ -609,7 +621,7 @@ export default {
         chimneyTops.push([fx + cx, fy + h + 1.3, fz + cz]);
       }
       // storage tanks with ladders and railings
-      for (const [tx, tz, r, h, c] of [[9, 7, 2.6, 6, mat.rust], [13.5, 2, 2.0, 5, mat.cream]]) {
+      for (const [tx, tz, r, h, c] of [[9, 7, 2.6, 6, mat.rust], [12.5, 10, 2.0, 5, mat.cream]]) {
         const tgp = new THREE.Group(); tgp.position.set(tx, 0, tz); fg.add(tgp);
         mesh(lathe([[r + 0.3, -0.5], [r + 0.3, 0.4], [r, 0.5], [r, h], [r * 0.8, h + 0.7], [r * 0.4, h + 1.0], [0, h + 1.1]], 14), c, tgp);
         for (let y = 1.5; y < h; y += 1.6) mesh(new THREE.TorusGeometry(r + 0.02, 0.08, 3, 20).rotateX(Math.PI / 2), mat.iron, tgp, 0, y, 0, false);
@@ -624,8 +636,9 @@ export default {
       // barrels & crates in the yard
       const barrels = Inst(group, paint(cyl(0.5, 0.5, 1.2, 8), (x, y) => (Math.abs(y) > 0.35 && Math.abs(y) < 0.45 ? 0x333333 : 0xffffff)), mat.vcol);
       const crates = Inst(group, unitBox, mat.wood);
-      for (let i = 0; i < 9; i++) { const x = fx + 8.8 + (i % 3) * 1.1, z = fz - 4 - Math.floor(i / 3) * 1.1; barrels.add(x, ground(x, z) + 0.6, z, 1, 1, 1, 0, 0, 0, [0x2f6fa8, 0xc0452f, 0x3f8f5a][i % 3]); }
-      for (let i = 0; i < 5; i++) { const x = fx - 9 + rng() * 2, z = fz - 2 + i * 1.4; crates.add(x, ground(x, z) + 0.55, z, 1.1, 1.1, 1.1, 0, rng(), 0); }
+      for (let i = 0; i < 9; i++) { const x = fx - 6 + (i % 3) * 1.1, z = fz - 6.5 - Math.floor(i / 3) * 1.1; barrels.add(x, ground(x, z) + 0.6, z, 1, 1, 1, 0, 0, 0, [0x2f6fa8, 0xc0452f, 0x3f8f5a][i % 3]); }
+      for (let i = 0; i < 7; i++) { const x = 40 + (i % 4) * 1.3, z = -2 + Math.floor(i / 4) * 1.4; crates.add(x, 3.55, z, 1.1, 1.1, 1.1, 0, rng() * 0.4, 0); }
+      barrels.done(); crates.done();
       anim.barrels = barrels; anim.crates = crates;
     }
 
@@ -635,7 +648,7 @@ export default {
       const lg = new THREE.Group(); lg.position.set(lx, ly, lz); group.add(lg);
       mesh(paint(cyl(4.4, 4.8, 1.6, 12), () => 0x9a9182), mat.vcol, lg, 0, 0.3, 0);
       mesh(paint(lathe([[3.6, 0], [2.5, 19.5], [3.3, 20.2], [3.3, 20.8], [0, 20.8]], 14), (x, y) => (y > 19.4 ? 0x3a3f45 : (Math.floor(y / 3.9) % 2 ? 0xc93a2c : 0xf4f2ec))), mat.vcol, lg, 0, 1.0, 0);
-      for (let i = 0; i < 5; i++) { const y = 3 + i * 3.4, a = i * 1.4, r = lerp(3.6, 2.5, (y - 1) / 19.5) - 0.02; win(Math.sin(a) * r, y, Math.cos(a) * r, a, 0.6, 0.6); }
+      for (let i = 0; i < 5; i++) { const y = 3 + i * 3.4, a = i * 1.4, r = lerp(3.6, 2.5, (y - 1) / 19.5) - 0.02; win(Math.sin(a) * r, y, Math.cos(a) * r, a, 0.6, 0.6, lg); }
       mesh(box(1.4, 2.4, 0.6), mat.woodDark, lg, 0, 2.3, -3.4);
       const lb = Beams(lg, mat.dark);
       railingCircle(lb, 0, 21.8, 0, 3.15, 20, 1.0, 0.08);
@@ -647,8 +660,14 @@ export default {
       mesh(new THREE.IcosahedronGeometry(0.35, 0), mat.dark, lg, 0, 28.0, 0);
       // rotating beams
       const beam = new THREE.Group(); beam.position.set(0, 23.3, 0); lg.add(beam);
-      const bm = new THREE.MeshBasicMaterial({ color: 0xfff0b8, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false });
-      const bg = new THREE.ConeGeometry(4.5, 34, 16, 1, true); bg.translate(0, -17, 0); bg.rotateZ(Math.PI / 2);
+      const bm = new THREE.ShaderMaterial({
+        uniforms: { opacity: { value: 0 }, color: { value: new THREE.Color(0xfff0c0) } },
+        vertexShader: 'varying vec2 vUv; varying vec3 vN; varying vec3 vV; void main(){ vUv = uv; vec4 mv = modelViewMatrix * vec4(position,1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }',
+        fragmentShader: 'uniform float opacity; uniform vec3 color; varying vec2 vUv; varying vec3 vN; varying vec3 vV; void main(){ float edge = pow(abs(dot(normalize(vN), normalize(vV))), 1.6); float a = opacity * pow(vUv.y, 1.8) * edge; gl_FragColor = vec4(color * a, a); }',
+        transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide,
+      });
+      bm.opacity = 0;
+      const bg = new THREE.ConeGeometry(4.5, 28, 16, 1, true); bg.translate(0, -14, 0); bg.rotateZ(Math.PI / 2);
       for (const ry of [0, Math.PI]) { const b = new THREE.Mesh(bg, bm); b.rotation.y = ry; b.castShadow = false; b.receiveShadow = false; beam.add(b); }
       mesh(new THREE.IcosahedronGeometry(0.7, 1), lanternMat, beam, 0, 0, 0, false);
       anim.beam = beam; anim.beamMat = bm;
@@ -659,7 +678,7 @@ export default {
       const kr = new THREE.ExtrudeGeometry(krs, { depth: 5.6, bevelEnabled: false }); kr.rotateY(Math.PI / 2); kr.translate(-2.8, 0, 0);
       mesh(kr, mat.red, kg, 0, 2.8, 0);
       mesh(box(0.8, 2, 0.8), mat.brick, kg, 1.5, 4, 0.8);
-      win(-1, 0.6, -2.02, Math.PI, 0.8, 0.8); win(1, 0.6, -2.02, Math.PI, 0.8, 0.8);
+      win(-1, 0.6, -2.02, Math.PI, 0.8, 0.8, kg); win(1, 0.6, -2.02, Math.PI, 0.8, 0.8, kg);
       lampPost(lx + 2, lz - 8);
     }
 
@@ -667,7 +686,7 @@ export default {
     const Q = { x0: 37, x1: 59, z0: -22, z1: 4, y: 3.0 };
     {
       const qx = (Q.x0 + Q.x1) / 2, qz = (Q.z0 + Q.z1) / 2;
-      mesh(paint(box(Q.x1 - Q.x0, 1.2, Q.z1 - Q.z0, 1, 1, 1), () => 0xffffff).toNonIndexed ? paint(new THREE.BoxGeometry(Q.x1 - Q.x0, 1.2, Q.z1 - Q.z0, 22, 1, 1), (x, y) => (y > 0.5 ? ((Math.floor((x + 30) * 1) % 2) ? 0x9a7652 : 0x8c6a48) : 0x6b5038)) : null, mat.vcol, group, qx, Q.y - 0.6, qz);
+      mesh(paint(new THREE.BoxGeometry(Q.x1 - Q.x0, 1.2, Q.z1 - Q.z0, 22, 1, 1), (x, y) => (y > 0.5 ? ((Math.floor(x + 30) % 2) ? 0x9a7652 : 0x8c6a48) : 0x6b5038)), mat.vcol, group, qx, Q.y - 0.6, qz);
       const piles = Inst(group, cyl(0.45, 0.5, 1, 6), mat.woodDark);
       for (let x = Q.x0 + 1; x <= Q.x1; x += 3) for (const z of [Q.z0 + 0.4, Q.z1 - 0.4]) piles.add(x, -3.5, z, 1, 13, 1);
       for (let z = Q.z0 + 3; z < Q.z1; z += 3) piles.add(Q.x1 - 0.4, -3.5, z, 1, 13, 1);
@@ -706,7 +725,7 @@ export default {
       const slew = new THREE.Group(); slew.position.set(cx, top, cz); cg.add(slew);
       mesh(cyl(1.6, 1.6, 0.8, 12), mat.dark, slew, 0, 0.4, 0);
       mesh(box(2.4, 2.2, 2.2), mat.yellow, slew, 0.6, 1.9, 1.7);
-      win(0.6, 1.5, 2.82, 0, 1.4, 0.7); win(1.82, 1.5, 1.7, Math.PI / 2, 1.2, 0.7);
+      win(0.6, 1.5, 2.82, 0, 1.4, 0.7, slew); win(1.82, 1.5, 1.7, Math.PI / 2, 1.2, 0.7, slew);
       const jb = Beams(slew, mat.yellow);
       const JL = 19, CJ = 8;
       // jib: triangular truss along +x
@@ -730,7 +749,6 @@ export default {
       ties.seg(0, 6, 0, 13, 1.75, 0, 0.07); ties.seg(0, 6, 0, -CJ + 0.8, 1.0, 0.5, 0.07); ties.seg(0, 6, 0, -CJ + 0.8, 1.0, -0.5, 0.07); ties.done();
       mesh(paint(box(2.2, 2.2, 2.6, 4, 1, 1), (x) => ((Math.floor((x + 5) * 1.8) % 2) ? 0xf2b22e : 0x222222)), mat.vcol, slew, -CJ + 1.2, 0.1, 0);
       mesh(box(2.2, 1.0, 2.6), mat.concrete, slew, -CJ + 3.5, 0.3, 0);
-      blinkers.add(0, -100, 0, 0.0001);
       const tipB = mesh(new THREE.IcosahedronGeometry(0.3, 0), blinkMat, slew, JL, 1.9, 0, false);
       const apB = mesh(new THREE.IcosahedronGeometry(0.3, 0), blinkMat, slew, 0, 6.35, 0, false);
       void tipB; void apB;
@@ -755,7 +773,7 @@ export default {
       mesh(box(2.6, 1.6, 2.0), mat.white, tug, -0.6, 1.6, 0);
       mesh(box(1.6, 1.1, 1.7), mat.white, tug, 0.0, 2.95, 0);
       mesh(box(1.8, 0.12, 1.9), mat.dark, tug, 0.0, 3.55, 0);
-      win(0.82, 2.7, 0, Math.PI / 2, 1.1, 0.4); win(-0.5, 1.3, 1.02, 0, 0.6, 0.5); win(-1.3, 1.3, 1.02, 0, 0.6, 0.5);
+      win(0.82, 2.7, 0, Math.PI / 2, 1.1, 0.4, tug); win(-0.5, 1.3, 1.02, 0, 0.6, 0.5, tug); win(-1.3, 1.3, 1.02, 0, 0.6, 0.5, tug);
       mesh(paint(lathe([[0.45, 0], [0.45, 1.6], [0.5, 1.65], [0.5, 1.9], [0, 1.9]], 10), (x, y) => (y > 1.3 ? 0x222222 : y > 0.9 ? 0xf2b22e : 0xc93a2c)), mat.vcol, tug, -1.6, 2.4, 0);
       mesh(cyl(0.06, 0.06, 2.5, 4), mat.dark, tug, 0.3, 4.6, 0);
       const tugLamp = mesh(new THREE.IcosahedronGeometry(0.18, 0), greenMat, tug, 0.3, 5.9, 0, false);
@@ -799,7 +817,7 @@ export default {
       const body = [[0, 0], [1.0, 0], [1.25, 0.5], [1.25, 10.5], [1.2, 12.0], [0.95, 13.6], [0.55, 14.9], [0.15, 15.6], [0, 15.7]];
       mesh(paint(lathe(body, 16), (x, y, z) => (y > 2.6 && y < 3.6 ? 0x23262a : y > 8.6 && y < 9.0 ? 0xc93a2c : (y > 4 && y < 8 && Math.abs(Math.atan2(z, x) + 1.57) < 0.25 ? 0x23262a : 0xf4f2ec))), mat.vcol, rk);
       mesh(lathe([[0.45, 0], [0.9, -1.3], [0.95, -1.4], [0.5, -0.1]], 12), mat.iron, rk);
-      win(0, 11.2, -1.22, Math.PI, 0.45, 0.35);
+      win(0, 11.2, -1.22, Math.PI, 0.45, 0.35, rk);
       const rb = Beams(rk, mat.dark);
       for (let k = 0; k < 4; k++) {
         const a = k / 4 * TAU + Math.PI / 4, c = Math.cos(a), s = Math.sin(a);
@@ -829,6 +847,15 @@ export default {
     // a few more lamp posts along the roads
     lampPost(30, -2); lampPost(18, -16); lampPost(4, -33); lampPost(-6, 1.5); lampPost(9, 1);
 
+    // ------------------------------------------------------------------ gulls circling the headland
+    const gullGeo = new THREE.BufferGeometry();
+    gullGeo.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0.3, -1.1, 0.25, -0.1, 0, 0, -0.2, 0, 0, 0.3, 0, 0, -0.2, 1.1, 0.25, -0.1], 3));
+    gullGeo.computeVertexNormals();
+    const gulls = new THREE.InstancedMesh(gullGeo, M(0xf7f7f2, { side: THREE.DoubleSide }), 7);
+    gulls.frustumCulled = false; gulls.castShadow = false; group.add(gulls);
+    const gullP = []; for (let i = 0; i < 7; i++) gullP.push([8 + rng() * 14, 18 + rng() * 14, 0.25 + rng() * 0.2, rng() * TAU, rng() < 0.5 ? -1 : 1, rng() * 10]);
+    const _gs = new THREE.Vector3(1, 1, 1);
+
     // ------------------------------------------------------------------ smoke / steam / spray particles
     const NCH = 14, NRK = 24, NLO = 10, NSP = 12, NP = NCH * 2 + NRK + NLO + NSP;
     const puffs = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), M(0xe8e4dc, { transparent: true, opacity: 0.82 }), NP);
@@ -836,10 +863,11 @@ export default {
     const seeds = new Float32Array(NP * 3); for (let i = 0; i < seeds.length; i++) seeds[i] = rng();
 
     // finalize batched instancers
-    windows.done(); sills.done(); blinkers.done(); lamps.done(); lampPoles.done();
+    for (const [a, b] of winSets.values()) { a.done(); b.done(); }
+    blinkers.done(); lamps.done(); lampPoles.done(); pools.done();
 
     // ------------------------------------------------------------------ lights (2)
-    const engineLight = new THREE.PointLight(0xffb868, 0, 60, 1.6); engineLight.position.set(-22, 12, -62); group.add(engineLight);
+    const engineLight = new THREE.PointLight(0xffb868, 0, 60, 1.6); engineLight.position.set(-20, 21, -60); group.add(engineLight);
     const padLight = new THREE.PointLight(0xffa050, 0, 70, 1.5); group.add(padLight);
 
     // ------------------------------------------------------------------ animation
@@ -861,7 +889,7 @@ export default {
         const blink = (Math.sin(t * 3.2) > 0.55 ? 1 : 0.12) * (0.6 + night * 3);
         blinkMat.emissiveIntensity = blink;
         greenMat.emissiveIntensity = (Math.sin(t * 2.1 + 1) > 0.3 ? 1 : 0.15) * (0.6 + night * 3);
-        engineLight.intensity = night * 900;
+        engineLight.intensity = night * 550;
 
         // tide engine
         wheelSpeed = 0.26 + 0.12 * Math.sin(t * 0.13);
@@ -871,7 +899,7 @@ export default {
         for (let i = 0; i < gs.length; i++) gs[i].o.rotation.z = gs[i].off + gs[i].ratio * W;
         const gv = anim.gov, gw = Math.abs(gv.G8.ratio * wheelSpeed);
         gv.gov.rotation.y = gv.G8.ratio * W;
-        const spread = 0.35 + clamp((gw - 2.4) * 0.45, 0, 0.5);
+        const spread = 0.3 + clamp((gw - 1.2) * 0.5, 0, 0.6);
         for (let i = 0; i < gv.arms.length; i++) gv.arms[i][0].rotation.z = gv.arms[i][1] * spread;
         gv.collar.position.y = 3.5 - Math.cos(spread) * 1.9 + 0.1;
         for (let i = 0; i < anim.hands.length; i++) { const [hh, mm, dir] = anim.hands[i]; mm.rotation.z = dir * W * 0.6; hh.rotation.z = dir * W * 0.05; }
@@ -883,9 +911,7 @@ export default {
 
         // observatory
         anim.dome.rotation.y = t * 0.06;
-        anim.tel.rotation.z = 0.0;
-        anim.tel.rotation.x = 0;
-        anim.tel.rotation.z = -(0.75 + 0.25 * Math.sin(t * 0.11));
+        anim.tel.rotation.z = 0.75 + 0.25 * Math.sin(t * 0.11);
         anim.dish.pan.rotation.y = Math.sin(t * 0.09) * 1.6;
         anim.dish.tilt.rotation.x = -0.6 - 0.35 * Math.sin(t * 0.13);
 
@@ -899,7 +925,7 @@ export default {
 
         // lighthouse
         anim.beam.rotation.y = t * 0.7;
-        anim.beamMat.opacity = 0.32 * night;
+        anim.beamMat.uniforms.opacity.value = 0.55 * night;
 
         // crane
         const c = anim.crane;
@@ -919,7 +945,7 @@ export default {
         tg.tug.rotation.x = (env.waveHeight(tg.wx, tg.wz + 2, t) - env.waveHeight(tg.wx, tg.wz - 2, t)) * 0.08;
 
         // rocket: idle, arm swings away, ignition, ascent, hover, powered landing, arm returns
-        const R0 = anim.rocket, ct = t % P;
+        const R0 = anim.rocket, ct = (t + 36) % P;
         let lift = 0; fire = 0;
         const armOut = ss(30, 33, ct) * (1 - ss(58, 61, ct));
         R0.arm.rotation.y = -armOut * 1.5;
@@ -936,8 +962,9 @@ export default {
         const fl = fire * (0.85 + 0.15 * Math.sin(t * 37) + 0.08 * Math.sin(t * 23));
         R0.flame.scale.set(0.7 + fl * 0.35, Math.max(0.01, fl * (lift > 0 && lift < 32 ? 1.25 : 0.9)), 0.7 + fl * 0.35);
         R0.flameMat.opacity = 0.9 * fire;
-        padLight.position.set(R0.px, R0.base + lift - 3, R0.pz);
-        padLight.intensity = fire * 3500;
+        if (fire > 0.01) padLight.position.set(R0.px, R0.base + lift - 3, R0.pz); else padLight.position.set(R0.px - 5, R0.py + 7, R0.pz - 6);
+        padLight.intensity = fire * 3500 + night * 260 * (1 - fire);
+        poolMat.opacity = night * 0.9;
 
         // particles
         let pi = 0;
@@ -968,6 +995,16 @@ export default {
           setPuff(pi, -38 + sx + age * 2.5, -0.5 + age * 2.5 - age * age * 3 + 0.5 * Math.sin(t * 0.7), -52.5 + (seeds[pi * 3 + 1] - 0.5) * 3 - age * 1.5, (0.4 + age * 0.6) * (1 - age));
         }
         puffs.instanceMatrix.needsUpdate = true;
+
+        // gulls: flap = scale wings in y
+        for (let i = 0; i < gullP.length; i++) {
+          const [r, h, sp, ph, dir, fp] = gullP[i], a = ph + t * sp * dir;
+          _p.set(LH[0] + 6 + Math.cos(a) * r, h + Math.sin(t * 0.4 + ph) * 2, LH[1] - 10 + Math.sin(a) * r);
+          _e.set(0, -a * 1 + (dir > 0 ? Math.PI : 0), dir * 0.35); _q.setFromEuler(_e);
+          const fl = Math.sin(t * 7 + fp); _gs.set(1, 0.2 + 1.2 * fl, 1);
+          gulls.setMatrixAt(i, _m4.compose(_p, _q, _gs));
+        }
+        gulls.instanceMatrix.needsUpdate = true;
       },
     };
   },

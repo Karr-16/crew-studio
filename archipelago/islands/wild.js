@@ -198,7 +198,7 @@ export default {
         else if (ny < 0.62) {
           const band = strata[Math.abs(Math.floor(y / 1.7 + n * 1.5)) % strata.length];
           c = tmpC.copy(band);
-          if (y < 3.2) c.lerp(C(0x2e3a33), 0.35);                  // tide-darkened base
+          if (y < 3.2) c.copy(wetC).lerp(C(0x6b6455), 0.4);                  // tide-darkened base
           if (ny > 0.42 && y > 3) c.lerp(moss, 0.35);
           if (y > 20 && ny < 0.3 && n > 0.55) c.lerp(C(0xe8e6dc), 0.45);   // guano streaks below nests
         } else if (y < 2.6) c = tmpC.copy(sandC).lerp(wetC, sstep(1.8, 0.2, y));
@@ -216,10 +216,10 @@ export default {
     // SEA STACKS (layered basalt columns)
     // =====================================================================================
     const stacks = [
-      { x: 47, z: 43, h: 34, r: 6.5 },
-      { x: 61, z: 19, h: 22, r: 4.8 },
-      { x: 37, z: 58, h: 15, r: 4.0 },
-      { x: -58, z: 30, h: 19, r: 4.5 },
+      { x: 44, z: 40, h: 34, r: 6.5 },
+      { x: 57, z: 17, h: 22, r: 4.8 },
+      { x: 33, z: 55, h: 15, r: 4.0 },
+      { x: -55, z: 27, h: 19, r: 4.5 },
     ];
     const nestSpots = [];
     {
@@ -536,15 +536,15 @@ export default {
       const x = Math.cos(th) * rr, z = Math.sin(th) * rr; if (x * x + z * z > 67 * 67) continue;
       const h = height(x, z);
       const inBay = Math.abs(angDiff(th, BAY)) < 0.9 ? 1 : 0.25;
-      if (h < -1.6 && h > -5.5 && rng() < inBay) coralSpots.push([x, h, z]);
+      if (h < -3.2 && h > -7 && rng() < inBay) coralSpots.push([x, h, z]);
     }
     const coralKinds = [
       // branching staghorn
       merge(Array.from({ length: 6 }, (_, i) => ({ g: new THREE.ConeGeometry(0.16, 1.6 + rng() * 0.8, 5), m: M((rng() - 0.5) * 0.6, 0.8, (rng() - 0.5) * 0.6, (rng() - 0.5) * 1.1, 0, (rng() - 0.5) * 1.1), c: (x, y) => lerpCol(0x999999, 0xffffff, y / 2) }))),
       // brain coral
       (() => { const g = new THREE.IcosahedronGeometry(0.9, 1); jitter(g, 0.12); return merge([{ g, m: M(0, 0.2, 0, 0, 0, 0, 1, 0.6, 1), c: (x, y, z) => (Math.sin(x * 9 + z * 7) > 0 ? C(0xffffff) : C(0xbbbbbb)) }]); })(),
-      // table coral
-      merge([{ g: new THREE.CylinderGeometry(0.15, 0.25, 0.8, 5), m: M(0, 0.4, 0), c: 0xaaaaaa }, { g: new THREE.CylinderGeometry(1.4, 1.1, 0.25, 9), m: M(0, 0.85, 0), c: 0xffffff }]),
+      // anemone cluster: short stalks with tentacle crowns
+      merge(Array.from({ length: 4 }, () => { const x = (rng() - 0.5) * 1.2, z = (rng() - 0.5) * 1.2; return [{ g: new THREE.CylinderGeometry(0.22, 0.28, 0.5, 6, 1, true), m: M(x, 0.25, z), c: 0xbbbbbb }, { g: new THREE.ConeGeometry(0.42, 0.45, 7, 1, true), m: M(x, 0.65, z, Math.PI, 0, 0), c: 0xffffff }]; }).flat()),
       // sea fan
       merge([{ g: new THREE.CircleGeometry(1.1, 7, 0, Math.PI), m: M(0, 0.1, 0), c: (x, y) => lerpCol(0xaaaaaa, 0xffffff, y) }]),
     ];
@@ -601,7 +601,8 @@ export default {
             float wob = sin(vAng * 13.0 + uTime * 0.7) * 0.8 + sin(vAng * 31.0 - uTime * 1.1) * 0.4;
             float lap = sin(vOff * 1.25 - uTime * 1.6 + wob);
             float band = smoothstep(0.55, 0.95, lap) * (1.0 - smoothstep(1.0, 6.5, vOff)) * smoothstep(-3.5, -1.0, vOff);
-            float sparkle = step(0.985, hsh(floor(vW * 1.8) + floor(uTime * 3.0))) * (1.0 - smoothstep(0.0, 6.5, vOff));
+            band *= 0.5 + 0.5 * sin(vAng * 9.0 + uTime * 0.4 + vOff * 0.6) * sin(vAng * 23.0 - uTime * 0.25);
+            float sparkle = step(0.992, hsh(floor(vW * 4.0) + floor(uTime * 3.0))) * (1.0 - smoothstep(0.0, 6.5, vOff));
             vec3 day = vec3(0.96, 0.98, 1.0);
             vec3 nightC = vec3(0.15, 0.85, 1.0) * 1.8;
             vec3 col = mix(day, nightC, uNight);
@@ -755,27 +756,43 @@ export default {
     const whale = new THREE.Group();
     const whaleBody = new THREE.Group(); whale.add(whaleBody);
     {
-      const prof = [[0.0, -7.6], [0.35, -7.2], [0.7, -6.0], [1.3, -4.2], [1.95, -2.2], [2.35, 0.0], [2.4, 1.8], [2.15, 3.6], [1.75, 5.0], [1.2, 6.2], [0.6, 7.1], [0.0, 7.5]];
+      const prof = [[0.0, -7.6], [0.35, -7.2], [0.7, -6.0], [1.3, -4.2], [1.95, -2.2], [2.35, 0.0], [2.45, 1.8], [2.3, 3.4], [2.0, 4.8], [1.55, 6.0], [0.95, 7.0], [0.35, 7.7], [0.0, 7.9]];
       const lathe = new THREE.LatheGeometry(prof.map(([r, y]) => new THREE.Vector2(r, y)), 14);
       lathe.rotateX(Math.PI / 2);   // axis -> z, head at +z
-      lathe.scale(1.08, 0.78, 1);
+      lathe.scale(1.08, 0.8, 1);
+      // flatten the head into a broad rostrum above a deep lower jaw
+      const headK = (z) => Math.min(Math.max((z - 2.2) / 5.7, 0), 1);
+      const la = lathe.attributes.position.array;
+      for (let i = 0; i < la.length; i += 3) {
+        const z = la[i + 2], k = headK(z);
+        if (la[i + 1] > 0) la[i + 1] *= 1 - 0.55 * k; else la[i + 1] *= 1 + 0.08 * k;
+        la[i] *= 1 + 0.12 * k;
+      }
+      const profR = (z) => { for (let i = 1; i < prof.length; i++) if (prof[i][1] >= z) { const [r0, y0] = prof[i - 1], [r1, y1] = prof[i]; return r0 + (r1 - r0) * (z - y0) / (y1 - y0); } return 0; };
+      const topY = (z) => profR(z) * 0.8 * (1 - 0.55 * headK(z));
       const parts = [{ g: lathe, c: (x, y, z) => {
-        if (y < -0.55) {   // pale ventral pleats on the throat, mottled belly behind
-          if (z > 1.5) return (Math.floor(x * 3.2) & 1) ? C(0xe6e3dc) : C(0xb9b6b2);
-          return vary(C(0xcfccc6), 0.15);
+        if (y < -0.45) {   // pale ventral pleats on the throat, mottled belly behind
+          if (z > 1.2) return (Math.floor(x * 3.2) & 1) ? C(0xe6e3dc) : C(0xaeb0b2);
+          return vary(C(0xc9c8c4), 0.15);
         }
-        return vary(C(y > 1.2 ? 0x2a313b : 0x353d48), 0.1);
+        if (y < 0.2 && Math.sin(z * 2.1 + x) > 0.4) return vary(C(0x8a9198), 0.1);   // grey flank mottling
+        return vary(C(y > 1.0 ? 0x46505d : 0x58626e), 0.1);
       } }];
+      // mouth line along the jaw
+      for (const sx of [1, -1]) {
+        const g = new THREE.BoxGeometry(0.06, 0.06, 4.6);
+        parts.push({ g, m: M(sx * 1.55, -0.15, 5.3, -0.12, sx * -0.33, 0), c: 0x14181d });
+      }
       // dorsal hump & small fin
       const dor = new THREE.ConeGeometry(0.45, 1.1, 5); dor.rotateX(-0.6);
-      parts.push({ g: dor, m: M(0, 1.75, -2.6, 0, 0, 0, 1, 1, 1.6), c: 0x262c35 });
+      parts.push({ g: dor, m: M(0, topY(-2.6) + 0.2, -2.6, 0, 0, 0, 1, 1, 1.6), c: 0x2a313b });
       // knobbly tubercles on the rostrum
-      for (let i = 0; i < 9; i++) parts.push({ g: new THREE.IcosahedronGeometry(0.16, 0), m: M((i % 3 - 1) * 0.45, 1.25 - Math.floor(i / 3) * 0.12, 4.8 + Math.floor(i / 3) * 0.75), c: 0x1e232a });
-      // eye & mouth line
-      parts.push({ g: new THREE.OctahedronGeometry(0.15, 0), m: M(1.5, 0.05, 3.9), c: 0x0b0d10 });
-      parts.push({ g: new THREE.OctahedronGeometry(0.15, 0), m: M(-1.5, 0.05, 3.9), c: 0x0b0d10 });
+      for (let i = 0; i < 10; i++) { const z = 4.6 + (i >> 1) * 0.65, x = (i & 1 ? 1 : -1) * (0.3 + 0.15 * (i >> 1) % 0.4); parts.push({ g: new THREE.IcosahedronGeometry(0.09, 0), m: M(x, topY(z) - 0.05, z, 0, 0, 0, 1, 0.5, 1), c: 0x56606c }); }
+      // eyes
+      parts.push({ g: new THREE.OctahedronGeometry(0.14, 0), m: M(1.62, 0.15, 3.7), c: 0x0b0d10 });
+      parts.push({ g: new THREE.OctahedronGeometry(0.14, 0), m: M(-1.62, 0.15, 3.7), c: 0x0b0d10 });
       // barnacle patches on the chin
-      for (let i = 0; i < 6; i++) parts.push({ g: new THREE.IcosahedronGeometry(0.14 + rng() * 0.1, 0), m: M((rng() - 0.5) * 1.6, -1.0 - rng() * 0.3, 5.0 + rng() * 1.2), c: 0xe8e6de });
+      for (let i = 0; i < 7; i++) parts.push({ g: new THREE.IcosahedronGeometry(0.12 + rng() * 0.1, 0), m: M((rng() - 0.5) * 1.4, -1.15 - rng() * 0.25, 5.4 + rng() * 1.4), c: 0xe8e6de });
       const body = new THREE.Mesh(merge(parts), matFlat); whaleBody.add(body);
     }
     // long white pectoral fins with scalloped leading edge
@@ -919,9 +936,9 @@ export default {
         const travel = (s - 0.5) * 28;
         let y = -12, pitch = 0, show = true;
         if (s < 0.28) { y = -12; show = false; }
-        else if (s < 0.36) { const k = (s - 0.28) / 0.08; y = -12 + (12 - 0.7) * (1 - (1 - k) * (1 - k)); pitch = 0.25 * (1 - k); }
-        else if (s < 0.62) { y = -0.7 + Math.sin(s * 60) * 0.25; pitch = Math.sin(s * 40) * 0.04; }
-        else if (s < 0.84) { const k = (s - 0.62) / 0.22; pitch = -1.25 * Math.sin(Math.min(k * 1.35, 1) * Math.PI / 2); y = -0.7 - k * k * 13; }
+        else if (s < 0.36) { const k = (s - 0.28) / 0.08; y = -12 + (12 - 1.0) * (1 - (1 - k) * (1 - k)); pitch = 0.25 * (1 - k); }
+        else if (s < 0.62) { y = -1.0 + Math.sin(s * 60) * 0.25; pitch = Math.sin(s * 40) * 0.04; }
+        else if (s < 0.84) { const k = (s - 0.62) / 0.22; pitch = -1.25 * Math.sin(Math.min(k * 1.35, 1) * Math.PI / 2); y = -1.0 - k * k * 13; }
         else { y = -14; show = false; }
         whale.visible = show;
         // ride the swell
