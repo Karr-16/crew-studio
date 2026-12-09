@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Tidepool</title>
+<style>
+  :root { --bg:#07121a; --panel:#0d1c26; --ink:#d7e6ee; --dim:#7d95a3; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.4 system-ui, sans-serif; }
+  header { padding:12px 16px; display:flex; gap:12px; align-items:baseline; flex-wrap:wrap; }
+  h1 { margin:0; font-size:18px; letter-spacing:.04em; }
+  .dim { color:var(--dim); }
+  main { display:grid; grid-template-columns: minmax(0,1fr) 300px; gap:12px; padding:0 16px 16px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  canvas { width:100%; height:auto; background:#05202b; border-radius:10px; display:block; }
+  #chart { margin-top:8px; background:var(--panel); }
+  aside { background:var(--panel); border-radius:10px; padding:12px; }
+  .sp { display:grid; grid-template-columns: 12px 1fr auto; gap:6px 8px; align-items:center; margin-bottom:10px; }
+  .dot { width:12px; height:12px; border-radius:50%; }
+  .blurb { grid-column: 2 / 4; color:var(--dim); font-size:12px; }
+  .ext { text-decoration: line-through; opacity:.5; }
+  button, select { background:#14303f; color:var(--ink); border:1px solid #25485a; border-radius:6px; padding:5px 10px; font:inherit; cursor:pointer; }
+  .controls { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+  #log { font-size:12px; color:var(--dim); max-height:160px; overflow:auto; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🌊 Tidepool</h1>
+  <span class="dim">Five species, designed blind by five agents, sharing one pool.</span>
+  <span id="tick" class="dim"></span>
+</header>
+<main>
+  <div>
+    <canvas id="pool" width="900" height="600"></canvas>
+    <canvas id="chart" width="900" height="140"></canvas>
+  </div>
+  <aside>
+    <div class="controls">
+      <button id="play">Pause</button>
+      <select id="speed"><option value="1">1×</option><option value="4" selected>4×</option><option value="12">12×</option></select>
+      <button id="reset">New seed</button>
+    </div>
+    <div id="legend"></div>
+    <div id="log"></div>
+  </aside>
+</main>
+<script type="module">
+import { World, WORLD } from './engine.js';
+
+const manifest = await (await fetch('species/manifest.json')).json();
+const species = [];
+for (const f of manifest) species.push((await import('./species/' + f)).default);
+
+const pool = document.getElementById('pool'), g = pool.getContext('2d');
+const chart = document.getElementById('chart'), cg = chart.getContext('2d');
+let world, running = true, seed = +(new URLSearchParams(location.search).get('seed') || Math.floor(Math.random() * 1e6));
+
+function reset() {
+  world = new World(species, { seed });
+  document.getElementById('log').innerHTML = `seed ${seed}<br>`;
+  seenEvents = 0;
+}
+let seenEvents = 0;
+reset();
+
+document.getElementById('play').onclick = e => { running = !running; e.target.textContent = running ? 'Pause' : 'Play'; };
+document.getElementById('reset').onclick = () => { seed = Math.floor(Math.random() * 1e6); reset(); };
+
+function draw() {
+  g.fillStyle = '#05202b'; g.fillRect(0, 0, WORLD.W, WORLD.H);
+  g.fillStyle = '#3f8f6a';
+  for (const f of world.food) g.fillRect(f.x - 1, f.y - 1, 2, 2);
+  for (const c of world.creatures) {
+    const r = world.radius(c);
+    g.beginPath(); g.arc(c.x, c.y, r, 0, Math.PI * 2);
+    g.fillStyle = c.sp.color; g.globalAlpha = 0.85; g.fill(); g.globalAlpha = 1;
+    if (c.traits.diet !== 'grazer') { g.strokeStyle = c.traits.diet === 'hunter' ? '#ff5d5d' : '#ffb347'; g.lineWidth = 1.5; g.stroke(); }
+    if (c.mem.signal > 0.05) { g.beginPath(); g.arc(c.x, c.y, r + 3, 0, Math.PI * 2); g.strokeStyle = `rgba(255,255,255,${c.mem.signal * 0.5})`; g.lineWidth = 1; g.stroke(); }
+  }
+  // chart
+  const h = world.history.slice(-180);
+  cg.fillStyle = '#0d1c26'; cg.fillRect(0, 0, chart.width, chart.height);
+  const max = Math.max(20, ...h.flatMap(p => species.map(s => p[s.name] || 0)));
+  for (const s of species) {
+    cg.beginPath(); cg.strokeStyle = s.color; cg.lineWidth = 2;
+    h.forEach((p, i) => { const x = i / 179 * chart.width, y = chart.height - 6 - (p[s.name] || 0) / max * (chart.height - 12); i ? cg.lineTo(x, y) : cg.moveTo(x, y); });
+    cg.stroke();
+  }
+  // legend
+  const counts = world.counts();
+  document.getElementById('legend').innerHTML = species.map(s => `
+    <div class="sp ${counts[s.name] ? '' : 'ext'}"><span class="dot" style="background:${s.color}"></span>
+    <b>${s.name}</b><span>${counts[s.name]}</span>
+    <span class="blurb">${s.traits.diet} · by ${s.author}<br>${s.blurb || ''}</span></div>`).join('');
+  document.getElementById('tick').textContent = `tick ${world.tick} · plankton ${world.food.length}`;
+  const log = document.getElementById('log');
+  while (seenEvents < world.events.length) { const e = world.events[seenEvents++]; log.innerHTML += `t${e.tick}: ${e.text}<br>`; }
+}
+
+function frame() {
+  if (running) { const n = +document.getElementById('speed').value; for (let i = 0; i < n; i++) world.step(); }
+  draw();
+  requestAnimationFrame(frame);
+}
+frame();
+</script>
+</body>
+</html>
