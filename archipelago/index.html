@@ -70,7 +70,7 @@ let flight = null;
 function flyTo(pos, target, dur = 2.2) {
   flight = { p0: world.camera.position.clone(), t0: controls.target.clone(), p1: pos, t1: target, k: 0, dur };
 }
-function overview() { flyTo(new THREE.Vector3(0, 300, 560), new THREE.Vector3(0, 0, 0)); showCard(null); }
+function overview() { flyTo(new THREE.Vector3(0, 230, 440), new THREE.Vector3(0, 0, 0)); showCard(null); }
 function focus(i) {
   const isl = world.islands[i]; const c = isl.root.position;
   const out = c.clone().setY(0).normalize();
@@ -108,7 +108,7 @@ function resize() { world.resize(innerWidth, innerHeight); }
 addEventListener('resize', resize); resize();
 
 if (params.has('only')) focus(0);
-else { world.camera.position.set(0, 300, 560); controls.target.set(0, 0, 0); }
+else { world.camera.position.set(0, 230, 440); controls.target.set(0, 0, 0); }
 
 const clock = new THREE.Clock();
 let t = 0;

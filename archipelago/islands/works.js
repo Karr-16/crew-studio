@@ -15,7 +15,7 @@ export default {
     const M = (color, o = {}) => new THREE.MeshStandardMaterial({ color, flatShading: true, roughness: 0.82, metalness: 0, ...o });
     const mat = {
       brick: M(0xa04f38), brickDark: M(0x6f3527), stone: M(0xd6cbb2), stoneDark: M(0x8f8676),
-      iron: M(0x353a40, { metalness: 0.5, roughness: 0.55 }), steel: M(0x838c94, { metalness: 0.45, roughness: 0.5 }),
+      iron: M(0x4c535b, { metalness: 0.45, roughness: 0.5 }), steel: M(0x838c94, { metalness: 0.45, roughness: 0.5 }),
       brass: M(0xd9a845, { metalness: 0.7, roughness: 0.35 }), copper: M(0x63b5a2, { roughness: 0.6, metalness: 0.15 }),
       rust: M(0xb5582c), cream: M(0xeee4cd), white: M(0xf4f2ec), red: M(0xc93a2c), yellow: M(0xf2b22e),
       wood: M(0x8c6644), woodDark: M(0x5b4130), concrete: M(0xb4aea2), slate: M(0x4b5866),
@@ -268,7 +268,7 @@ export default {
     const anim = {};
     {
       const tg = new THREE.Group(); group.add(tg);
-      const brickG = paint(box(32, 22, 9), (x, y, z) => (Math.abs(y - 6.5) < 0.6 || y > 10.6 ? 0xd6cbb2 : [0xa04f38, 0x98492f, 0xa85640][(rng() * 3) | 0]));
+      const brickG = paint(box(32, 22, 9), (x, y, z) => (Math.abs(y - 6.5) < 0.6 || y > 10.6 ? 0xd6cbb2 : [0xb85a3e, 0xad5236, 0xc0654a][(rng() * 3) | 0]));
       mesh(brickG, mat.vcol, tg, -14, 3, -45.5);              // x -30..2, y -8..14, z -50..-41
       mesh(box(33, 0.8, 10), mat.stone, tg, -14, 14.2, -45.5);  // cornice
       // gable roof along x
@@ -303,7 +303,7 @@ export default {
       ladder(tb, 1.2, -50.3, -6, 14.6, 1, 0);
 
       // clock tower
-      const ctG = paint(box(8, 16, 7), (x, y) => (Math.abs(y + 1.5) < 0.5 || y > 7.2 ? 0xd6cbb2 : [0xa04f38, 0x98492f, 0xa85640][(rng() * 3) | 0]));
+      const ctG = paint(box(8, 16, 7), (x, y) => (Math.abs(y + 1.5) < 0.5 || y > 7.2 ? 0xd6cbb2 : [0xb85a3e, 0xad5236, 0xc0654a][(rng() * 3) | 0]));
       mesh(ctG, mat.vcol, tg, -6, 22, -47);                    // y 14..30, z -50.5..-43.5
       mesh(box(9, 0.8, 8), mat.stone, tg, -6, 30.2, -47);
       const spire = mesh(new THREE.ConeGeometry(6, 5.5, 4), mat.copper, tg, -6, 33.3, -47); spire.rotation.y = Math.PI / 4;
@@ -466,7 +466,7 @@ export default {
     function windmill(x, z, ry, speed) {
       const h0 = ground(x, z);
       const g = new THREE.Group(); g.position.set(x, h0, z); g.rotation.y = ry; group.add(g);
-      mesh(paint(cyl(4.0, 4.5, 3.4, 8), () => [0xa04f38, 0x98492f, 0xa85640][(rng() * 3) | 0]), mat.vcol, g, 0, 0.9, 0);
+      mesh(paint(cyl(4.0, 4.5, 3.4, 8), () => [0xb85a3e, 0xad5236, 0xc0654a][(rng() * 3) | 0]), mat.vcol, g, 0, 0.9, 0);
       mesh(cyl(5.2, 5.2, 0.35, 16), mat.woodDark, g, 0, 2.75, 0);
       const bs = Beams(g, mat.woodDark);
       railingCircle(bs, 0, 2.9, 0, 5.05, 22, 1.0, 0.1);
@@ -593,6 +593,28 @@ export default {
         train.push([cart, c]);
       }
       anim.train = { train, ox, oz, y: ry + 0.1 };
+      // railway water tower
+      {
+        const wx = 11.5, wz = -1, wy = ground(wx, wz);
+        const wg = new THREE.Group(); wg.position.set(wx, wy, wz); group.add(wg);
+        const wbm = Beams(wg, mat.woodDark);
+        latticeTower(wbm, 0, 0, 0, 6, 3.4, 2.8, 2, 0.16); wbm.done();
+        mesh(paint(cyl(2.2, 2.2, 2.8, 14, 4), (x, y) => (Math.abs(y) > 1.05 || Math.abs(y) < 0.1 ? 0x3a3f45 : 0x8c6644)), mat.vcol, wg, 0, 7.4, 0);
+        mesh(new THREE.ConeGeometry(2.6, 1.5, 14), mat.slate, wg, 0, 9.55, 0);
+        const sp = new THREE.CatmullRomCurve3([new THREE.Vector3(-1.9, 7, -0.5), new THREE.Vector3(-3.4, 6.6, -1.5), new THREE.Vector3(-3.8, 5.2, -2.2)]);
+        mesh(new THREE.TubeGeometry(sp, 8, 0.2, 6, false), mat.iron, wg);
+        const lb2 = Beams(wg, mat.iron); ladder(lb2, 1.75, -1.2, 0, 6.2, 0.6, -0.8, 0.6); lb2.done();
+      }
+      // semaphore signal that drops as the train approaches
+      {
+        const sa = 3.75, sx = ox + Math.cos(sa) * (RAIL_R + 1.6), sz = oz + Math.sin(sa) * (RAIL_R + 1.6), sy = ground(sx, sz);
+        mesh(cyl(0.12, 0.16, 5.2, 6), mat.white, group, sx, sy + 2.6, sz);
+        const armG = new THREE.Group(); armG.position.set(sx, sy + 4.7, sz); armG.rotation.y = -sa; group.add(armG);
+        const sarm = new THREE.Group(); armG.add(sarm);
+        mesh(paint(box(0.15, 0.3, 1.8), (x, y, z) => (z > 0.5 ? 0xf4f2ec : 0xc93a2c)), mat.vcol, sarm, 0.2, 0, 0.8, false);
+        lamps.add(sx, sy + 5.35, sz, 0.5);
+        anim.signal = { sarm, sa };
+      }
       anim.headlamp = headlamp;
     }
 
@@ -602,7 +624,7 @@ export default {
       const fx = -17, fz = 17, fy = ground(fx, fz);
       const fg = new THREE.Group(); fg.position.set(fx, fy, fz); group.add(fg);
       mesh(box(15, 1.2, 10), mat.stoneDark, fg, 0, -0.2, 0);
-      mesh(paint(box(14, 4.4, 9), (x, y) => (y > 1.8 ? 0xd6cbb2 : [0xa04f38, 0x98492f, 0xa85640][(rng() * 3) | 0])), mat.vcol, fg, 0, 2.6, 0);
+      mesh(paint(box(14, 4.4, 9), (x, y) => (y > 1.8 ? 0xd6cbb2 : [0xb85a3e, 0xad5236, 0xc0654a][(rng() * 3) | 0])), mat.vcol, fg, 0, 2.6, 0);
       // sawtooth roof extruded along x
       const s = new THREE.Shape(); s.moveTo(-4.5, 0);
       for (let i = 0; i < 3; i++) { const z0 = -4.5 + i * 3; s.lineTo(z0, 2.2); s.lineTo(z0 + 3, 0); }
@@ -923,6 +945,10 @@ export default {
           o.rotation.y = -a - Math.PI / 2;
         }
 
+        {
+          const sg = anim.signal; let da = (sg.sa - a0) % TAU; if (da < 0) da += TAU;
+          sg.sarm.rotation.x = -0.7 * ss(2.2, 1.2, da) * ss(-0.1, 0.25, da);
+        }
         // lighthouse
         anim.beam.rotation.y = t * 0.7;
         anim.beamMat.uniforms.opacity.value = 0.55 * night;
@@ -945,7 +971,7 @@ export default {
         tg.tug.rotation.x = (env.waveHeight(tg.wx, tg.wz + 2, t) - env.waveHeight(tg.wx, tg.wz - 2, t)) * 0.08;
 
         // rocket: idle, arm swings away, ignition, ascent, hover, powered landing, arm returns
-        const R0 = anim.rocket, ct = (t + 36) % P;
+        const R0 = anim.rocket, ct = (t + 20) % P;
         let lift = 0; fire = 0;
         const armOut = ss(30, 33, ct) * (1 - ss(58, 61, ct));
         R0.arm.rotation.y = -armOut * 1.5;
@@ -977,9 +1003,9 @@ export default {
         }
         for (let i = 0; i < NRK; i++, pi++) {
           const age = (t * 0.45 + i / NRK) % 1, a = seeds[pi * 3] * TAU, sp = 6 + seeds[pi * 3 + 1] * 7;
-          const near = 1 - ss(4, 16, lift);
-          const s = fire * near * (1 + age * 2.8) * (1 - age * age);
-          setPuff(pi, R0.px + Math.cos(a) * age * sp, R0.py + 0.6 + age * 3.5, R0.pz + Math.sin(a) * age * sp - age * 3, Math.max(s, 0.0001));
+          const near = 1 - ss(3, 12, lift);
+          const s = fire * lerp((0.5 + age * 1.8) * (1 - age), (1 + age * 2.8) * (1 - age * age), near);
+          setPuff(pi, R0.px + Math.cos(a) * age * lerp(1.6, sp, near), Math.max(R0.py + 0.6, lerp(R0.base + lift - 3 - age * 14, R0.py + 0.6 + age * 3.5, near)), R0.pz + Math.sin(a) * age * lerp(1.6, sp, near) - age * 3 * near, Math.max(s, 0.0001));
         }
         {
           const tr0 = anim.train;
