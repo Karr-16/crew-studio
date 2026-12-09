@@ -1,47 +1,53 @@
-// Mimics: big-bodied tricksters. Too large for any legal hunter to swallow
-// (a hunter needs >= 1.2x our size and size caps at 3), they wear the public
-// signal of whatever stranger is nearest, so signal-reading species mistake
-// them for one of their own and drift close -- then get eaten.
+// Mimics: a cheap, lean grazer that lies with its public signal.
+// It wears the signal of nearby strangers -- preferring the signal of strangers
+// that are fleeing (likely an alarm code) -- so species that coordinate through
+// `signal` mistake Mimics for kin or panic off food patches the Mimics then eat.
+// It trusts nothing it hears: threats are judged only by size and diet, and it
+// leads its escape by the predator's velocity.
 export default {
   name: 'Mimics',
   color: '#c86bd6',
   author: 'trickster',
-  blurb: 'Uneatably large omnivore that copies strangers\' public signals to lure signal-trusting creatures into reach.',
-  traits: { speed: 1.1, size: 2.6, sense: 70, diet: 'omni' },
+  blurb: 'Lean grazer that copies strangers\' signals (alarm calls first) to spook rivals off food and pass as kin.',
+  traits: { speed: 0.9, size: 0.8, sense: 55, diet: 'grazer' },
   think(self, senses) {
-    const m = self.mem, t = self.traits, mySize = t.size;
-    if (m.signal === undefined) m.signal = 0.5;
-    let prey = null, threat = null, food = null, stranger = null, fx = 0, fy = 0;
+    const m = self.mem, t = self.traits, my = t.size;
+    if (m.signal === undefined) { m.signal = 0.5; m.alarm = -1; }
+    let food = null, threat = null, near = null, kin = null, rival = 0;
     for (let i = 0; i < senses.length; i++) {
       const s = senses[i];
-      if (s.kind === 'food') {
-        if (!food) food = s;
-        if (s.dist < 40) { const w = 1 / (s.dist + 5); fx += s.dx * w; fy += s.dy * w; }
-        continue;
-      }
-      if (s.kin) continue;
-      if (!stranger) stranger = s;
-      if (!threat && s.diet !== 'grazer' && s.size >= mySize * 1.2) threat = s;
-      if (!prey && mySize >= s.size * 1.25 && s.dist < 60) prey = s;
+      if (s.kind === 'food') { if (!food) food = s; continue; }
+      if (s.kin) { if (!kin) kin = s; continue; }
+      if (!near) near = s;
+      if (!threat && s.diet !== 'grazer' && s.size >= my * 1.18) threat = s;
+      // A stranger moving fast away from something is probably calling alarm.
+      const sp2 = s.vx * s.vx + s.vy * s.vy;
+      if (sp2 > 0.5 && s.signal !== undefined) m.alarm = s.signal;
+      if (s.diet !== 'hunter' && s.dist < 45) rival++;
     }
-    // Mimicry: wear the nearest stranger's signal (smoothed so it looks natural).
-    if (stranger) m.signal += (stranger.signal - m.signal) * 0.5;
-    const minE = 30 + 25 * mySize;
-    const repro = self.energy > minE + 40;
-    if (threat && threat.dist < 50) return { ax: -threat.dx, ay: -threat.dy, reproduce: repro };
-    if (prey && (self.energy < minE + 80 || prey.dist < 25)) {
-      // Intercept: aim where the prey will be.
-      const k = prey.dist / (t.speed + 0.5);
-      return { ax: prey.dx + prey.vx * k, ay: prey.dy + prey.vy * k, reproduce: repro };
+    const minE = 30 + 25 * my;
+    const repro = self.energy > minE + 25;
+    if (threat) {
+      // Copy the panic call ourselves -- rivals flee with us and dilute the hunter's attention.
+      if (m.alarm >= 0) m.signal = m.alarm;
+      const k = 4;
+      const px = threat.dx + threat.vx * k, py = threat.dy + threat.vy * k;
+      const d = Math.hypot(px, py) || 1;
+      return { ax: -px / d, ay: -py / d, reproduce: false };
     }
+    // Rivals around our food: broadcast their alarm to scatter them; else mimic the nearest stranger.
+    if (rival && m.alarm >= 0 && food && food.dist < 40) m.signal = m.alarm;
+    else if (near) m.signal += (near.signal - m.signal) * 0.5;
     if (food) {
-      // Drift gently toward the richest nearby patch; slow motion is cheap.
-      const ax = fx || food.dx, ay = fy || food.dy;
-      const d = Math.hypot(ax, ay) || 1, g = food.dist < 15 ? 0.12 : 0.3;
-      return { ax: ax / d * g, ay: ay / d * g, reproduce: repro };
+      const d = food.dist || 1;
+      const g = food.dist < 8 ? 0.15 : 0.35;
+      return { ax: food.dx / d * g, ay: food.dy / d * g, reproduce: repro };
     }
+    // No food in sight: spread away from kin, wander otherwise.
     if (m.h === undefined) m.h = self.rand() * Math.PI * 2;
-    m.h += (self.rand() - 0.5) * 0.3;
-    return { ax: Math.cos(m.h) * 0.12, ay: Math.sin(m.h) * 0.12, reproduce: repro };
+    m.h += (self.rand() - 0.5) * 0.4;
+    let ax = Math.cos(m.h) * 0.2, ay = Math.sin(m.h) * 0.2;
+    if (kin && kin.dist < 25) { ax -= kin.dx / (kin.dist + 1) * 0.15; ay -= kin.dy / (kin.dist + 1) * 0.15; }
+    return { ax, ay, reproduce: repro };
   },
 };
