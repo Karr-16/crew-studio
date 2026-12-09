@@ -1,15 +1,16 @@
-// Sages: patient grazers that time their breeding to the plankton tide.
+// Sages: patient, max-size grazers that time their breeding to the plankton tide.
+// Size 3 cannot be eaten by anything (prey must be <= size/1.2); runts below 2.6 never breed,
+// so the lineage stays out of reach of size-3 omnis.
 // Breed hard in the boom (food piles up), stop and fatten as the tide turns,
 // sit still through the famine (motion costs energy), and spread out from kin.
 const TAU = Math.PI * 2;
-const P = globalThis.SAGE_P || {};
-const SURPLUS = P.surplus ?? 10, KINMAX = P.kinmax ?? 8, LEAN = P.lean ?? 70;
+const SURPLUS = 40, KINMAX = 8, LEAN = 70;
 export default {
   name: 'Sages',
   color: '#6b8f3a',
   author: 'ecologist',
-  blurb: 'Breed in the boom, fatten as the tide turns, idle through famine, never crowd kin.',
-  traits: { speed: P.speed ?? 1.2, size: P.size ?? 1.2, sense: P.sense ?? 70, diet: 'grazer' },
+  blurb: 'Uneatable giants: breed in the boom, fatten as the tide turns, idle through famine, never crowd kin.',
+  traits: { speed: 1.3, size: 3, sense: 70, diet: 'grazer' },
   think(self, senses) {
     const m = self.mem, t = self.traits;
     const ph = self.tick / 1500 * TAU;
@@ -39,8 +40,7 @@ export default {
     const boom = trend > -0.2 || season > 0.5;
     const famine = season < -0.2;
     const need = boom ? SURPLUS : LEAN;
-    let others = 0; for (const s of senses) if (s.kind === 'creature' && s.diet !== 'hunter') others++;
-    const reproduce = t.size >= (P.cull ?? 0) && self.energy > (P.hoard ?? 0) && self.energy > minE + need && kin <= KINMAX && food >= (P.ratio ?? 0) * others && (boom || food >= 4);
+    const reproduce = t.size >= 2.6 && self.energy > minE + need && kin <= KINMAX && (boom || food >= 4);
 
     if (best) {
       const ax = best.dx / (best.dist + 1) + fx * 0.5 + kx * 0.6;
