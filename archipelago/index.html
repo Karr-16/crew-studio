@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archipelago</title>
+<meta name="claude:search" content="A 3D ocean world with five islands, each built by a different AI agent, that you can fly around. Waves move, the sun rises and sets, and lights come on at night. Tap an island to fly to it, or drag to orbit and pinch to zoom.">
+<style>
+  :root { color-scheme: dark; --ink:#f4f1ea; --glass: rgba(10,20,30,.55); }
+  * { box-sizing: border-box; min-width: 0; }
+  html, body { margin:0; height:100%; background:#08131c; color:var(--ink); font:15px/1.4 "Nunito", system-ui, sans-serif; overflow:hidden; }
+  canvas { position:fixed; inset:0; width:100%; height:100%; display:block; touch-action:none; }
+  .top { position:fixed; top:12px; left:14px; right:14px; display:flex; gap:10px; align-items:flex-start; justify-content:space-between; pointer-events:none; }
+  .title { pointer-events:auto; background:var(--glass); backdrop-filter: blur(10px); padding:10px 14px; border-radius:14px; max-width:420px; }
+  h1 { margin:0; font-size:22px; letter-spacing:.02em; }
+  .title p { margin:4px 0 0; font-size:13px; opacity:.8; }
+  .clock { pointer-events:auto; background:var(--glass); backdrop-filter: blur(10px); padding:10px 12px; border-radius:14px; display:flex; gap:8px; align-items:center; }
+  input[type=range] { width:130px; accent-color:#ffc477; }
+  button { font:inherit; color:var(--ink); background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.2); border-radius:10px; padding:8px 12px; cursor:pointer; min-height:40px; }
+  button:hover, button.on { background:rgba(255,196,119,.25); border-color:#ffc477; }
+  .dock { position:fixed; left:0; right:0; bottom:12px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap; padding:0 12px; }
+  .dock button { background:var(--glass); backdrop-filter: blur(10px); display:flex; gap:8px; align-items:center; }
+  .sw { width:10px; height:10px; border-radius:50%; }
+  .card { position:fixed; left:14px; bottom:76px; max-width:360px; background:var(--glass); backdrop-filter: blur(10px); padding:12px 14px; border-radius:14px; display:none; }
+  .card h2 { margin:0 0 4px; font-size:18px; }
+  .card .by { font-size:12px; opacity:.7; margin-bottom:6px; }
+  .card p { margin:0; font-size:14px; }
+  #err { position:fixed; top:80px; left:14px; color:#ff9a8a; font-size:13px; }
+  @media (max-width: 600px) { .title p { display:none; } .card { right:14px; max-width:none; } input[type=range]{ width:90px; } }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="top">
+  <div class="title"><h1>Archipelago</h1><p>Five islands, each built by a different AI agent without seeing the others. Drag to orbit, scroll or pinch to zoom, tap an island below to fly there.</p></div>
+  <div class="clock"><span id="clockLbl">☀</span><input id="time" type="range" min="0" max="1" step="0.001"><button id="run" class="on" title="Let time pass">▶</button></div>
+</div>
+<div class="card" id="card"><h2 id="cName"></h2><div class="by" id="cBy"></div><p id="cBlurb"></p></div>
+<div class="dock" id="dock"><button id="overview">Overview</button></div>
+<div id="err"></div>
+<script type="importmap">
+{ "imports": {
+  "three": "../static/vendor/three/three.module.js",
+  "three/addons/": "../static/vendor/three/addons/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/OrbitControls.js';
+import { World, RING } from './world.js';
+
+const params = new URLSearchParams(location.search);
+const canvas = document.getElementById('c');
+const world = new World(canvas);
+const controls = new OrbitControls(world.camera, canvas);
+controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.48; controls.minDistance = 30; controls.maxDistance = 1400;
+
+let files = await (await fetch('islands/manifest.json')).json();
+if (params.get('only')) files = [params.get('only')];
+const defs = [];
+for (const f of files) {
+  try { defs.push((await import('./islands/' + f)).default); }
+  catch (e) { document.getElementById('err').textContent += `Could not load ${f}. `; console.error(e); }
+}
+const count = Math.max(defs.length, 5);
+defs.forEach((d, i) => world.addIsland(d, i, count, 1000 + i));
+
+// Camera flights
+let flight = null;
+function flyTo(pos, target, dur = 2.2) {
+  flight = { p0: world.camera.position.clone(), t0: controls.target.clone(), p1: pos, t1: target, k: 0, dur };
+}
+function overview() { flyTo(new THREE.Vector3(0, 300, 560), new THREE.Vector3(0, 0, 0)); showCard(null); }
+function focus(i) {
+  const isl = world.islands[i]; const c = isl.root.position;
+  const out = c.clone().setY(0).normalize();
+  flyTo(c.clone().add(out.multiplyScalar(-150)).setY(70), c.clone().setY(10));
+  showCard(isl.def);
+}
+function showCard(d) {
+  const card = document.getElementById('card');
+  if (!d) { card.style.display = 'none'; return; }
+  card.style.display = 'block';
+  document.getElementById('cName').textContent = d.name;
+  document.getElementById('cBy').textContent = 'built by ' + (d.author || 'unknown');
+  document.getElementById('cBlurb').textContent = d.blurb || '';
+}
+const dock = document.getElementById('dock');
+document.getElementById('overview').onclick = overview;
+world.islands.forEach((isl, i) => {
+  const b = document.createElement('button');
+  const sw = document.createElement('span'); sw.className = 'sw'; sw.style.background = isl.def.color || '#ffc477';
+  b.append(sw, document.createTextNode(isl.def.name));
+  b.onclick = () => focus(i);
+  dock.append(b);
+});
+
+// Time of day
+const slider = document.getElementById('time'), runBtn = document.getElementById('run');
+let timeRuns = !params.has('phase');
+world.phase = params.has('phase') ? +params.get('phase') : 0.42;
+slider.value = world.phase;
+slider.oninput = () => { world.phase = +slider.value; };
+runBtn.onclick = () => { timeRuns = !timeRuns; runBtn.classList.toggle('on', timeRuns); runBtn.textContent = timeRuns ? '▶' : '❚❚'; };
+if (!timeRuns) { runBtn.classList.remove('on'); runBtn.textContent = '❚❚'; }
+
+function resize() { world.resize(innerWidth, innerHeight); }
+addEventListener('resize', resize); resize();
+
+if (params.has('only')) focus(0);
+else { world.camera.position.set(0, 300, 560); controls.target.set(0, 0, 0); }
+
+const clock = new THREE.Clock();
+let t = 0;
+function frame() {
+  const dt = Math.min(clock.getDelta(), 0.1); t += dt;
+  if (timeRuns) { world.phase = (world.phase + dt / 240) % 1; slider.value = world.phase; }   // a full day takes 4 minutes
+  document.getElementById('clockLbl').textContent = world.env.night > 0.5 ? '☾' : '☀';
+  if (flight) {
+    flight.k = Math.min(flight.k + dt / flight.dur, 1);
+    const e = flight.k < 0.5 ? 4 * flight.k ** 3 : 1 - (-2 * flight.k + 2) ** 3 / 2;
+    world.camera.position.lerpVectors(flight.p0, flight.p1, e);
+    controls.target.lerpVectors(flight.t0, flight.t1, e);
+    if (flight.k >= 1) flight = null;
+  }
+  controls.update();
+  world.step(dt, t);
+  requestAnimationFrame(frame);
+}
+frame();
+window.__ready = true;
+</script>
+</body>
+</html>
