@@ -561,12 +561,12 @@ export default {
       group.add(ch);
       // retaining wall + parapet around the hilltop plaza
       const ring = [];
-      const gap = chRot + Math.PI;   // opening toward the main stair (local -z of ring faces...)
+      const gaps = [chRot, Math.atan2(9, -3)];   // openings where the lanes arrive
       const wallG = new THREE.CylinderGeometry(12.2, 12.8, 9, 36, 1, true);
       ring.push(jitter(P(wallG, M.stoneD, [CH.x, sites[0][3] - 4.2, CH.z]), 0.15));
       for (let i = 0; i < 36; i++) {
         const a = i / 36 * TAU;
-        if (Math.abs(angDist(a, gap)) < 0.18) continue;
+        if (gaps.some(g => Math.abs(angDist(a, g)) < 0.2)) continue;
         ring.push(P(BOXC, M.cream, [CH.x + Math.sin(a) * 12.2, sites[0][3] + 0.75, CH.z + Math.cos(a) * 12.2], [0, a, 0], [2.0, 0.9, 0.6]));
       }
       group.add(new THREE.Mesh(merge(ring), vcMat));

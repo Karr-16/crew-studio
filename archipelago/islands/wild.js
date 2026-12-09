@@ -813,7 +813,8 @@ export default {
       });
       tail.add(new THREE.Mesh(fl, matFlat));
     }
-    const WH = { x: 22, z: -57 };         // whale path centre (off the front of the island)
+    const WH = { x: Math.cos(BAY) * 57, z: Math.sin(BAY) * 57, tx: -Math.sin(BAY), tz: Math.cos(BAY) };   // swims across the mouth of the bay
+    whale.scale.setScalar(1.15);
     whale.position.set(WH.x, -12, WH.z);
     group.add(whale);
     // blow / spout particles
@@ -925,10 +926,10 @@ export default {
         whale.visible = show;
         // ride the swell
         group.updateWorldMatrix(true, false);
-        vWorld.set(WH.x + travel, 0, WH.z).applyMatrix4(group.matrixWorld);
+        vWorld.set(WH.x + WH.tx * travel, 0, WH.z + WH.tz * travel).applyMatrix4(group.matrixWorld);
         const wv = env.waveHeight(vWorld.x, vWorld.z, t);
-        whale.position.set(WH.x + travel, y + (y > -4 ? wv * 0.85 : 0), WH.z);
-        whale.rotation.set(0, Math.PI / 2, 0);
+        whale.position.set(WH.x + WH.tx * travel, y + (y > -4 ? wv * 0.85 : 0), WH.z + WH.tz * travel);
+        whale.rotation.set(0, Math.atan2(WH.tx, WH.tz), 0);
         whaleBody.rotation.x = -pitch;             // + pitch = nose up
         whaleBody.rotation.z = Math.sin(t * 0.5) * 0.05;
         tail.rotation.x = s > 0.62 && s < 0.84 ? 0.35 + Math.sin(t * 1.2) * 0.1 : Math.sin(t * 1.6) * 0.28;
