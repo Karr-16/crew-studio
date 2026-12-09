@@ -1,14 +1,24 @@
-// Shoal: dumb individuals, smart group. Kin-only trust (engine's `kin` flag can't be spoofed).
-// Public signal: >=0.55 = alarm (relayed with decay), <0.5 = "food here" recruitment strength.
+// Shoal v2: dumb individuals, smart group -- now in giant bodies.
+// Round 2: rivals went size-3 omni to eat everything <= 2.5. Max size 3 means
+// nothing can ever be 1.2x bigger than a Shoal, so predation is off the table;
+// runts (< 2.75) never breed so the lineage stays out of reach.
+// Group intelligence stays: kin-only trust (engine's `kin` flag can't be spoofed),
+// relayed alarms (for any runt), food-richness recruitment beacons, and kin-aware
+// pellet claiming so the shoal never chases the same bite twice.
+// The public signal is now ENCRYPTED: values are shifted by a key that rotates
+// every 64 ticks, so eavesdroppers see noise instead of "food here".
 export default {
   name: 'Shoal',
   color: '#f2c14e',
   author: 'swarm-theorist',
-  blurb: 'Relayed kin alarm calls, food-rich recruitment beacons, and kin-aware pellet claiming so the shoal never chases the same bite twice.',
-  traits: { speed: 1.1, size: 1.3, sense: 75, diet: 'grazer' },
+  blurb: 'Uneatable giant shoal with encrypted kin beacons, relayed alarms, kin-aware pellet claiming and tide-timed breeding.',
+  traits: { speed: 1.4, size: 3, sense: 75, diet: 'grazer' },
   think(self, senses) {
     const m = self.mem, sz = self.traits.size;
     const minE = 30 + 25 * sz;
+    const key = ((self.tick >> 6) * 0.6180339887) % 1;
+    const dec = v => { const r = v - key; return r < 0 ? r + 1 : r; };
+    const enc = r => { const v = r + key; return v >= 1 ? v - 1 : v; };
     let fx = 0, fy = 0, threat = false;
     let alarmX = 0, alarmY = 0, alarmS = 0;
     let beacon = null, beaconS = 0.08;
@@ -19,11 +29,12 @@ export default {
       if (s.kind === 'food') { food++; continue; }
       if (s.kin) {
         kin.push(s);
-        if (s.signal >= 0.55) {
-          const w = s.signal / (s.dist + 5);
+        const sg = dec(s.signal);
+        if (sg >= 0.55 && sg < 0.99) {
+          const w = sg / (s.dist + 5);
           alarmX -= s.dx * w; alarmY -= s.dy * w;
-          if (s.signal > alarmS) alarmS = s.signal;
-        } else if (s.signal > beaconS) { beaconS = s.signal; beacon = s; }
+          if (sg > alarmS) alarmS = sg;
+        } else if (sg < 0.5 && sg > beaconS) { beaconS = sg; beacon = s; }
         if (s.dist < 18) { sepX -= s.dx / (s.dist + 1); sepY -= s.dy / (s.dist + 1); }
         alignX += s.vx; alignY += s.vy; nk++;
       } else if (s.diet !== 'grazer' && s.size >= sz * 1.15) {
@@ -31,13 +42,13 @@ export default {
         fx -= s.dx * w; fy -= s.dy * w; threat = true;
       }
     }
-    // Danger: flee and scream; relay others' screams with decay.
+    // Danger (only possible for runts): flee and scream; relay kin screams with decay.
     if (threat) {
-      m.signal = 1; m.calm = 0;
+      m.signal = enc(0.97);
       return { ax: fx * 50 + sepX * 0.3, ay: fy * 50 + sepY * 0.3, reproduce: false };
     }
-    if (alarmS > 0) {
-      m.signal = alarmS - 0.12 >= 0.55 ? alarmS - 0.12 : 0.3;
+    if (alarmS > 0 && sz < 2.6) {
+      m.signal = enc(alarmS - 0.12 >= 0.55 ? alarmS - 0.12 : 0.3);
       return { ax: alarmX * 20 + sepX * 0.3, ay: alarmY * 20 + sepY * 0.3, reproduce: false };
     }
     // Pick a pellet no kin is closer to (implicit division of labour).
@@ -52,12 +63,15 @@ export default {
       }
       if (!claimed) { best = s; bestD = s.dist; }
     }
-    // Broadcast food richness so hungry kin can find patches.
-    m.signal = Math.min(food / 12, 1) * 0.5;
-    const rich = food >= 3;
-    const rep = self.energy > minE + 25 && (rich || self.energy > minE + 60);
+    // Encrypted "food here" beacon for hungry kin.
+    const mine = Math.min(food / 12, 1) * 0.49;
+    m.signal = enc(mine);
+    // Breed only on a surplus, outside the falling/low phase of the plankton tide.
+    const ph = self.tick / 1500 * 6.2832, season = Math.sin(ph), trend = Math.cos(ph);
+    const boom = season > -0.3 || trend > 0.6;
+    const rep = sz >= 2.75 && boom && self.energy > minE + 40 && (food >= 3 || self.energy > minE + 60);
     if (best) return { ax: best.dx + sepX * 2, ay: best.dy + sepY * 2, reproduce: rep };
-    if (beacon && beaconS > m.signal + 0.05) {
+    if (beacon && beaconS > mine + 0.05) {
       return { ax: beacon.dx + sepX * 3, ay: beacon.dy + sepY * 3, reproduce: rep };
     }
     // Loose flocking wander when nothing is known.
