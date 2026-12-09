@@ -1,15 +1,16 @@
-// Fang v2: a big lead-pursuit omni. Round 1 taught that blind designers all went
-// size >= 1.2, so Fang now sits at 2.6: big enough to eat anything up to ~2.15
-// (Sages, Shoal, Mimics) while grazing plankton between hunts. Runts (size < 2.5)
-// do not breed, so mutation can't shrink the lineage out of its prey range.
-const MINSZ = +(process?.env?.FM ?? 2.5);
-const HUNGER = +(process?.env?.FH ?? 0.8), HERD = +(process?.env?.FN ?? 3), KIN = +(process?.env?.FK ?? 1), RE = +(process?.env?.FR ?? 15), GZ = +(process?.env?.FG ?? 0.3);
+// Fang v2 (round 2). Round 1: Fang (1.4) could eat nothing, since every rival was >= 1.2.
+// Now: size 1.7 reaches anything <= ~1.4 (Shoal/Sages-class grazers), while speed 1.8 and
+// sense 100 let it spot and outrun the size-3 omnivores that could swallow it. It grazes
+// economically between kills (plankton is the backstop when prey runs out), hunts only when
+// hungry or a herd is in view, sidesteps prey when sated (contact kills), and runts that
+// drift below 1.55 don't breed, so the lineage keeps its bite.
+const MINSZ = 1.55, HUNGER = 1.0, HERD = 2, KIN = 5, THREAT_D = 50, GRAZE = 0.25;
 export default {
   name: 'Fang',
   color: '#d1495b',
   author: 'predator',
-  blurb: 'Big lead-pursuit omni: grazes to idle, hunts anything 1.2x smaller, rations kills, and culls runts from breeding.',
-  traits: { speed: +(process?.env?.FS ?? 1.3), size: +(process?.env?.FZ ?? 2.6), sense: +(process?.env?.FE ?? 80), diet: process?.env?.FD ?? 'omni' },
+  blurb: 'Fast mid-size omni: outruns giants, grazes cheaply, hunts small grazers only when hungry or in herds, and culls runts from breeding.',
+  traits: { speed: 1.8, size: 1.7, sense: 100, diet: 'omni' },
   think(self, senses) {
     const m = self.mem, my = self.traits.size, E = self.energy;
     const minE = 30 + 25 * my;
@@ -18,27 +19,28 @@ export default {
       if (s.kind === 'food') { if (!food) food = s; continue; }
       if (s.kin) { kinN++; if (s.dist < 40) { kx -= s.dx / (s.dist + 1); ky -= s.dy / (s.dist + 1); } continue; }
       if (s.size * 1.2 <= my) { preyN++; if (!prey) prey = s; }
-      else if (!threat && s.diet !== 'grazer' && my * 1.2 <= s.size) threat = s;
+      else if (!threat && s.dist < THREAT_D && s.diet !== 'grazer' && my * 1.2 <= s.size) threat = s;
     }
-    m.pd = (m.pd || 0) * 0.98 + preyN * 0.02;
     m.signal = prey ? 1 : 0;
-    // Hunt when not gorged; spare lone prey unless genuinely hungry.
-    // Prey management: Fang eats only when hungry and only from herds (3+ in view);
-    // a starving Fang takes anything. Sated Fangs sidestep prey, since contact kills.
     const hunt = prey && ((E < minE * HUNGER && preyN >= HERD) || E < minE * 0.45);
-    const repro = my >= MINSZ && E > minE + RE && kinN < KIN;
-    if (threat) { const d = threat.dist || 1; return { ax: -threat.dx / d - threat.vx * 0.3 + kx * 0.2, ay: -threat.dy / d - threat.vy * 0.3 + ky * 0.2, reproduce: false }; }
+    const repro = my >= MINSZ && E > minE && kinN < KIN;
+    if (threat) {
+      // Flee, leading away from where the threat is heading.
+      const d = threat.dist || 1;
+      return { ax: -threat.dx / d - threat.vx * 0.3 + kx * 0.2, ay: -threat.dy / d - threat.vy * 0.3 + ky * 0.2, reproduce: false };
+    }
     if (hunt) {
+      // Lead pursuit: aim where the prey will be.
       const t = Math.min(prey.dist / 1.5, 30);
       return { ax: prey.dx + prey.vx * t - self.vx * 2, ay: prey.dy + prey.vy * t - self.vy * 2, reproduce: repro };
     }
+    // Sated: sidestep prey so the herd survives to feed us later.
     if (prey && prey.dist < 30) { kx -= prey.dx / prey.dist * 2; ky -= prey.dy / prey.dist * 2; }
     if (food) {
       // Graze economically: gentle thrust, coast in (speed costs energy).
-      const g = food.dist < 10 ? 0.12 : GZ, d = food.dist || 1;
+      const g = food.dist < 10 ? 0.12 : GRAZE, d = food.dist || 1;
       return { ax: food.dx / d * g + kx * 0.3, ay: food.dy / d * g + ky * 0.3, reproduce: repro };
     }
-    // Follow kin that see prey, else slow cruise.
     for (const s of senses) if (s.kind === 'creature' && s.kin && s.signal > 0.5 && s.dist > 30) {
       return { ax: s.dx * 0.3, ay: s.dy * 0.3, reproduce: repro };
     }
