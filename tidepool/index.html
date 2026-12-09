@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Tidepool</title>
+<meta name="claude:search" content="A live artificial-life simulation of five creature species, each designed by a different AI agent, competing for plankton in one shared pool. Watch dots swim, graze, hunt and go extinct, with a population chart and legend. Switch between round 1 (designed blind) and round 2 (revised after seeing rivals).">
 <style>
   :root { --bg:#07121a; --panel:#0d1c26; --ink:#d7e6ee; --dim:#7d95a3; }
   * { box-sizing: border-box; }
@@ -29,7 +30,7 @@
 <body>
 <header>
   <h1>🌊 Tidepool</h1>
-  <span class="dim">Five species, designed blind by five agents, sharing one pool.</span>
+  <span class="dim">Five species, each designed by a different AI agent, sharing one pool. Red ring = hunter, orange ring = omnivore.</span>
   <span id="tick" class="dim"></span>
 </header>
 <main>
@@ -42,6 +43,7 @@
       <button id="play">Pause</button>
       <select id="speed"><option value="1">1×</option><option value="4" selected>4×</option><option value="12">12×</option></select>
       <button id="reset">New seed</button>
+      <select id="round"><option value="round1">Round 1: blind</option><option value="round2">Round 2: revised</option></select>
     </div>
     <div id="legend"></div>
     <div id="log"></div>
@@ -51,8 +53,10 @@
 import { World, WORLD } from './engine.js';
 
 const manifest = await (await fetch('species/manifest.json')).json();
-const species = [];
-for (const f of manifest) species.push((await import('./species/' + f)).default);
+const loaded = {};
+for (const r in manifest) { loaded[r] = []; for (const f of manifest[r]) loaded[r].push((await import('./species/' + f)).default); }
+let species = loaded.round1;
+document.getElementById('round').onchange = e => { species = loaded[e.target.value]; reset(); };
 
 const pool = document.getElementById('pool'), g = pool.getContext('2d');
 const chart = document.getElementById('chart'), cg = chart.getContext('2d');

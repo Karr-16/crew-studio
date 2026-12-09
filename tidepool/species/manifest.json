@@ -1,7 +1,4 @@
-[
- "fang.js",
- "mimic.js",
- "odd.js",
- "sage.js",
- "shoal.js"
-]
+{
+ "round1": ["round1/fang.js", "round1/mimic.js", "round1/odd.js", "round1/sage.js", "round1/shoal.js"],
+ "round2": ["fang.js", "mimic.js", "odd.js", "sage.js", "shoal.js"]
+}
