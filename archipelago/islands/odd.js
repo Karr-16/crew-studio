@@ -457,7 +457,7 @@ export default {
     const tracer = new THREE.Mesh(new THREE.IcosahedronGeometry(0.32, 1), new THREE.MeshBasicMaterial({ color: 0xfff2c8, toneMapped: false }));
     mapG.add(tracer);
     // the statement, written on a card that always faces the reader
-    const card = (() => {
+    const card = typeof document === 'undefined' ? new THREE.Group() : (() => {
       const cv = document.createElement('canvas'); cv.width = 512; cv.height = 192;
       const g = cv.getContext('2d');
       g.fillStyle = 'rgba(241,231,211,0.92)'; g.beginPath(); g.roundRect(8, 8, 496, 176, 28); g.fill();
@@ -501,15 +501,13 @@ export default {
       lc.set(0, 0, 0); group.worldToLocal(lc);       // the ring's centre, in island coordinates
       const order = [];
       for (let k = 0; k < 5; k++) {
-        const j = k, a = j / 5 * TAU;
+        const j = k, a = j / 5 * TAU;  // island j's centre in world space
         dv.set(Math.cos(a) * ringR, 0, Math.sin(a) * ringR); group.worldToLocal(dv);
         const local = dv.clone();
         mp[k].copy(dv).sub(lc).setY(0).multiplyScalar(mapRad / ringR);
-        // which bead colour: islands are added in manifest order; mine is gold
-        const ci = j === me ? 4 : (j < me ? j : j - 1 + (me < 4 ? 1 : 0));
-        order.push({ k, ci: Math.min(ci, 4), local, isMe: j === me });
+        order.push({ k, local, isMe: j === me });   // islands sit in manifest order; ISLES follows it
       }
-      order.forEach(o => { beads[o.k].material = beadMats[o.isMe ? 4 : [0, 1, 2, 3, 4].filter(c => c !== 4)[o.k] ?? 0]; beads[o.k].position.copy(mp[o.k]); if (o.isMe) beads[o.k].scale.setScalar(1.25); });
+      order.forEach(o => { const b = beads[o.k]; b.material = beadMats[o.isMe ? 4 : o.k]; b.geometry = beads[o.isMe ? 4 : 0].geometry; b.position.copy(mp[o.k]); });
       for (let k = 0; k < 5; k++) { placeBar(sides[k], mp[k], mp[(k + 1) % 5]); placeBar(diags[k], mp[k], mp[(k + 2) % 5]); }
       // obelisks: one per neighbour, on the terraces facing it
       let n = 0;
