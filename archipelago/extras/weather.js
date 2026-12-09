@@ -5,7 +5,7 @@
 // (or ?weather=0.55 to pin the weather clock to a schedule position).
 
 const STATES = {            // target weights: cover, fog, rain, storm, rainbow
-  clear:   [0.35, 0, 0, 0, 0],
+  clear:   [0.45, 0, 0, 0, 0],
   fog:     [0.2, 1, 0, 0, 0],
   rain:    [1, 0.15, 1, 0, 0],
   rainbow: [0.5, 0, 0, 0, 1],
@@ -30,6 +30,22 @@ export default {
       if (w && STATES[w]) forced = STATES[w];
       else if (w && !isNaN(parseFloat(w))) pinned = ((parseFloat(w) % 1) + 1) % 1;
     } catch (e) { /* no location (tests) */ }
+
+    // ---------- soft alpha textures (built once) ----------
+    function softTexture(lumpy) {
+      const N = 64, d = new Uint8Array(N * N * 4);
+      for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+        const u = x / (N - 1) * 2 - 1, v = y / (N - 1) * 2 - 1, ang = Math.atan2(v, u);
+        const edge = lumpy ? 0.78 + 0.1 * Math.sin(ang * 3 + 1) + 0.07 * Math.sin(ang * 7 + 2) : 0.92;
+        const r = Math.hypot(u, v) / edge;
+        const a = (1 - ss(lumpy ? 0.15 : 0.45, 1, r)) * 255;
+        d.set([a, a, a, 255], (y * N + x) * 4);   // alphaMap reads the green channel
+      }
+      const tex = new THREE.DataTexture(d, N, N);
+      tex.magFilter = tex.minFilter = THREE.LinearFilter; tex.needsUpdate = true;
+      return tex;
+    }
+    const flatPlane = new THREE.PlaneGeometry(1, 1); flatPlane.rotateX(-Math.PI / 2);
 
     // ---------- cumulus clouds ----------
     // Each variant is a hand-arranged cluster of jittered icosahedra with a flattened base and
@@ -65,42 +81,48 @@ export default {
       geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
       geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
       geo.computeVertexNormals();   // non-indexed -> faceted
+      geo.computeBoundingBox();
       return geo;
     }
     const cloudMat = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true, color: 0xffffff, emissive: 0x000000 });
-    const VARIANTS = 6, PER = 7, SPAN = 900;
+    const VARIANTS = 6, PER = 8, SPAN = 800;
     const clouds = [];
     const cloudMeshes = [];
+    // soft shadows on the sea under each cloud (real shadow-map shadows read as black holes)
+    const shadowMat = new THREE.MeshBasicMaterial({ color: 0x0a2232, alphaMap: softTexture(false), transparent: true, opacity: 0.3, depthWrite: false });
+    const shadowMesh = new THREE.InstancedMesh(flatPlane, shadowMat, VARIANTS * PER);
+    shadowMesh.castShadow = false; shadowMesh.receiveShadow = false; shadowMesh.frustumCulled = false; shadowMesh.renderOrder = 1;
+    group.add(shadowMesh);
     let cloudTris = 0;
     for (let v = 0; v < VARIANTS; v++) {
       const geo = cloudGeometry();
       cloudTris += geo.attributes.position.count / 3 * PER;
       const im = new THREE.InstancedMesh(geo, cloudMat, PER);
-      im.castShadow = true; im.receiveShadow = false; im.frustumCulled = false;
+      im.castShadow = false; im.receiveShadow = false;
+      const bb = geo.boundingBox, fx = (bb.max.x - bb.min.x) * 1.15, fz = (bb.max.z - bb.min.z) * 1.25; im.frustumCulled = false;
       im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
       group.add(im); cloudMeshes.push(im);
       for (let i = 0; i < PER; i++) {
         clouds.push({ im, i, x: (rng() * 2 - 1) * SPAN, z: (rng() * 2 - 1) * SPAN, y: 125 + rng() * 55,
-          s: 0.8 + rng() * 0.6, rot: rng() * Math.PI * 2, th: rng() * 0.9, sp: 0.8 + rng() * 0.4 });
+          s: 0.8 + rng() * 0.6, rot: rng() * Math.PI * 2, th: rng() * 0.9, sp: 0.8 + rng() * 0.4, fx, fz, o: 1 });
       }
     }
     // a few fixed clouds sit where the overview always sees them, the rest drift freely
     clouds.sort((a, b) => a.th - b.th);
 
     // ---------- fog wisps: low flattened banks between the islands ----------
-    const WISPS = 26;
-    const wispGeo = new THREE.IcosahedronGeometry(1, 1);
-    const wispMat = new THREE.MeshLambertMaterial({ color: 0xffffff, emissive: 0xffffff, emissiveIntensity: 0.35, transparent: true, opacity: 0, depthWrite: false, flatShading: true });
-    const wispMesh = new THREE.InstancedMesh(wispGeo, wispMat, WISPS);
+    const WISPS = 44;
+    const wispMat = new THREE.MeshBasicMaterial({ color: 0xffffff, alphaMap: softTexture(true), transparent: true, opacity: 0, depthWrite: false });
+    const wispMesh = new THREE.InstancedMesh(flatPlane, wispMat, WISPS);
     wispMesh.castShadow = false; wispMesh.receiveShadow = false; wispMesh.frustumCulled = false;
     wispMesh.renderOrder = 2;
     group.add(wispMesh);
     const wisps = [];
     for (let tries = 0; wisps.length < WISPS && tries < 2000; tries++) {
-      const a = rng() * Math.PI * 2, r = rng() < 0.3 ? rng() * 120 : 150 + rng() * 380;
-      const x = Math.cos(a) * r, z = Math.sin(a) * r;
-      if (nearIsland(x, z, 18)) continue;
-      wisps.push({ a, r, y: 4 + rng() * 8, sx: 45 + rng() * 55, sy: 6 + rng() * 6, sz: 25 + rng() * 25, ph: rng() * 6.28, rot: rng() * Math.PI });
+      const a = rng() * Math.PI * 2, r = rng() < 0.25 ? rng() * 120 : 140 + rng() * 420;
+      const x = Math.cos(a) * r, z = Math.sin(a) * r, sx = 90 + rng() * 110;
+      if (nearIsland(x, z, sx * 0.28)) continue;
+      wisps.push({ a, r, y: 3.5 + (wisps.length % 4) * 4.5, sx, sz: sx * (0.45 + rng() * 0.3), ph: rng() * 6.28, rot: rng() * Math.PI });
     }
 
     // ---------- rain: streaks that wrap around a box in front of the camera ----------
@@ -187,7 +209,7 @@ export default {
     }
 
     // ---------- rainbow ----------
-    const RB_IN = 330, RB_OUT = 372;
+    const RB_IN = 300, RB_OUT = 336;
     const rbGeo = new THREE.RingGeometry(RB_IN, RB_OUT, 96, 1, 0, Math.PI);
     const rbU = { uOpacity: { value: 0 } };
     const rbMat = new THREE.ShaderMaterial({
@@ -198,7 +220,7 @@ export default {
         void main(){
           float t = (length(vP) - ${RB_IN.toFixed(1)}) / ${(RB_OUT - RB_IN).toFixed(1)};
           vec3 c = hue((1.0 - t) * 0.78);
-          float a = pow(sin(3.14159 * t), 0.7) * smoothstep(0.0, 140.0, vP.y + 60.0);
+          float a = pow(sin(3.14159 * t), 0.7) * (0.5 + 0.5 * smoothstep(120.0, 290.0, vP.y));
           gl_FragColor = vec4(c * a * uOpacity, 1.0); }`,
     });
     const rainbow = new THREE.Mesh(rbGeo, rbMat);
@@ -229,7 +251,7 @@ export default {
       const rainW = bump(c, 0.47, 0.60, 0.045);
       const rbW = bump(c, 0.585, 0.70, 0.035);
       const stW = bump(cs, 0.84, 1.07, 0.05);
-      T[0] = Math.min(1, 0.34 + 0.66 * rainW + 0.66 * stW + 0.15 * rbW - 0.15 * fogW);
+      T[0] = Math.min(1, 0.44 + 0.56 * rainW + 0.66 * stW + 0.15 * rbW - 0.15 * fogW);
       T[1] = Math.max(fogW, 0.25 * stW, 0.12 * rainW);
       T[2] = Math.max(rainW, 0.9 * stW);
       T[3] = stW;
@@ -273,7 +295,7 @@ export default {
         overcast(top, stormW > rainW ? stormSlate : slate, heavy * 0.75, heavy * 0.18 * day);
         overcast(hor, slate, heavy * 0.6, heavy * 0.12 * day);
         // fog: pale pearl that keeps the time-of-day tint (peach at dawn)
-        cB.copy(hor).lerp(pearl, 0.35 * day).multiplyScalar(0.92 + 0.18 * day);
+        cB.copy(hor).lerp(pearl, 0.5 * day).multiplyScalar(0.95 + 0.2 * day);
         top.lerp(cB, fogW * 0.55);
         hor.lerp(cB, fogW * 0.85);
         top.lerp(flashCol, flash * 0.45); hor.lerp(flashCol, flash * 0.3);
@@ -294,7 +316,12 @@ export default {
         windA += dt * 0.004;
         const wx = Math.cos(windA) * 5, wz = Math.sin(windA) * 5;
         cloudMat.color.copy(white).lerp(cloudGrey, rainW * 0.85).lerp(cloudStorm, stormW * 0.9);
-        cloudMat.emissive.copy(hor).multiplyScalar(0.32 * (1 - 0.5 * heavy) + 0.15 * night).lerp(flashCol, flash * 0.9);
+        cloudMat.emissive.copy(hor).multiplyScalar(0.32 * (1 - 0.5 * heavy) + 0.15 * night);
+        cloudMat.emissive.r += 0.025 * night; cloudMat.emissive.g += 0.03 * night; cloudMat.emissive.b += 0.05 * night;
+        cloudMat.emissive.lerp(flashCol, flash * 0.9);
+        const sd = env.sunDir, sy = Math.max(sd.y, 0.35);
+        shadowMat.opacity = 0.3 * day * (1 - 0.75 * heavy) * (1 - fogW);
+        let si = 0;
         const cx = camera.position.x, cy = camera.position.y, cz = camera.position.z;
         for (const c of clouds) {
           c.x += wx * c.sp * dt * (1 + heavy); c.z += wz * c.sp * dt * (1 + heavy);
@@ -303,28 +330,45 @@ export default {
           const edge = 1 - ss(SPAN * 0.78, SPAN, Math.max(Math.abs(c.x), Math.abs(c.z)));
           const show = ss(c.th, c.th + 0.12, cover);
           const dist = Math.hypot(c.x - cx, c.y - cy, c.z - cz);
-          const near = ss(110, 260, dist);
-          const s = c.s * edge * show * near * (1 + 0.35 * heavy);
+          const near = ss(150, 320, dist);
+          // keep the islands readable: clouds between the camera and an island shrink away
+          let clearView = 1;
+          for (const isl of islands) {
+            const px = isl.position.x - cx, py = 25 - cy, pz = isl.position.z - cz;
+            const qx = c.x - cx, qy = c.y - cy, qz = c.z - cz;
+            const u = Math.min(1, Math.max(0, (qx * px + qy * py + qz * pz) / (px * px + py * py + pz * pz)));
+            const ddx = qx - px * u, ddy = qy - py * u, ddz = qz - pz * u;
+            clearView = Math.min(clearView, ss(28, 80, Math.sqrt(ddx * ddx + ddy * ddy + ddz * ddz)));
+          }
+          c.o += (clearView - c.o) * Math.min(1, dt * 1.5);
+          const s = c.s * edge * show * near * c.o * (1 + 0.35 * heavy);
           sc.set(s * (1 + 0.15 * heavy), s * (0.95 + 0.04 * Math.sin(t * 0.2 + c.rot)), s);
           q.setFromAxisAngle(yAxis, c.rot);
           pv.set(c.x, c.y - 15 * heavy, c.z);
           m4.compose(pv, q, s < 0.001 ? sc.set(0, 0, 0) : sc);
           c.im.setMatrixAt(c.i, m4);
+          const ss2 = s < 0.001 ? 0 : s;
+          pv.set(c.x - sd.x * c.y / sy, 3.3, c.z - sd.z * c.y / sy);
+          sc.set(c.fx * ss2, 1, c.fz * ss2);
+          m4.compose(pv, q, sc);
+          shadowMesh.setMatrixAt(si++, m4);
         }
+        shadowMesh.instanceMatrix.needsUpdate = true;
+        shadowMesh.visible = shadowMat.opacity > 0.01;
         for (const im of cloudMeshes) im.instanceMatrix.needsUpdate = true;
 
         // ----- fog wisps -----
         wispMesh.visible = fogW > 0.01;
         if (wispMesh.visible) {
-          wispMat.opacity = 0.42 * fogW;
-          wispMat.color.copy(cB); wispMat.emissive.copy(cB);
+          wispMat.opacity = 0.5 * fogW;
+          wispMat.color.copy(cB).multiplyScalar(1.08);
           const roll = 1 + 0.9 * (1 - fogW);
           for (let i = 0; i < wisps.length; i++) {
             const w = wisps[i];
             const a = w.a + Math.sin(t * 0.05 + w.ph) * 0.04;
             pv.set(Math.cos(a) * w.r * roll, w.y, Math.sin(a) * w.r * roll);
             const g = 0.3 + 0.7 * fogW;
-            sc.set(w.sx * g * (1 + 0.08 * Math.sin(t * 0.3 + w.ph)), w.sy * g, w.sz * g);
+            sc.set(w.sx * g * (1 + 0.08 * Math.sin(t * 0.3 + w.ph)), 1, w.sz * g);
             q.setFromAxisAngle(yAxis, w.rot + a);
             m4.compose(pv, q, sc);
             wispMesh.setMatrixAt(i, m4);
@@ -347,8 +391,8 @@ export default {
         rainbow.visible = rbW > 0.01 && env.sunDir.y > -0.05;
         if (rainbow.visible) {
           tmpV.set(-env.sunDir.x, 0, -env.sunDir.z).normalize();
-          rainbow.position.set(tmpV.x * 780, -40, tmpV.z * 780);
-          rainbow.lookAt(cx, -40, cz);
+          rainbow.position.set(tmpV.x * 560, -140, tmpV.z * 560);
+          rainbow.lookAt(cx, -140, cz);
           rbU.uOpacity.value = rbW * 0.42 * day;
         }
       },
