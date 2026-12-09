@@ -20,10 +20,10 @@ export default {
     m.pd = (m.pd || 0) * 0.98 + preyN * 0.02;
     m.signal = prey ? 1 : 0;
     // Prey management: only hunt freely in herds; lone prey is spared unless starving.
-    const hungry = (E < minE * 1.1 && preyN >= 3) || E < minE * 0.7;
-    const repro = E > minE + 40 && (m.pd > 1.2 + kinN * 0.5 || (E > minE + 70 && kinN < 3));
+    const hungry = (E < minE * 1.0 && preyN >= 4) || E < minE * 0.55;
+    const repro = E > minE + 40 && (m.pd > 1.2 + kinN * 0.5 || (E > minE + 70 && kinN < 1));
     if (threat && threat.dist < 70) return { ax: -threat.dx, ay: -threat.dy, reproduce: false };
-    if (prey && (hungry || (prey.dist < 20 && preyN >= 3 && E < minE * 1.5))) {
+    if (prey && (hungry || (prey.dist < 20 && preyN >= 5))) {
       // Lead pursuit: aim where prey will be.
       const t = Math.min(prey.dist / 1.4, 25);
       return { ax: prey.dx + prey.vx * t - self.vx * 3, ay: prey.dy + prey.vy * t - self.vy * 3, reproduce: repro };
