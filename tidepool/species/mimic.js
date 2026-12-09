@@ -1,4 +1,7 @@
-// Mimics: an eavesdropping kleptoparasite.
+// Mimics: an eavesdropping kleptoparasite in a giant's body.
+// Round 2: rivals went big omni to eat everyone; at size 3 nothing can eat Mimics,
+// and as a pure grazer they get full plankton value while omni giants get 0.6x.
+// Runts (size <= 2.7) never breed, so the lineage stays uneatable.
 // Rivals only trust their own kin's signals -- but they still SHOUT them in public.
 // Several species broadcast "how rich is my patch" beacons; Mimics read every
 // stranger's beacon, follow the loudest one to the plankton, and graze it out
@@ -11,7 +14,7 @@ export default {
   color: '#c86bd6',
   author: 'trickster',
   blurb: 'Eavesdropper that decodes rivals\' public food beacons and alarm calls, steals their patches, and broadcasts nothing.',
-  traits: { speed: 1.2, size: 1.3, sense: 85, diet: 'grazer' },
+  traits: { speed: 1.2, size: 3, sense: 80, diet: 'grazer' },
   think(self, senses) {
     const m = self.mem, t = self.traits, my = t.size;
     m.signal = 0;
@@ -44,7 +47,7 @@ export default {
     const minE = 30 + 25 * my;
     const season = Math.sin(self.tick / 1500 * TAU), trend = Math.cos(self.tick / 1500 * TAU);
     const good = season > -0.4 || trend > 0.5;
-    const repro = self.energy > minE + (good ? 20 : 60) && kinN <= 5;
+    const repro = self.energy > minE + (good ? 20 : 60) && kinN <= 5 && my > 2.7;
     if (threat) return { ax: tx * 10, ay: ty * 10, reproduce: false };
     if (best) {
       const ax = best.dx / (best.dist + 1) + fx * 0.6 + kx * 0.5 + tx;

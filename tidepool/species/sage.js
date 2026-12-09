@@ -40,7 +40,7 @@ export default {
     const famine = season < -0.2;
     const need = boom ? SURPLUS : LEAN;
     let others = 0; for (const s of senses) if (s.kind === 'creature' && s.diet !== 'hunter') others++;
-    const reproduce = self.energy > (P.hoard ?? 0) && self.energy > minE + need && kin <= KINMAX && food >= (P.ratio ?? 0) * others && (boom || food >= 4);
+    const reproduce = t.size >= (P.cull ?? 0) && self.energy > (P.hoard ?? 0) && self.energy > minE + need && kin <= KINMAX && food >= (P.ratio ?? 0) * others && (boom || food >= 4);
 
     if (best) {
       const ax = best.dx / (best.dist + 1) + fx * 0.5 + kx * 0.6;

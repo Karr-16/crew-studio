@@ -2,13 +2,13 @@
 // size >= 1.2, so Fang now sits at 2.6: big enough to eat anything up to ~2.15
 // (Sages, Shoal, Mimics) while grazing plankton between hunts. Runts (size < 2.5)
 // do not breed, so mutation can't shrink the lineage out of its prey range.
-const HUNGER = +(process?.env?.FH ?? 0.8), HERD = +(process?.env?.FN ?? 3), KIN = +(process?.env?.FK ?? 1), PD = +(process?.env?.FP ?? 1);
+const HUNGER = +(process?.env?.FH ?? 0.8), HERD = +(process?.env?.FN ?? 3), KIN = +(process?.env?.FK ?? 1), RE = +(process?.env?.FR ?? 15);
 export default {
   name: 'Fang',
   color: '#d1495b',
   author: 'predator',
   blurb: 'Big lead-pursuit omni: grazes to idle, hunts anything 1.2x smaller, rations kills, and culls runts from breeding.',
-  traits: { speed: 1.5, size: 2.6, sense: 95, diet: 'omni' },
+  traits: { speed: +(process?.env?.FS ?? 1.3), size: 2.6, sense: +(process?.env?.FE ?? 80), diet: 'omni' },
   think(self, senses) {
     const m = self.mem, my = self.traits.size, E = self.energy;
     const minE = 30 + 25 * my;
@@ -25,7 +25,7 @@ export default {
     // Prey management: Fang eats only when hungry and only from herds (3+ in view);
     // a starving Fang takes anything. Sated Fangs sidestep prey, since contact kills.
     const hunt = prey && ((E < minE * HUNGER && preyN >= HERD) || E < minE * 0.45);
-    const repro = my >= 2.5 && E > minE + 50 && kinN < KIN;
+    const repro = my >= 2.5 && E > minE + RE && kinN < KIN;
     if (threat && threat.dist < 70) return { ax: -threat.dx, ay: -threat.dy, reproduce: false };
     if (hunt) {
       const t = Math.min(prey.dist / 1.5, 30);
