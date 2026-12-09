@@ -1,0 +1,9254 @@
+{
+ "ticks": 8000,
+ "seeds": 6,
+ "summary": {
+  "Fang": {
+   "survived": 0,
+   "finalPop": 0,
+   "kills": 0,
+   "peak": 20
+  },
+  "Mimics": {
+   "survived": 0,
+   "finalPop": 0,
+   "kills": 0,
+   "peak": 21.333333333333332
+  },
+  "Mooncalves": {
+   "survived": 6,
+   "finalPop": 18.666666666666668,
+   "kills": 0,
+   "peak": 38.166666666666664
+  },
+  "Sages": {
+   "survived": 6,
+   "finalPop": 4.999999999999999,
+   "kills": 0,
+   "peak": 22
+  },
+  "Shoal": {
+   "survived": 6,
+   "finalPop": 38.833333333333336,
+   "kills": 0,
+   "peak": 47.333333333333336
+  }
+ },
+ "runs": [
+  {
+   "seed": 1,
+   "counts": {
+    "Fang": 0,
+    "Mimics": 0,
+    "Mooncalves": 31,
+    "Sages": 1,
+    "Shoal": 30
+   },
+   "stats": {
+    "Fang": {
+     "born": 20,
+     "died": 20,
+     "starved": 20,
+     "eaten": 0,
+     "oldAge": 0,
+     "kills": 0,
+     "peak": 20,
+     "extinctAt": 3494
+    },
+    "Mimics": {
+     "born": 32,
+     "died": 32,
+     "starved": 31,
+     "eaten": 0,
+     "oldAge": 1,
+     "kills": 0,
+     "peak": 21,
+     "extinctAt": 5894
+    },
+    "Mooncalves": {
+     "born": 122,
+     "died": 91,
+     "starved": 73,
+     "eaten": 0,
+     "oldAge": 18,
+     "kills": 0,
+     "peak": 45,
+     "extinctAt": null
+    },
+    "Sages": {
+     "born": 40,
+     "died": 39,
+     "starved": 30,
+     "eaten": 0,
+     "oldAge": 9,
+     "kills": 0,
+     "peak": 23,
+     "extinctAt": null
+    },
+    "Shoal": {
+     "born": 93,
+     "died": 63,
+     "starved": 52,
+     "eaten": 0,
+     "oldAge": 11,
+     "kills": 0,
+     "peak": 30,
+     "extinctAt": null
+    }
+   },
+   "traits": {
+    "Fang": null,
+    "Mimics": null,
+    "Mooncalves": {
+     "speed": 1.61,
+     "size": 2.97,
+     "sense": 69.63,
+     "maxGen": 5
+    },
+    "Sages": {
+     "speed": 1.54,
+     "size": 1.25,
+     "sense": 82.5,
+     "maxGen": 3
+    },
+    "Shoal": {
+     "speed": 1.1,
+     "size": 1.32,
+     "sense": 73.94,
+     "maxGen": 7
+    }
+   },
+   "events": [
+    {
+     "tick": 3494,
+     "text": "Fang went extinct"
+    },
+    {
+     "tick": 5894,
+     "text": "Mimics went extinct"
+    }
+   ],
+   "history": [
+    {
+     "tick": 50,
+     "food": 137,
+     "Fang": 20,
+     "Mimics": 20,
+     "Mooncalves": 20,
+     "Sages": 20,
+     "Shoal": 20
+    },
+    {
+     "tick": 100,
+     "food": 129,
+     "Fang": 20,
+     "Mimics": 20,
+     "Mooncalves": 20,
+     "Sages": 20,
+     "Shoal": 20
+    },
+    {
+     "tick": 150,
+     "food": 106,
+     "Fang": 20,
+     "Mimics": 20,
+     "Mooncalves": 20,
+     "Sages": 20,
+     "Shoal": 22
+    },
+    {
+     "tick": 200,
+     "food": 102,
+     "Fang": 20,
+     "Mimics": 20,
+     "Mooncalves": 20,
+     "Sages": 20,
+     "Shoal": 23
+    },
+    {
+     "tick": 250,
+     "food": 89,
+     "Fang": 20,
+     "Mimics": 20,
+     "Mooncalves": 20,
+     "Sages": 20,
+     "Shoal": 23
+    },
+    {
+     "tick": 300,
+     "food": 92,
+     "Fang": 20,
+     "Mimics": 20,
+     "Mooncalves": 20,
+     "Sages": 21,
+     "Shoal": 23
+    },
+    {
+     "tick": 350,
+     "food": 109,
+     "Fang": 20,
+     "Mimics": 20,
+     "Mooncalves": 20,
+     "Sages": 22,
+     "Shoal": 23
+    },
+    {
+     "tick": 400,
+     "food": 115,
+     "Fang": 20,
+     "Mimics": 20,
+     "Mooncalves": 20,
+     "Sages": 22,
+     "Shoal": 23
+    },
+    {
+     "tick": 450,
+     "food": 115,
+     "Fang": 20,
+     "Mimics": 20,
+     "Mooncalves": 20,
+     "Sages": 22,
+     "Shoal": 25
+    },
+    {
+     "tick": 500,
+     "food": 114,
+     "Fang": 20,
+     "Mimics": 20,
+     "Mooncalves": 21,
+     "Sages": 22,
+     "Shoal": 25
+    },
+    {
+     "tick": 550,
+     "food": 99,
+     "Fang": 20,
+     "Mimics": 21,
+     "Mooncalves": 21,
+     "Sages": 22,
+     "Shoal": 27
+    },
+    {
+     "tick": 600,
+     "food": 79,
+     "Fang": 20,
+     "Mimics": 21,
+     "Mooncalves": 22,
+     "Sages": 23,
+     "Shoal": 28
+    },
+    {
+     "tick": 650,
+     "food": 85,
+     "Fang": 20,
+     "Mimics": 21,
+     "Mooncalves": 22,
+     "Sages": 22,
+     "Shoal": 29
+    },
+    {
+     "tick": 700,
+     "food": 75,
+     "Fang": 19,
+     "Mimics": 21,
+     "Mooncalves": 22,
+     "Sages": 21,
+     "Shoal": 29
+    },
+    {
+     "tick": 750,
+     "food": 55,
+     "Fang": 19,
+     "Mimics": 21,
+     "Mooncalves": 24,
+     "Sages": 20,
+     "Shoal": 30
+    },
+    {
+     "tick": 800,
+     "food": 54,
+     "Fang": 17,
+     "Mimics": 20,
+     "Mooncalves": 24,
+     "Sages": 19,
+     "Shoal": 29
+    },
+    {
+     "tick": 850,
+     "food": 53,
+     "Fang": 15,
+     "Mimics": 19,
+     "Mooncalves": 24,
+     "Sages": 17,
+     "Shoal": 29
+    },
+    {
+     "tick": 900,
+     "food": 45,
+     "Fang": 14,
+     "Mimics": 19,
+     "Mooncalves": 24,
+     "Sages": 16,
+     "Shoal": 28
+    },
+    {
+     "tick": 950,
+     "food": 27,
+     "Fang": 13,
+     "Mimics": 19,
+     "Mooncalves": 24,
+     "Sages": 15,
+     "Shoal": 27
+    },
+    {
+     "tick": 1000,
+     "food": 35,
+     "Fang": 12,
+     "Mimics": 19,
+     "Mooncalves": 23,
+     "Sages": 15,
+     "Shoal": 27
+    },
+    {
+     "tick": 1050,
+     "food": 37,
+     "Fang": 11,
+     "Mimics": 19,
+     "Mooncalves": 23,
+     "Sages": 15,
+     "Shoal": 25
+    },
+    {
+     "tick": 1100,
+     "food": 24,
+     "Fang": 10,
+     "Mimics": 18,
+     "Mooncalves": 22,
+     "Sages": 14,
+     "Shoal": 25
+    },
+    {
+     "tick": 1150,
+     "food": 27,
+     "Fang": 9,
+     "Mimics": 18,
+     "Mooncalves": 22,
+     "Sages": 11,
+     "Shoal": 23
+    },
+    {
+     "tick": 1200,
+     "food": 35,
+     "Fang": 9,
+     "Mimics": 18,
+     "Mooncalves": 19,
+     "Sages": 10,
+     "Shoal": 20
+    },
+    {
+     "tick": 1250,
+     "food": 39,
+     "Fang": 6,
+     "Mimics": 15,
+     "Mooncalves": 18,
+     "Sages": 10,
+     "Shoal": 18
+    },
+    {
+     "tick": 1300,
+     "food": 44,
+     "Fang": 5,
+     "Mimics": 13,
+     "Mooncalves": 18,
+     "Sages": 9,
+     "Shoal": 17
+    },
+    {
+     "tick": 1350,
+     "food": 54,
+     "Fang": 4,
+     "Mimics": 12,
+     "Mooncalves": 18,
+     "Sages": 9,
+     "Shoal": 15
+    },
+    {
+     "tick": 1400,
+     "food": 62,
+     "Fang": 3,
+     "Mimics": 10,
+     "Mooncalves": 16,
+     "Sages": 8,
+     "Shoal": 15
+    },
+    {
+     "tick": 1450,
+     "food": 79,
+     "Fang": 3,
+     "Mimics": 8,
+     "Mooncalves": 16,
+     "Sages": 8,
+     "Shoal": 14
+    },
+    {
+     "tick": 1500,
+     "food": 91,
+     "Fang": 2,
+     "Mimics": 8,
+     "Mooncalves": 15,
+     "Sages": 8,
+     "Shoal": 14
+    },
+    {
+     "tick": 1550,
+     "food": 118,
+     "Fang": 2,
+     "Mimics": 7,
+     "Mooncalves": 15,
+     "Sages": 8,
+     "Shoal": 12
+    },
+    {
+     "tick": 1600,
+     "food": 140,
+     "Fang": 2,
+     "Mimics": 7,
+     "Mooncalves": 15,
+     "Sages": 8,
+     "Shoal": 12
+    },
+    {
+     "tick": 1650,
+     "food": 165,
+     "Fang": 2,
+     "Mimics": 7,
+     "Mooncalves": 15,
+     "Sages": 7,
+     "Shoal": 12
+    },
+    {
+     "tick": 1700,
+     "food": 201,
+     "Fang": 2,
+     "Mimics": 7,
+     "Mooncalves": 15,
+     "Sages": 7,
+     "Shoal": 12
+    },
+    {
+     "tick": 1750,
+     "food": 213,
+     "Fang": 2,
+     "Mimics": 7,
+     "Mooncalves": 14,
+     "Sages": 7,
+     "Shoal": 11
+    },
+    {
+     "tick": 1800,
+     "food": 250,
+     "Fang": 2,
+     "Mimics": 8,
+     "Mooncalves": 14,
+     "Sages": 7,
+     "Shoal": 11
+    },
+    {
+     "tick": 1850,
+     "food": 282,
+     "Fang": 2,
+     "Mimics": 8,
+     "Mooncalves": 15,
+     "Sages": 7,
+     "Shoal": 11
+    },
+    {
+     "tick": 1900,
+     "food": 308,
+     "Fang": 2,
+     "Mimics": 11,
+     "Mooncalves": 15,
+     "Sages": 7,
+     "Shoal": 11
+    },
+    {
+     "tick": 1950,
+     "food": 295,
+     "Fang": 2,
+     "Mimics": 12,
+     "Mooncalves": 18,
+     "Sages": 9,
+     "Shoal": 11
+    },
+    {
+     "tick": 2000,
+     "food": 304,
+     "Fang": 2,
+     "Mimics": 12,
+     "Mooncalves": 20,
+     "Sages": 9,
+     "Shoal": 12
+    },
+    {
+     "tick": 2050,
+     "food": 276,
+     "Fang": 2,
+     "Mimics": 12,
+     "Mooncalves": 21,
+     "Sages": 9,
+     "Shoal": 13
+    },
+    {
+     "tick": 2100,
+     "food": 267,
+     "Fang": 2,
+     "Mimics": 13,
+     "Mooncalves": 22,
+     "Sages": 9,
+     "Shoal": 13
+    },
+    {
+     "tick": 2150,
+     "food": 245,
+     "Fang": 2,
+     "Mimics": 13,
+     "Mooncalves": 24,
+     "Sages": 10,
+     "Shoal": 14
+    },
+    {
+     "tick": 2200,
+     "food": 230,
+     "Fang": 2,
+     "Mimics": 13,
+     "Mooncalves": 26,
+     "Sages": 10,
+     "Shoal": 15
+    },
+    {
+     "tick": 2250,
+     "food": 207,
+     "Fang": 2,
+     "Mimics": 13,
+     "Mooncalves": 27,
+     "Sages": 10,
+     "Shoal": 17
+    },
+    {
+     "tick": 2300,
+     "food": 158,
+     "Fang": 2,
+     "Mimics": 15,
+     "Mooncalves": 27,
+     "Sages": 11,
+     "Shoal": 19
+    },
+    {
+     "tick": 2350,
+     "food": 105,
+     "Fang": 1,
+     "Mimics": 15,
+     "Mooncalves": 28,
+     "Sages": 11,
+     "Shoal": 20
+    },
+    {
+     "tick": 2400,
+     "food": 88,
+     "Fang": 1,
+     "Mimics": 15,
+     "Mooncalves": 28,
+     "Sages": 11,
+     "Shoal": 20
+    },
+    {
+     "tick": 2450,
+     "food": 82,
+     "Fang": 1,
+     "Mimics": 15,
+     "Mooncalves": 28,
+     "Sages": 11,
+     "Shoal": 21
+    },
+    {
+     "tick": 2500,
+     "food": 59,
+     "Fang": 1,
+     "Mimics": 14,
+     "Mooncalves": 28,
+     "Sages": 11,
+     "Shoal": 21
+    },
+    {
+     "tick": 2550,
+     "food": 49,
+     "Fang": 1,
+     "Mimics": 13,
+     "Mooncalves": 28,
+     "Sages": 11,
+     "Shoal": 20
+    },
+    {
+     "tick": 2600,
+     "food": 47,
+     "Fang": 1,
+     "Mimics": 13,
+     "Mooncalves": 28,
+     "Sages": 11,
+     "Shoal": 20
+    },
+    {
+     "tick": 2650,
+     "food": 40,
+     "Fang": 1,
+     "Mimics": 13,
+     "Mooncalves": 27,
+     "Sages": 11,
+     "Shoal": 20
+    },
+    {
+     "tick": 2700,
+     "food": 37,
+     "Fang": 1,
+     "Mimics": 13,
+     "Mooncalves": 27,
+     "Sages": 11,
+     "Shoal": 19
+    },
+    {
+     "tick": 2750,
+     "food": 42,
+     "Fang": 1,
+     "Mimics": 11,
+     "Mooncalves": 27,
+     "Sages": 11,
+     "Shoal": 19
+    },
+    {
+     "tick": 2800,
+     "food": 44,
+     "Fang": 1,
+     "Mimics": 11,
+     "Mooncalves": 27,
+     "Sages": 11,
+     "Shoal": 19
+    },
+    {
+     "tick": 2850,
+     "food": 53,
+     "Fang": 1,
+     "Mimics": 9,
+     "Mooncalves": 27,
+     "Sages": 11,
+     "Shoal": 19
+    },
+    {
+     "tick": 2900,
+     "food": 62,
+     "Fang": 1,
+     "Mimics": 9,
+     "Mooncalves": 27,
+     "Sages": 11,
+     "Shoal": 19
+    },
+    {
+     "tick": 2950,
+     "food": 78,
+     "Fang": 1,
+     "Mimics": 8,
+     "Mooncalves": 25,
+     "Sages": 11,
+     "Shoal": 17
+    },
+    {
+     "tick": 3000,
+     "food": 93,
+     "Fang": 1,
+     "Mimics": 7,
+     "Mooncalves": 23,
+     "Sages": 9,
+     "Shoal": 17
+    },
+    {
+     "tick": 3050,
+     "food": 102,
+     "Fang": 1,
+     "Mimics": 6,
+     "Mooncalves": 23,
+     "Sages": 9,
+     "Shoal": 17
+    },
+    {
+     "tick": 3100,
+     "food": 116,
+     "Fang": 1,
+     "Mimics": 6,
+     "Mooncalves": 23,
+     "Sages": 9,
+     "Shoal": 16
+    },
+    {
+     "tick": 3150,
+     "food": 147,
+     "Fang": 1,
+     "Mimics": 5,
+     "Mooncalves": 23,
+     "Sages": 9,
+     "Shoal": 15
+    },
+    {
+     "tick": 3200,
+     "food": 173,
+     "Fang": 1,
+     "Mimics": 5,
+     "Mooncalves": 23,
+     "Sages": 9,
+     "Shoal": 15
+    },
+    {
+     "tick": 3250,
+     "food": 186,
+     "Fang": 1,
+     "Mimics": 4,
+     "Mooncalves": 22,
+     "Sages": 9,
+     "Shoal": 15
+    },
+    {
+     "tick": 3300,
+     "food": 210,
+     "Fang": 1,
+     "Mimics": 4,
+     "Mooncalves": 23,
+     "Sages": 9,
+     "Shoal": 15
+    },
+    {
+     "tick": 3350,
+     "food": 234,
+     "Fang": 1,
+     "Mimics": 4,
+     "Mooncalves": 25,
+     "Sages": 10,
+     "Shoal": 14
+    },
+    {
+     "tick": 3400,
+     "food": 233,
+     "Fang": 1,
+     "Mimics": 4,
+     "Mooncalves": 27,
+     "Sages": 10,
+     "Shoal": 14
+    },
+    {
+     "tick": 3450,
+     "food": 224,
+     "Fang": 1,
+     "Mimics": 4,
+     "Mooncalves": 27,
+     "Sages": 12,
+     "Shoal": 16
+    },
+    {
+     "tick": 3500,
+     "food": 200,
+     "Fang": 0,
+     "Mimics": 4,
+     "Mooncalves": 29,
+     "Sages": 13,
+     "Shoal": 16
+    },
+    {
+     "tick": 3550,
+     "food": 193,
+     "Fang": 0,
+     "Mimics": 4,
+     "Mooncalves": 30,
+     "Sages": 13,
+     "Shoal": 20
+    },
+    {
+     "tick": 3600,
+     "food": 167,
+     "Fang": 0,
+     "Mimics": 4,
+     "Mooncalves": 31,
+     "Sages": 14,
+     "Shoal": 21
+    },
+    {
+     "tick": 3650,
+     "food": 146,
+     "Fang": 0,
+     "Mimics": 4,
+     "Mooncalves": 31,
+     "Sages": 14,
+     "Shoal": 21
+    },
+    {
+     "tick": 3700,
+     "food": 127,
+     "Fang": 0,
+     "Mimics": 4,
+     "Mooncalves": 35,
+     "Sages": 14,
+     "Shoal": 21
+    },
+    {
+     "tick": 3750,
+     "food": 111,
+     "Fang": 0,
+     "Mimics": 4,
+     "Mooncalves": 35,
+     "Sages": 14,
+     "Shoal": 21
+    },
+    {
+     "tick": 3800,
+     "food": 83,
+     "Fang": 0,
+     "Mimics": 4,
+     "Mooncalves": 37,
+     "Sages": 14,
+     "Shoal": 23
+    },
+    {
+     "tick": 3850,
+     "food": 67,
+     "Fang": 0,
+     "Mimics": 4,
+     "Mooncalves": 37,
+     "Sages": 14,
+     "Shoal": 23
+    },
+    {
+     "tick": 3900,
+     "food": 56,
+     "Fang": 0,
+     "Mimics": 5,
+     "Mooncalves": 37,
+     "Sages": 14,
+     "Shoal": 23
+    },
+    {
+     "tick": 3950,
+     "food": 35,
+     "Fang": 0,
+     "Mimics": 4,
+     "Mooncalves": 38,
+     "Sages": 14,
+     "Shoal": 23
+    },
+    {
+     "tick": 4000,
+     "food": 39,
+     "Fang": 0,
+     "Mimics": 4,
+     "Mooncalves": 37,
+     "Sages": 14,
+     "Shoal": 23
+    },
+    {
+     "tick": 4050,
+     "food": 53,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 25,
+     "Sages": 8,
+     "Shoal": 19
+    },
+    {
+     "tick": 4100,
+     "food": 50,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 25,
+     "Sages": 8,
+     "Shoal": 19
+    },
+    {
+     "tick": 4150,
+     "food": 47,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 25,
+     "Sages": 7,
+     "Shoal": 18
+    },
+    {
+     "tick": 4200,
+     "food": 45,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 25,
+     "Sages": 6,
+     "Shoal": 18
+    },
+    {
+     "tick": 4250,
+     "food": 50,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 25,
+     "Sages": 6,
+     "Shoal": 16
+    },
+    {
+     "tick": 4300,
+     "food": 55,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 25,
+     "Sages": 6,
+     "Shoal": 15
+    },
+    {
+     "tick": 4350,
+     "food": 53,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 25,
+     "Sages": 6,
+     "Shoal": 15
+    },
+    {
+     "tick": 4400,
+     "food": 68,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 23,
+     "Sages": 6,
+     "Shoal": 14
+    },
+    {
+     "tick": 4450,
+     "food": 97,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 20,
+     "Sages": 6,
+     "Shoal": 13
+    },
+    {
+     "tick": 4500,
+     "food": 121,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 18,
+     "Sages": 6,
+     "Shoal": 13
+    },
+    {
+     "tick": 4550,
+     "food": 148,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 18,
+     "Sages": 6,
+     "Shoal": 13
+    },
+    {
+     "tick": 4600,
+     "food": 173,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 18,
+     "Sages": 5,
+     "Shoal": 13
+    },
+    {
+     "tick": 4650,
+     "food": 214,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 18,
+     "Sages": 5,
+     "Shoal": 13
+    },
+    {
+     "tick": 4700,
+     "food": 253,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 18,
+     "Sages": 5,
+     "Shoal": 13
+    },
+    {
+     "tick": 4750,
+     "food": 279,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 19,
+     "Sages": 5,
+     "Shoal": 13
+    },
+    {
+     "tick": 4800,
+     "food": 291,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 20,
+     "Sages": 6,
+     "Shoal": 16
+    },
+    {
+     "tick": 4850,
+     "food": 298,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 22,
+     "Sages": 6,
+     "Shoal": 17
+    },
+    {
+     "tick": 4900,
+     "food": 303,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 25,
+     "Sages": 6,
+     "Shoal": 17
+    },
+    {
+     "tick": 4950,
+     "food": 288,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 28,
+     "Sages": 6,
+     "Shoal": 18
+    },
+    {
+     "tick": 5000,
+     "food": 270,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 28,
+     "Sages": 6,
+     "Shoal": 19
+    },
+    {
+     "tick": 5050,
+     "food": 255,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 29,
+     "Sages": 7,
+     "Shoal": 22
+    },
+    {
+     "tick": 5100,
+     "food": 223,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 35,
+     "Sages": 9,
+     "Shoal": 25
+    },
+    {
+     "tick": 5150,
+     "food": 211,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 38,
+     "Sages": 10,
+     "Shoal": 25
+    },
+    {
+     "tick": 5200,
+     "food": 201,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 38,
+     "Sages": 10,
+     "Shoal": 24
+    },
+    {
+     "tick": 5250,
+     "food": 154,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 39,
+     "Sages": 10,
+     "Shoal": 26
+    },
+    {
+     "tick": 5300,
+     "food": 116,
+     "Fang": 0,
+     "Mimics": 4,
+     "Mooncalves": 41,
+     "Sages": 10,
+     "Shoal": 26
+    },
+    {
+     "tick": 5350,
+     "food": 90,
+     "Fang": 0,
+     "Mimics": 4,
+     "Mooncalves": 43,
+     "Sages": 10,
+     "Shoal": 26
+    },
+    {
+     "tick": 5400,
+     "food": 75,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 44,
+     "Sages": 10,
+     "Shoal": 26
+    },
+    {
+     "tick": 5450,
+     "food": 48,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 45,
+     "Sages": 10,
+     "Shoal": 26
+    },
+    {
+     "tick": 5500,
+     "food": 27,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 45,
+     "Sages": 10,
+     "Shoal": 26
+    },
+    {
+     "tick": 5550,
+     "food": 28,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 45,
+     "Sages": 9,
+     "Shoal": 26
+    },
+    {
+     "tick": 5600,
+     "food": 28,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 44,
+     "Sages": 7,
+     "Shoal": 26
+    },
+    {
+     "tick": 5650,
+     "food": 28,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 42,
+     "Sages": 7,
+     "Shoal": 24
+    },
+    {
+     "tick": 5700,
+     "food": 32,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 41,
+     "Sages": 6,
+     "Shoal": 24
+    },
+    {
+     "tick": 5750,
+     "food": 35,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 39,
+     "Sages": 6,
+     "Shoal": 24
+    },
+    {
+     "tick": 5800,
+     "food": 43,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 34,
+     "Sages": 6,
+     "Shoal": 23
+    },
+    {
+     "tick": 5850,
+     "food": 51,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 31,
+     "Sages": 6,
+     "Shoal": 23
+    },
+    {
+     "tick": 5900,
+     "food": 67,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 27,
+     "Sages": 5,
+     "Shoal": 21
+    },
+    {
+     "tick": 5950,
+     "food": 70,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 25,
+     "Sages": 4,
+     "Shoal": 19
+    },
+    {
+     "tick": 6000,
+     "food": 98,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 23,
+     "Sages": 4,
+     "Shoal": 17
+    },
+    {
+     "tick": 6050,
+     "food": 118,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 22,
+     "Sages": 4,
+     "Shoal": 17
+    },
+    {
+     "tick": 6100,
+     "food": 152,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 19,
+     "Sages": 4,
+     "Shoal": 17
+    },
+    {
+     "tick": 6150,
+     "food": 175,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 18,
+     "Sages": 4,
+     "Shoal": 16
+    },
+    {
+     "tick": 6200,
+     "food": 200,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 20,
+     "Sages": 4,
+     "Shoal": 15
+    },
+    {
+     "tick": 6250,
+     "food": 245,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 20,
+     "Sages": 4,
+     "Shoal": 14
+    },
+    {
+     "tick": 6300,
+     "food": 265,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 20,
+     "Sages": 4,
+     "Shoal": 15
+    },
+    {
+     "tick": 6350,
+     "food": 289,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 21,
+     "Sages": 4,
+     "Shoal": 15
+    },
+    {
+     "tick": 6400,
+     "food": 299,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 21,
+     "Sages": 4,
+     "Shoal": 16
+    },
+    {
+     "tick": 6450,
+     "food": 305,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 25,
+     "Sages": 5,
+     "Shoal": 17
+    },
+    {
+     "tick": 6500,
+     "food": 283,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 28,
+     "Sages": 5,
+     "Shoal": 21
+    },
+    {
+     "tick": 6550,
+     "food": 264,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 31,
+     "Sages": 5,
+     "Shoal": 21
+    },
+    {
+     "tick": 6600,
+     "food": 219,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 33,
+     "Sages": 5,
+     "Shoal": 24
+    },
+    {
+     "tick": 6650,
+     "food": 178,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 35,
+     "Sages": 6,
+     "Shoal": 24
+    },
+    {
+     "tick": 6700,
+     "food": 134,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 40,
+     "Sages": 6,
+     "Shoal": 28
+    },
+    {
+     "tick": 6750,
+     "food": 127,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 41,
+     "Sages": 7,
+     "Shoal": 30
+    },
+    {
+     "tick": 6800,
+     "food": 98,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 44,
+     "Sages": 7,
+     "Shoal": 30
+    },
+    {
+     "tick": 6850,
+     "food": 72,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 45,
+     "Sages": 7,
+     "Shoal": 30
+    },
+    {
+     "tick": 6900,
+     "food": 50,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 45,
+     "Sages": 7,
+     "Shoal": 30
+    },
+    {
+     "tick": 6950,
+     "food": 34,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 45,
+     "Sages": 7,
+     "Shoal": 30
+    },
+    {
+     "tick": 7000,
+     "food": 37,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 45,
+     "Sages": 7,
+     "Shoal": 30
+    },
+    {
+     "tick": 7050,
+     "food": 34,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 45,
+     "Sages": 6,
+     "Shoal": 30
+    },
+    {
+     "tick": 7100,
+     "food": 32,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 45,
+     "Sages": 6,
+     "Shoal": 30
+    },
+    {
+     "tick": 7150,
+     "food": 35,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 43,
+     "Sages": 4,
+     "Shoal": 30
+    },
+    {
+     "tick": 7200,
+     "food": 38,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 41,
+     "Sages": 2,
+     "Shoal": 30
+    },
+    {
+     "tick": 7250,
+     "food": 32,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 37,
+     "Sages": 2,
+     "Shoal": 29
+    },
+    {
+     "tick": 7300,
+     "food": 44,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 31,
+     "Sages": 2,
+     "Shoal": 29
+    },
+    {
+     "tick": 7350,
+     "food": 56,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 30,
+     "Sages": 2,
+     "Shoal": 27
+    },
+    {
+     "tick": 7400,
+     "food": 71,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 26,
+     "Sages": 2,
+     "Shoal": 25
+    },
+    {
+     "tick": 7450,
+     "food": 82,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 24,
+     "Sages": 2,
+     "Shoal": 24
+    },
+    {
+     "tick": 7500,
+     "food": 113,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 20,
+     "Sages": 2,
+     "Shoal": 24
+    },
+    {
+     "tick": 7550,
+     "food": 134,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 19,
+     "Sages": 2,
+     "Shoal": 21
+    },
+    {
+     "tick": 7600,
+     "food": 161,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 19,
+     "Sages": 1,
+     "Shoal": 21
+    },
+    {
+     "tick": 7650,
+     "food": 192,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 19,
+     "Sages": 1,
+     "Shoal": 20
+    },
+    {
+     "tick": 7700,
+     "food": 214,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 19,
+     "Sages": 1,
+     "Shoal": 20
+    },
+    {
+     "tick": 7750,
+     "food": 226,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 20,
+     "Sages": 1,
+     "Shoal": 20
+    },
+    {
+     "tick": 7800,
+     "food": 236,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 20,
+     "Sages": 1,
+     "Shoal": 20
+    },
+    {
+     "tick": 7850,
+     "food": 247,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 24,
+     "Sages": 1,
+     "Shoal": 24
+    },
+    {
+     "tick": 7900,
+     "food": 234,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 28,
+     "Sages": 1,
+     "Shoal": 26
+    },
+    {
+     "tick": 7950,
+     "food": 219,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 29,
+     "Sages": 1,
+     "Shoal": 28
+    },
+    {
+     "tick": 8000,
+     "food": 208,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 31,
+     "Sages": 1,
+     "Shoal": 30
+    }
+   ]
+  },
+  {
+   "seed": 2,
+   "counts": {
+    "Fang": 0,
+    "Mimics": 0,
+    "Mooncalves": 10,
+    "Sages": 5,
+    "Shoal": 54
+   },
+   "stats": {
+    "Fang": {
+     "born": 20,
+     "died": 20,
+     "starved": 20,
+     "eaten": 0,
+     "oldAge": 0,
+     "kills": 0,
+     "peak": 20,
+     "extinctAt": 2825
+    },
+    "Mimics": {
+     "born": 22,
+     "died": 22,
+     "starved": 19,
+     "eaten": 0,
+     "oldAge": 3,
+     "kills": 0,
+     "peak": 20,
+     "extinctAt": 5894
+    },
+    "Mooncalves": {
+     "born": 77,
+     "died": 67,
+     "starved": 56,
+     "eaten": 0,
+     "oldAge": 11,
+     "kills": 0,
+     "peak": 32,
+     "extinctAt": null
+    },
+    "Sages": {
+     "born": 40,
+     "died": 35,
+     "starved": 30,
+     "eaten": 0,
+     "oldAge": 5,
+     "kills": 0,
+     "peak": 24,
+     "extinctAt": null
+    },
+    "Shoal": {
+     "born": 147,
+     "died": 93,
+     "starved": 69,
+     "eaten": 0,
+     "oldAge": 24,
+     "kills": 0,
+     "peak": 61,
+     "extinctAt": null
+    }
+   },
+   "traits": {
+    "Fang": null,
+    "Mimics": null,
+    "Mooncalves": {
+     "speed": 1.64,
+     "size": 2.93,
+     "sense": 71.27,
+     "maxGen": 7
+    },
+    "Sages": {
+     "speed": 1.63,
+     "size": 1.21,
+     "sense": 79.19,
+     "maxGen": 3
+    },
+    "Shoal": {
+     "speed": 1.11,
+     "size": 1.31,
+     "sense": 74.44,
+     "maxGen": 7
+    }
+   },
+   "events": [
+    {
+     "tick": 2825,
+     "text": "Fang went extinct"
+    },
+    {
+     "tick": 5894,
+     "text": "Mimics went extinct"
+    }
+   ],
+   "history": [
+    {
+     "tick": 50,
+     "food": 125,
+     "Fang": 20,
+     "Mimics": 20,
+     "Mooncalves": 20,
+     "Sages": 20,
+     "Shoal": 20
+    },
+    {
+     "tick": 100,
+     "food": 92,
+     "Fang": 20,
+     "Mimics": 20,
+     "Mooncalves": 20,
+     "Sages": 20,
+     "Shoal": 20
+    },
+    {
+     "tick": 150,
+     "food": 91,
+     "Fang": 20,
+     "Mimics": 20,
+     "Mooncalves": 20,
+     "Sages": 21,
+     "Shoal": 20
+    },
+    {
+     "tick": 200,
+     "food": 83,
+     "Fang": 20,
+     "Mimics": 20,
+     "Mooncalves": 20,
+     "Sages": 22,
+     "Shoal": 20
+    },
+    {
+     "tick": 250,
+     "food": 92,
+     "Fang": 20,
+     "Mimics": 20,
+     "Mooncalves": 20,
+     "Sages": 24,
+     "Shoal": 21
+    },
+    {
+     "tick": 300,
+     "food": 97,
+     "Fang": 20,
+     "Mimics": 20,
+     "Mooncalves": 20,
+     "Sages": 24,
+     "Shoal": 22
+    },
+    {
+     "tick": 350,
+     "food": 106,
+     "Fang": 20,
+     "Mimics": 20,
+     "Mooncalves": 20,
+     "Sages": 24,
+     "Shoal": 23
+    },
+    {
+     "tick": 400,
+     "food": 100,
+     "Fang": 20,
+     "Mimics": 20,
+     "Mooncalves": 20,
+     "Sages": 24,
+     "Shoal": 23
+    },
+    {
+     "tick": 450,
+     "food": 86,
+     "Fang": 20,
+     "Mimics": 20,
+     "Mooncalves": 20,
+     "Sages": 24,
+     "Shoal": 24
+    },
+    {
+     "tick": 500,
+     "food": 100,
+     "Fang": 20,
+     "Mimics": 20,
+     "Mooncalves": 21,
+     "Sages": 24,
+     "Shoal": 24
+    },
+    {
+     "tick": 550,
+     "food": 85,
+     "Fang": 20,
+     "Mimics": 20,
+     "Mooncalves": 21,
+     "Sages": 24,
+     "Shoal": 24
+    },
+    {
+     "tick": 600,
+     "food": 92,
+     "Fang": 20,
+     "Mimics": 20,
+     "Mooncalves": 22,
+     "Sages": 23,
+     "Shoal": 24
+    },
+    {
+     "tick": 650,
+     "food": 96,
+     "Fang": 20,
+     "Mimics": 20,
+     "Mooncalves": 22,
+     "Sages": 23,
+     "Shoal": 25
+    },
+    {
+     "tick": 700,
+     "food": 88,
+     "Fang": 19,
+     "Mimics": 20,
+     "Mooncalves": 22,
+     "Sages": 23,
+     "Shoal": 25
+    },
+    {
+     "tick": 750,
+     "food": 61,
+     "Fang": 17,
+     "Mimics": 20,
+     "Mooncalves": 22,
+     "Sages": 22,
+     "Shoal": 25
+    },
+    {
+     "tick": 800,
+     "food": 47,
+     "Fang": 17,
+     "Mimics": 20,
+     "Mooncalves": 22,
+     "Sages": 22,
+     "Shoal": 24
+    },
+    {
+     "tick": 850,
+     "food": 56,
+     "Fang": 17,
+     "Mimics": 20,
+     "Mooncalves": 23,
+     "Sages": 21,
+     "Shoal": 24
+    },
+    {
+     "tick": 900,
+     "food": 48,
+     "Fang": 15,
+     "Mimics": 20,
+     "Mooncalves": 23,
+     "Sages": 21,
+     "Shoal": 24
+    },
+    {
+     "tick": 950,
+     "food": 44,
+     "Fang": 15,
+     "Mimics": 18,
+     "Mooncalves": 23,
+     "Sages": 19,
+     "Shoal": 23
+    },
+    {
+     "tick": 1000,
+     "food": 39,
+     "Fang": 15,
+     "Mimics": 15,
+     "Mooncalves": 23,
+     "Sages": 19,
+     "Shoal": 23
+    },
+    {
+     "tick": 1050,
+     "food": 33,
+     "Fang": 15,
+     "Mimics": 13,
+     "Mooncalves": 22,
+     "Sages": 19,
+     "Shoal": 23
+    },
+    {
+     "tick": 1100,
+     "food": 32,
+     "Fang": 13,
+     "Mimics": 10,
+     "Mooncalves": 22,
+     "Sages": 15,
+     "Shoal": 23
+    },
+    {
+     "tick": 1150,
+     "food": 35,
+     "Fang": 12,
+     "Mimics": 9,
+     "Mooncalves": 21,
+     "Sages": 14,
+     "Shoal": 23
+    },
+    {
+     "tick": 1200,
+     "food": 29,
+     "Fang": 11,
+     "Mimics": 9,
+     "Mooncalves": 21,
+     "Sages": 12,
+     "Shoal": 22
+    },
+    {
+     "tick": 1250,
+     "food": 37,
+     "Fang": 10,
+     "Mimics": 9,
+     "Mooncalves": 19,
+     "Sages": 8,
+     "Shoal": 21
+    },
+    {
+     "tick": 1300,
+     "food": 57,
+     "Fang": 6,
+     "Mimics": 7,
+     "Mooncalves": 16,
+     "Sages": 7,
+     "Shoal": 19
+    },
+    {
+     "tick": 1350,
+     "food": 66,
+     "Fang": 5,
+     "Mimics": 7,
+     "Mooncalves": 15,
+     "Sages": 6,
+     "Shoal": 17
+    },
+    {
+     "tick": 1400,
+     "food": 79,
+     "Fang": 3,
+     "Mimics": 7,
+     "Mooncalves": 14,
+     "Sages": 5,
+     "Shoal": 17
+    },
+    {
+     "tick": 1450,
+     "food": 103,
+     "Fang": 2,
+     "Mimics": 6,
+     "Mooncalves": 13,
+     "Sages": 4,
+     "Shoal": 17
+    },
+    {
+     "tick": 1500,
+     "food": 129,
+     "Fang": 2,
+     "Mimics": 6,
+     "Mooncalves": 12,
+     "Sages": 4,
+     "Shoal": 15
+    },
+    {
+     "tick": 1550,
+     "food": 149,
+     "Fang": 1,
+     "Mimics": 6,
+     "Mooncalves": 12,
+     "Sages": 3,
+     "Shoal": 15
+    },
+    {
+     "tick": 1600,
+     "food": 175,
+     "Fang": 1,
+     "Mimics": 6,
+     "Mooncalves": 12,
+     "Sages": 3,
+     "Shoal": 15
+    },
+    {
+     "tick": 1650,
+     "food": 198,
+     "Fang": 1,
+     "Mimics": 6,
+     "Mooncalves": 13,
+     "Sages": 3,
+     "Shoal": 14
+    },
+    {
+     "tick": 1700,
+     "food": 214,
+     "Fang": 1,
+     "Mimics": 6,
+     "Mooncalves": 14,
+     "Sages": 3,
+     "Shoal": 15
+    },
+    {
+     "tick": 1750,
+     "food": 249,
+     "Fang": 1,
+     "Mimics": 6,
+     "Mooncalves": 14,
+     "Sages": 3,
+     "Shoal": 16
+    },
+    {
+     "tick": 1800,
+     "food": 286,
+     "Fang": 1,
+     "Mimics": 6,
+     "Mooncalves": 15,
+     "Sages": 4,
+     "Shoal": 16
+    },
+    {
+     "tick": 1850,
+     "food": 305,
+     "Fang": 1,
+     "Mimics": 6,
+     "Mooncalves": 16,
+     "Sages": 4,
+     "Shoal": 17
+    },
+    {
+     "tick": 1900,
+     "food": 320,
+     "Fang": 1,
+     "Mimics": 7,
+     "Mooncalves": 16,
+     "Sages": 4,
+     "Shoal": 18
+    },
+    {
+     "tick": 1950,
+     "food": 318,
+     "Fang": 1,
+     "Mimics": 7,
+     "Mooncalves": 19,
+     "Sages": 4,
+     "Shoal": 22
+    },
+    {
+     "tick": 2000,
+     "food": 306,
+     "Fang": 1,
+     "Mimics": 7,
+     "Mooncalves": 21,
+     "Sages": 4,
+     "Shoal": 25
+    },
+    {
+     "tick": 2050,
+     "food": 297,
+     "Fang": 1,
+     "Mimics": 7,
+     "Mooncalves": 23,
+     "Sages": 4,
+     "Shoal": 25
+    },
+    {
+     "tick": 2100,
+     "food": 288,
+     "Fang": 1,
+     "Mimics": 7,
+     "Mooncalves": 25,
+     "Sages": 5,
+     "Shoal": 28
+    },
+    {
+     "tick": 2150,
+     "food": 227,
+     "Fang": 1,
+     "Mimics": 7,
+     "Mooncalves": 27,
+     "Sages": 5,
+     "Shoal": 35
+    },
+    {
+     "tick": 2200,
+     "food": 178,
+     "Fang": 1,
+     "Mimics": 7,
+     "Mooncalves": 28,
+     "Sages": 5,
+     "Shoal": 36
+    },
+    {
+     "tick": 2250,
+     "food": 134,
+     "Fang": 1,
+     "Mimics": 8,
+     "Mooncalves": 30,
+     "Sages": 5,
+     "Shoal": 38
+    },
+    {
+     "tick": 2300,
+     "food": 112,
+     "Fang": 1,
+     "Mimics": 8,
+     "Mooncalves": 31,
+     "Sages": 5,
+     "Shoal": 38
+    },
+    {
+     "tick": 2350,
+     "food": 90,
+     "Fang": 1,
+     "Mimics": 8,
+     "Mooncalves": 31,
+     "Sages": 5,
+     "Shoal": 38
+    },
+    {
+     "tick": 2400,
+     "food": 75,
+     "Fang": 1,
+     "Mimics": 8,
+     "Mooncalves": 31,
+     "Sages": 5,
+     "Shoal": 38
+    },
+    {
+     "tick": 2450,
+     "food": 52,
+     "Fang": 1,
+     "Mimics": 8,
+     "Mooncalves": 32,
+     "Sages": 5,
+     "Shoal": 40
+    },
+    {
+     "tick": 2500,
+     "food": 29,
+     "Fang": 1,
+     "Mimics": 8,
+     "Mooncalves": 32,
+     "Sages": 5,
+     "Shoal": 39
+    },
+    {
+     "tick": 2550,
+     "food": 26,
+     "Fang": 1,
+     "Mimics": 8,
+     "Mooncalves": 32,
+     "Sages": 5,
+     "Shoal": 39
+    },
+    {
+     "tick": 2600,
+     "food": 24,
+     "Fang": 1,
+     "Mimics": 8,
+     "Mooncalves": 32,
+     "Sages": 5,
+     "Shoal": 39
+    },
+    {
+     "tick": 2650,
+     "food": 27,
+     "Fang": 1,
+     "Mimics": 8,
+     "Mooncalves": 30,
+     "Sages": 5,
+     "Shoal": 39
+    },
+    {
+     "tick": 2700,
+     "food": 28,
+     "Fang": 1,
+     "Mimics": 8,
+     "Mooncalves": 28,
+     "Sages": 5,
+     "Shoal": 38
+    },
+    {
+     "tick": 2750,
+     "food": 36,
+     "Fang": 1,
+     "Mimics": 6,
+     "Mooncalves": 27,
+     "Sages": 5,
+     "Shoal": 36
+    },
+    {
+     "tick": 2800,
+     "food": 32,
+     "Fang": 1,
+     "Mimics": 6,
+     "Mooncalves": 26,
+     "Sages": 5,
+     "Shoal": 35
+    },
+    {
+     "tick": 2850,
+     "food": 43,
+     "Fang": 0,
+     "Mimics": 6,
+     "Mooncalves": 24,
+     "Sages": 5,
+     "Shoal": 34
+    },
+    {
+     "tick": 2900,
+     "food": 50,
+     "Fang": 0,
+     "Mimics": 5,
+     "Mooncalves": 23,
+     "Sages": 5,
+     "Shoal": 33
+    },
+    {
+     "tick": 2950,
+     "food": 65,
+     "Fang": 0,
+     "Mimics": 5,
+     "Mooncalves": 22,
+     "Sages": 5,
+     "Shoal": 32
+    },
+    {
+     "tick": 3000,
+     "food": 70,
+     "Fang": 0,
+     "Mimics": 4,
+     "Mooncalves": 20,
+     "Sages": 5,
+     "Shoal": 30
+    },
+    {
+     "tick": 3050,
+     "food": 92,
+     "Fang": 0,
+     "Mimics": 4,
+     "Mooncalves": 19,
+     "Sages": 4,
+     "Shoal": 30
+    },
+    {
+     "tick": 3100,
+     "food": 105,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 17,
+     "Sages": 4,
+     "Shoal": 30
+    },
+    {
+     "tick": 3150,
+     "food": 128,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 17,
+     "Sages": 4,
+     "Shoal": 30
+    },
+    {
+     "tick": 3200,
+     "food": 144,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 15,
+     "Sages": 4,
+     "Shoal": 30
+    },
+    {
+     "tick": 3250,
+     "food": 170,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 14,
+     "Sages": 4,
+     "Shoal": 30
+    },
+    {
+     "tick": 3300,
+     "food": 190,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 15,
+     "Sages": 4,
+     "Shoal": 32
+    },
+    {
+     "tick": 3350,
+     "food": 188,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 15,
+     "Sages": 4,
+     "Shoal": 33
+    },
+    {
+     "tick": 3400,
+     "food": 214,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 15,
+     "Sages": 4,
+     "Shoal": 33
+    },
+    {
+     "tick": 3450,
+     "food": 214,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 16,
+     "Sages": 4,
+     "Shoal": 35
+    },
+    {
+     "tick": 3500,
+     "food": 220,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 18,
+     "Sages": 4,
+     "Shoal": 38
+    },
+    {
+     "tick": 3550,
+     "food": 213,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 21,
+     "Sages": 5,
+     "Shoal": 40
+    },
+    {
+     "tick": 3600,
+     "food": 180,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 22,
+     "Sages": 6,
+     "Shoal": 40
+    },
+    {
+     "tick": 3650,
+     "food": 162,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 22,
+     "Sages": 7,
+     "Shoal": 43
+    },
+    {
+     "tick": 3700,
+     "food": 132,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 22,
+     "Sages": 7,
+     "Shoal": 45
+    },
+    {
+     "tick": 3750,
+     "food": 115,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 22,
+     "Sages": 7,
+     "Shoal": 46
+    },
+    {
+     "tick": 3800,
+     "food": 92,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 23,
+     "Sages": 7,
+     "Shoal": 46
+    },
+    {
+     "tick": 3850,
+     "food": 80,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 23,
+     "Sages": 7,
+     "Shoal": 47
+    },
+    {
+     "tick": 3900,
+     "food": 70,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 24,
+     "Sages": 7,
+     "Shoal": 49
+    },
+    {
+     "tick": 3950,
+     "food": 55,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 24,
+     "Sages": 7,
+     "Shoal": 49
+    },
+    {
+     "tick": 4000,
+     "food": 46,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 24,
+     "Sages": 7,
+     "Shoal": 49
+    },
+    {
+     "tick": 4050,
+     "food": 39,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 20,
+     "Sages": 4,
+     "Shoal": 40
+    },
+    {
+     "tick": 4100,
+     "food": 41,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 20,
+     "Sages": 4,
+     "Shoal": 40
+    },
+    {
+     "tick": 4150,
+     "food": 39,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 20,
+     "Sages": 4,
+     "Shoal": 38
+    },
+    {
+     "tick": 4200,
+     "food": 35,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 20,
+     "Sages": 4,
+     "Shoal": 37
+    },
+    {
+     "tick": 4250,
+     "food": 44,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 20,
+     "Sages": 4,
+     "Shoal": 37
+    },
+    {
+     "tick": 4300,
+     "food": 51,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 20,
+     "Sages": 4,
+     "Shoal": 36
+    },
+    {
+     "tick": 4350,
+     "food": 55,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 19,
+     "Sages": 4,
+     "Shoal": 34
+    },
+    {
+     "tick": 4400,
+     "food": 70,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 18,
+     "Sages": 4,
+     "Shoal": 34
+    },
+    {
+     "tick": 4450,
+     "food": 85,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 17,
+     "Sages": 4,
+     "Shoal": 32
+    },
+    {
+     "tick": 4500,
+     "food": 104,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 13,
+     "Sages": 4,
+     "Shoal": 28
+    },
+    {
+     "tick": 4550,
+     "food": 126,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 13,
+     "Sages": 4,
+     "Shoal": 26
+    },
+    {
+     "tick": 4600,
+     "food": 155,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 13,
+     "Sages": 4,
+     "Shoal": 27
+    },
+    {
+     "tick": 4650,
+     "food": 177,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 12,
+     "Sages": 4,
+     "Shoal": 27
+    },
+    {
+     "tick": 4700,
+     "food": 197,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 12,
+     "Sages": 4,
+     "Shoal": 28
+    },
+    {
+     "tick": 4750,
+     "food": 211,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 13,
+     "Sages": 5,
+     "Shoal": 29
+    },
+    {
+     "tick": 4800,
+     "food": 211,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 13,
+     "Sages": 5,
+     "Shoal": 31
+    },
+    {
+     "tick": 4850,
+     "food": 220,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 14,
+     "Sages": 6,
+     "Shoal": 34
+    },
+    {
+     "tick": 4900,
+     "food": 240,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 15,
+     "Sages": 6,
+     "Shoal": 38
+    },
+    {
+     "tick": 4950,
+     "food": 233,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 16,
+     "Sages": 6,
+     "Shoal": 39
+    },
+    {
+     "tick": 5000,
+     "food": 223,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 16,
+     "Sages": 6,
+     "Shoal": 43
+    },
+    {
+     "tick": 5050,
+     "food": 176,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 17,
+     "Sages": 7,
+     "Shoal": 47
+    },
+    {
+     "tick": 5100,
+     "food": 159,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 20,
+     "Sages": 8,
+     "Shoal": 51
+    },
+    {
+     "tick": 5150,
+     "food": 134,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 22,
+     "Sages": 9,
+     "Shoal": 54
+    },
+    {
+     "tick": 5200,
+     "food": 95,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 24,
+     "Sages": 10,
+     "Shoal": 56
+    },
+    {
+     "tick": 5250,
+     "food": 91,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 26,
+     "Sages": 10,
+     "Shoal": 57
+    },
+    {
+     "tick": 5300,
+     "food": 69,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 26,
+     "Sages": 10,
+     "Shoal": 57
+    },
+    {
+     "tick": 5350,
+     "food": 54,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 26,
+     "Sages": 10,
+     "Shoal": 57
+    },
+    {
+     "tick": 5400,
+     "food": 41,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 26,
+     "Sages": 10,
+     "Shoal": 57
+    },
+    {
+     "tick": 5450,
+     "food": 37,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 26,
+     "Sages": 10,
+     "Shoal": 57
+    },
+    {
+     "tick": 5500,
+     "food": 40,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 26,
+     "Sages": 10,
+     "Shoal": 56
+    },
+    {
+     "tick": 5550,
+     "food": 32,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 24,
+     "Sages": 10,
+     "Shoal": 56
+    },
+    {
+     "tick": 5600,
+     "food": 27,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 23,
+     "Sages": 10,
+     "Shoal": 56
+    },
+    {
+     "tick": 5650,
+     "food": 29,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 22,
+     "Sages": 9,
+     "Shoal": 55
+    },
+    {
+     "tick": 5700,
+     "food": 38,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 21,
+     "Sages": 8,
+     "Shoal": 51
+    },
+    {
+     "tick": 5750,
+     "food": 42,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 19,
+     "Sages": 8,
+     "Shoal": 50
+    },
+    {
+     "tick": 5800,
+     "food": 39,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 17,
+     "Sages": 7,
+     "Shoal": 48
+    },
+    {
+     "tick": 5850,
+     "food": 56,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 15,
+     "Sages": 6,
+     "Shoal": 45
+    },
+    {
+     "tick": 5900,
+     "food": 54,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 13,
+     "Sages": 6,
+     "Shoal": 44
+    },
+    {
+     "tick": 5950,
+     "food": 68,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 13,
+     "Sages": 6,
+     "Shoal": 43
+    },
+    {
+     "tick": 6000,
+     "food": 85,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 12,
+     "Sages": 6,
+     "Shoal": 42
+    },
+    {
+     "tick": 6050,
+     "food": 101,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 11,
+     "Sages": 5,
+     "Shoal": 41
+    },
+    {
+     "tick": 6100,
+     "food": 107,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 9,
+     "Sages": 5,
+     "Shoal": 38
+    },
+    {
+     "tick": 6150,
+     "food": 128,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 9,
+     "Sages": 5,
+     "Shoal": 36
+    },
+    {
+     "tick": 6200,
+     "food": 161,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 9,
+     "Sages": 5,
+     "Shoal": 35
+    },
+    {
+     "tick": 6250,
+     "food": 196,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 9,
+     "Sages": 5,
+     "Shoal": 35
+    },
+    {
+     "tick": 6300,
+     "food": 219,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 9,
+     "Sages": 5,
+     "Shoal": 35
+    },
+    {
+     "tick": 6350,
+     "food": 237,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 11,
+     "Sages": 6,
+     "Shoal": 36
+    },
+    {
+     "tick": 6400,
+     "food": 246,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 10,
+     "Sages": 6,
+     "Shoal": 40
+    },
+    {
+     "tick": 6450,
+     "food": 242,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 11,
+     "Sages": 7,
+     "Shoal": 43
+    },
+    {
+     "tick": 6500,
+     "food": 230,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 11,
+     "Sages": 8,
+     "Shoal": 45
+    },
+    {
+     "tick": 6550,
+     "food": 214,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 12,
+     "Sages": 8,
+     "Shoal": 50
+    },
+    {
+     "tick": 6600,
+     "food": 194,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 14,
+     "Sages": 8,
+     "Shoal": 54
+    },
+    {
+     "tick": 6650,
+     "food": 182,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 15,
+     "Sages": 8,
+     "Shoal": 56
+    },
+    {
+     "tick": 6700,
+     "food": 132,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 15,
+     "Sages": 9,
+     "Shoal": 58
+    },
+    {
+     "tick": 6750,
+     "food": 111,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 15,
+     "Sages": 9,
+     "Shoal": 60
+    },
+    {
+     "tick": 6800,
+     "food": 79,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 15,
+     "Sages": 9,
+     "Shoal": 61
+    },
+    {
+     "tick": 6850,
+     "food": 51,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 15,
+     "Sages": 9,
+     "Shoal": 61
+    },
+    {
+     "tick": 6900,
+     "food": 47,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 15,
+     "Sages": 9,
+     "Shoal": 61
+    },
+    {
+     "tick": 6950,
+     "food": 41,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 16,
+     "Sages": 9,
+     "Shoal": 61
+    },
+    {
+     "tick": 7000,
+     "food": 37,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 16,
+     "Sages": 9,
+     "Shoal": 61
+    },
+    {
+     "tick": 7050,
+     "food": 36,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 16,
+     "Sages": 9,
+     "Shoal": 61
+    },
+    {
+     "tick": 7100,
+     "food": 42,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 16,
+     "Sages": 9,
+     "Shoal": 61
+    },
+    {
+     "tick": 7150,
+     "food": 41,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 16,
+     "Sages": 9,
+     "Shoal": 61
+    },
+    {
+     "tick": 7200,
+     "food": 38,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 16,
+     "Sages": 8,
+     "Shoal": 59
+    },
+    {
+     "tick": 7250,
+     "food": 36,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 16,
+     "Sages": 8,
+     "Shoal": 58
+    },
+    {
+     "tick": 7300,
+     "food": 37,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 14,
+     "Sages": 8,
+     "Shoal": 57
+    },
+    {
+     "tick": 7350,
+     "food": 50,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 13,
+     "Sages": 8,
+     "Shoal": 54
+    },
+    {
+     "tick": 7400,
+     "food": 54,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 11,
+     "Sages": 8,
+     "Shoal": 53
+    },
+    {
+     "tick": 7450,
+     "food": 71,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 10,
+     "Sages": 7,
+     "Shoal": 50
+    },
+    {
+     "tick": 7500,
+     "food": 78,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 10,
+     "Sages": 6,
+     "Shoal": 44
+    },
+    {
+     "tick": 7550,
+     "food": 90,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 10,
+     "Sages": 4,
+     "Shoal": 43
+    },
+    {
+     "tick": 7600,
+     "food": 112,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 8,
+     "Sages": 4,
+     "Shoal": 41
+    },
+    {
+     "tick": 7650,
+     "food": 141,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 8,
+     "Sages": 4,
+     "Shoal": 39
+    },
+    {
+     "tick": 7700,
+     "food": 165,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 8,
+     "Sages": 4,
+     "Shoal": 37
+    },
+    {
+     "tick": 7750,
+     "food": 198,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 8,
+     "Sages": 4,
+     "Shoal": 38
+    },
+    {
+     "tick": 7800,
+     "food": 218,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 8,
+     "Sages": 4,
+     "Shoal": 38
+    },
+    {
+     "tick": 7850,
+     "food": 222,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 9,
+     "Sages": 4,
+     "Shoal": 44
+    },
+    {
+     "tick": 7900,
+     "food": 222,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 9,
+     "Sages": 5,
+     "Shoal": 46
+    },
+    {
+     "tick": 7950,
+     "food": 207,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 10,
+     "Sages": 5,
+     "Shoal": 50
+    },
+    {
+     "tick": 8000,
+     "food": 196,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 10,
+     "Sages": 5,
+     "Shoal": 54
+    }
+   ]
+  },
+  {
+   "seed": 3,
+   "counts": {
+    "Fang": 0,
+    "Mimics": 0,
+    "Mooncalves": 24,
+    "Sages": 13,
+    "Shoal": 19
+   },
+   "stats": {
+    "Fang": {
+     "born": 20,
+     "died": 20,
+     "starved": 20,
+     "eaten": 0,
+     "oldAge": 0,
+     "kills": 0,
+     "peak": 20,
+     "extinctAt": 3599
+    },
+    "Mimics": {
+     "born": 23,
+     "died": 23,
+     "starved": 19,
+     "eaten": 0,
+     "oldAge": 4,
+     "kills": 0,
+     "peak": 22,
+     "extinctAt": 5846
+    },
+    "Mooncalves": {
+     "born": 107,
+     "died": 83,
+     "starved": 63,
+     "eaten": 0,
+     "oldAge": 20,
+     "kills": 0,
+     "peak": 42,
+     "extinctAt": null
+    },
+    "Sages": {
+     "born": 52,
+     "died": 39,
+     "starved": 30,
+     "eaten": 0,
+     "oldAge": 9,
+     "kills": 0,
+     "peak": 20,
+     "extinctAt": null
+    },
+    "Shoal": {
+     "born": 90,
+     "died": 71,
+     "starved": 57,
+     "eaten": 0,
+     "oldAge": 14,
+     "kills": 0,
+     "peak": 31,
+     "extinctAt": null
+    }
+   },
+   "traits": {
+    "Fang": null,
+    "Mimics": null,
+    "Mooncalves": {
+     "speed": 1.62,
+     "size": 2.97,
+     "sense": 70.48,
+     "maxGen": 5
+    },
+    "Sages": {
+     "speed": 1.6,
+     "size": 1.2,
+     "sense": 78.55,
+     "maxGen": 5
+    },
+    "Shoal": {
+     "speed": 1.1,
+     "size": 1.31,
+     "sense": 75.69,
+     "maxGen": 7
+    }
+   },
+   "events": [
+    {
+     "tick": 3599,
+     "text": "Fang went extinct"
+    },
+    {
+     "tick": 5846,
+     "text": "Mimics went extinct"
+    }
+   ],
+   "history": [
+    {
+     "tick": 50,
+     "food": 147,
+     "Fang": 20,
+     "Mimics": 20,
+     "Mooncalves": 20,
+     "Sages": 20,
+     "Shoal": 20
+    },
+    {
+     "tick": 100,
+     "food": 107,
+     "Fang": 20,
+     "Mimics": 20,
+     "Mooncalves": 20,
+     "Sages": 20,
+     "Shoal": 20
+    },
+    {
+     "tick": 150,
+     "food": 85,
+     "Fang": 20,
+     "Mimics": 20,
+     "Mooncalves": 21,
+     "Sages": 20,
+     "Shoal": 23
+    },
+    {
+     "tick": 200,
+     "food": 88,
+     "Fang": 20,
+     "Mimics": 20,
+     "Mooncalves": 21,
+     "Sages": 20,
+     "Shoal": 23
+    },
+    {
+     "tick": 250,
+     "food": 100,
+     "Fang": 20,
+     "Mimics": 20,
+     "Mooncalves": 21,
+     "Sages": 20,
+     "Shoal": 23
+    },
+    {
+     "tick": 300,
+     "food": 103,
+     "Fang": 20,
+     "Mimics": 20,
+     "Mooncalves": 22,
+     "Sages": 20,
+     "Shoal": 23
+    },
+    {
+     "tick": 350,
+     "food": 108,
+     "Fang": 20,
+     "Mimics": 21,
+     "Mooncalves": 22,
+     "Sages": 20,
+     "Shoal": 23
+    },
+    {
+     "tick": 400,
+     "food": 98,
+     "Fang": 20,
+     "Mimics": 21,
+     "Mooncalves": 22,
+     "Sages": 20,
+     "Shoal": 24
+    },
+    {
+     "tick": 450,
+     "food": 99,
+     "Fang": 20,
+     "Mimics": 21,
+     "Mooncalves": 22,
+     "Sages": 20,
+     "Shoal": 25
+    },
+    {
+     "tick": 500,
+     "food": 94,
+     "Fang": 20,
+     "Mimics": 22,
+     "Mooncalves": 23,
+     "Sages": 20,
+     "Shoal": 25
+    },
+    {
+     "tick": 550,
+     "food": 91,
+     "Fang": 20,
+     "Mimics": 22,
+     "Mooncalves": 24,
+     "Sages": 20,
+     "Shoal": 25
+    },
+    {
+     "tick": 600,
+     "food": 96,
+     "Fang": 20,
+     "Mimics": 22,
+     "Mooncalves": 24,
+     "Sages": 20,
+     "Shoal": 25
+    },
+    {
+     "tick": 650,
+     "food": 83,
+     "Fang": 20,
+     "Mimics": 22,
+     "Mooncalves": 24,
+     "Sages": 20,
+     "Shoal": 25
+    },
+    {
+     "tick": 700,
+     "food": 75,
+     "Fang": 19,
+     "Mimics": 22,
+     "Mooncalves": 25,
+     "Sages": 20,
+     "Shoal": 25
+    },
+    {
+     "tick": 750,
+     "food": 55,
+     "Fang": 18,
+     "Mimics": 22,
+     "Mooncalves": 25,
+     "Sages": 20,
+     "Shoal": 25
+    },
+    {
+     "tick": 800,
+     "food": 55,
+     "Fang": 18,
+     "Mimics": 21,
+     "Mooncalves": 25,
+     "Sages": 17,
+     "Shoal": 25
+    },
+    {
+     "tick": 850,
+     "food": 56,
+     "Fang": 18,
+     "Mimics": 21,
+     "Mooncalves": 25,
+     "Sages": 17,
+     "Shoal": 24
+    },
+    {
+     "tick": 900,
+     "food": 43,
+     "Fang": 17,
+     "Mimics": 20,
+     "Mooncalves": 25,
+     "Sages": 16,
+     "Shoal": 24
+    },
+    {
+     "tick": 950,
+     "food": 47,
+     "Fang": 15,
+     "Mimics": 18,
+     "Mooncalves": 24,
+     "Sages": 13,
+     "Shoal": 21
+    },
+    {
+     "tick": 1000,
+     "food": 36,
+     "Fang": 14,
+     "Mimics": 16,
+     "Mooncalves": 24,
+     "Sages": 13,
+     "Shoal": 21
+    },
+    {
+     "tick": 1050,
+     "food": 39,
+     "Fang": 11,
+     "Mimics": 16,
+     "Mooncalves": 23,
+     "Sages": 12,
+     "Shoal": 21
+    },
+    {
+     "tick": 1100,
+     "food": 31,
+     "Fang": 10,
+     "Mimics": 15,
+     "Mooncalves": 22,
+     "Sages": 11,
+     "Shoal": 19
+    },
+    {
+     "tick": 1150,
+     "food": 35,
+     "Fang": 8,
+     "Mimics": 15,
+     "Mooncalves": 22,
+     "Sages": 11,
+     "Shoal": 18
+    },
+    {
+     "tick": 1200,
+     "food": 33,
+     "Fang": 8,
+     "Mimics": 13,
+     "Mooncalves": 21,
+     "Sages": 10,
+     "Shoal": 17
+    },
+    {
+     "tick": 1250,
+     "food": 37,
+     "Fang": 8,
+     "Mimics": 11,
+     "Mooncalves": 21,
+     "Sages": 9,
+     "Shoal": 16
+    },
+    {
+     "tick": 1300,
+     "food": 44,
+     "Fang": 5,
+     "Mimics": 10,
+     "Mooncalves": 18,
+     "Sages": 9,
+     "Shoal": 15
+    },
+    {
+     "tick": 1350,
+     "food": 64,
+     "Fang": 3,
+     "Mimics": 10,
+     "Mooncalves": 17,
+     "Sages": 8,
+     "Shoal": 15
+    },
+    {
+     "tick": 1400,
+     "food": 70,
+     "Fang": 3,
+     "Mimics": 7,
+     "Mooncalves": 16,
+     "Sages": 8,
+     "Shoal": 14
+    },
+    {
+     "tick": 1450,
+     "food": 85,
+     "Fang": 3,
+     "Mimics": 7,
+     "Mooncalves": 14,
+     "Sages": 7,
+     "Shoal": 14
+    },
+    {
+     "tick": 1500,
+     "food": 103,
+     "Fang": 3,
+     "Mimics": 6,
+     "Mooncalves": 14,
+     "Sages": 7,
+     "Shoal": 14
+    },
+    {
+     "tick": 1550,
+     "food": 108,
+     "Fang": 3,
+     "Mimics": 6,
+     "Mooncalves": 14,
+     "Sages": 7,
+     "Shoal": 12
+    },
+    {
+     "tick": 1600,
+     "food": 150,
+     "Fang": 3,
+     "Mimics": 6,
+     "Mooncalves": 14,
+     "Sages": 7,
+     "Shoal": 11
+    },
+    {
+     "tick": 1650,
+     "food": 185,
+     "Fang": 3,
+     "Mimics": 6,
+     "Mooncalves": 13,
+     "Sages": 7,
+     "Shoal": 11
+    },
+    {
+     "tick": 1700,
+     "food": 218,
+     "Fang": 3,
+     "Mimics": 6,
+     "Mooncalves": 13,
+     "Sages": 6,
+     "Shoal": 11
+    },
+    {
+     "tick": 1750,
+     "food": 256,
+     "Fang": 3,
+     "Mimics": 6,
+     "Mooncalves": 13,
+     "Sages": 7,
+     "Shoal": 11
+    },
+    {
+     "tick": 1800,
+     "food": 286,
+     "Fang": 3,
+     "Mimics": 6,
+     "Mooncalves": 14,
+     "Sages": 8,
+     "Shoal": 12
+    },
+    {
+     "tick": 1850,
+     "food": 317,
+     "Fang": 3,
+     "Mimics": 6,
+     "Mooncalves": 14,
+     "Sages": 8,
+     "Shoal": 12
+    },
+    {
+     "tick": 1900,
+     "food": 330,
+     "Fang": 3,
+     "Mimics": 6,
+     "Mooncalves": 15,
+     "Sages": 9,
+     "Shoal": 15
+    },
+    {
+     "tick": 1950,
+     "food": 330,
+     "Fang": 3,
+     "Mimics": 6,
+     "Mooncalves": 17,
+     "Sages": 10,
+     "Shoal": 16
+    },
+    {
+     "tick": 2000,
+     "food": 303,
+     "Fang": 3,
+     "Mimics": 6,
+     "Mooncalves": 18,
+     "Sages": 10,
+     "Shoal": 17
+    },
+    {
+     "tick": 2050,
+     "food": 295,
+     "Fang": 3,
+     "Mimics": 6,
+     "Mooncalves": 21,
+     "Sages": 12,
+     "Shoal": 17
+    },
+    {
+     "tick": 2100,
+     "food": 261,
+     "Fang": 3,
+     "Mimics": 6,
+     "Mooncalves": 23,
+     "Sages": 12,
+     "Shoal": 20
+    },
+    {
+     "tick": 2150,
+     "food": 203,
+     "Fang": 3,
+     "Mimics": 6,
+     "Mooncalves": 27,
+     "Sages": 12,
+     "Shoal": 21
+    },
+    {
+     "tick": 2200,
+     "food": 158,
+     "Fang": 3,
+     "Mimics": 6,
+     "Mooncalves": 28,
+     "Sages": 13,
+     "Shoal": 22
+    },
+    {
+     "tick": 2250,
+     "food": 118,
+     "Fang": 3,
+     "Mimics": 6,
+     "Mooncalves": 29,
+     "Sages": 13,
+     "Shoal": 23
+    },
+    {
+     "tick": 2300,
+     "food": 94,
+     "Fang": 3,
+     "Mimics": 6,
+     "Mooncalves": 29,
+     "Sages": 13,
+     "Shoal": 23
+    },
+    {
+     "tick": 2350,
+     "food": 71,
+     "Fang": 3,
+     "Mimics": 6,
+     "Mooncalves": 29,
+     "Sages": 13,
+     "Shoal": 23
+    },
+    {
+     "tick": 2400,
+     "food": 54,
+     "Fang": 3,
+     "Mimics": 6,
+     "Mooncalves": 33,
+     "Sages": 13,
+     "Shoal": 23
+    },
+    {
+     "tick": 2450,
+     "food": 45,
+     "Fang": 3,
+     "Mimics": 6,
+     "Mooncalves": 33,
+     "Sages": 13,
+     "Shoal": 23
+    },
+    {
+     "tick": 2500,
+     "food": 36,
+     "Fang": 3,
+     "Mimics": 6,
+     "Mooncalves": 33,
+     "Sages": 13,
+     "Shoal": 24
+    },
+    {
+     "tick": 2550,
+     "food": 27,
+     "Fang": 3,
+     "Mimics": 6,
+     "Mooncalves": 33,
+     "Sages": 13,
+     "Shoal": 24
+    },
+    {
+     "tick": 2600,
+     "food": 25,
+     "Fang": 3,
+     "Mimics": 6,
+     "Mooncalves": 33,
+     "Sages": 13,
+     "Shoal": 24
+    },
+    {
+     "tick": 2650,
+     "food": 25,
+     "Fang": 3,
+     "Mimics": 6,
+     "Mooncalves": 33,
+     "Sages": 12,
+     "Shoal": 24
+    },
+    {
+     "tick": 2700,
+     "food": 27,
+     "Fang": 3,
+     "Mimics": 6,
+     "Mooncalves": 33,
+     "Sages": 12,
+     "Shoal": 24
+    },
+    {
+     "tick": 2750,
+     "food": 30,
+     "Fang": 3,
+     "Mimics": 6,
+     "Mooncalves": 28,
+     "Sages": 12,
+     "Shoal": 24
+    },
+    {
+     "tick": 2800,
+     "food": 32,
+     "Fang": 3,
+     "Mimics": 6,
+     "Mooncalves": 27,
+     "Sages": 12,
+     "Shoal": 23
+    },
+    {
+     "tick": 2850,
+     "food": 45,
+     "Fang": 3,
+     "Mimics": 6,
+     "Mooncalves": 25,
+     "Sages": 12,
+     "Shoal": 22
+    },
+    {
+     "tick": 2900,
+     "food": 60,
+     "Fang": 3,
+     "Mimics": 6,
+     "Mooncalves": 23,
+     "Sages": 12,
+     "Shoal": 21
+    },
+    {
+     "tick": 2950,
+     "food": 73,
+     "Fang": 3,
+     "Mimics": 6,
+     "Mooncalves": 22,
+     "Sages": 12,
+     "Shoal": 20
+    },
+    {
+     "tick": 3000,
+     "food": 83,
+     "Fang": 3,
+     "Mimics": 6,
+     "Mooncalves": 21,
+     "Sages": 12,
+     "Shoal": 20
+    },
+    {
+     "tick": 3050,
+     "food": 95,
+     "Fang": 2,
+     "Mimics": 6,
+     "Mooncalves": 20,
+     "Sages": 11,
+     "Shoal": 17
+    },
+    {
+     "tick": 3100,
+     "food": 110,
+     "Fang": 1,
+     "Mimics": 6,
+     "Mooncalves": 19,
+     "Sages": 11,
+     "Shoal": 17
+    },
+    {
+     "tick": 3150,
+     "food": 136,
+     "Fang": 1,
+     "Mimics": 6,
+     "Mooncalves": 20,
+     "Sages": 11,
+     "Shoal": 17
+    },
+    {
+     "tick": 3200,
+     "food": 162,
+     "Fang": 1,
+     "Mimics": 6,
+     "Mooncalves": 20,
+     "Sages": 11,
+     "Shoal": 17
+    },
+    {
+     "tick": 3250,
+     "food": 184,
+     "Fang": 1,
+     "Mimics": 6,
+     "Mooncalves": 20,
+     "Sages": 10,
+     "Shoal": 17
+    },
+    {
+     "tick": 3300,
+     "food": 202,
+     "Fang": 1,
+     "Mimics": 6,
+     "Mooncalves": 20,
+     "Sages": 10,
+     "Shoal": 19
+    },
+    {
+     "tick": 3350,
+     "food": 211,
+     "Fang": 1,
+     "Mimics": 6,
+     "Mooncalves": 21,
+     "Sages": 10,
+     "Shoal": 19
+    },
+    {
+     "tick": 3400,
+     "food": 219,
+     "Fang": 1,
+     "Mimics": 6,
+     "Mooncalves": 22,
+     "Sages": 10,
+     "Shoal": 19
+    },
+    {
+     "tick": 3450,
+     "food": 205,
+     "Fang": 1,
+     "Mimics": 6,
+     "Mooncalves": 22,
+     "Sages": 10,
+     "Shoal": 20
+    },
+    {
+     "tick": 3500,
+     "food": 196,
+     "Fang": 1,
+     "Mimics": 6,
+     "Mooncalves": 22,
+     "Sages": 11,
+     "Shoal": 22
+    },
+    {
+     "tick": 3550,
+     "food": 194,
+     "Fang": 1,
+     "Mimics": 6,
+     "Mooncalves": 23,
+     "Sages": 12,
+     "Shoal": 23
+    },
+    {
+     "tick": 3600,
+     "food": 194,
+     "Fang": 0,
+     "Mimics": 6,
+     "Mooncalves": 25,
+     "Sages": 12,
+     "Shoal": 23
+    },
+    {
+     "tick": 3650,
+     "food": 179,
+     "Fang": 0,
+     "Mimics": 6,
+     "Mooncalves": 25,
+     "Sages": 12,
+     "Shoal": 24
+    },
+    {
+     "tick": 3700,
+     "food": 165,
+     "Fang": 0,
+     "Mimics": 6,
+     "Mooncalves": 26,
+     "Sages": 13,
+     "Shoal": 24
+    },
+    {
+     "tick": 3750,
+     "food": 128,
+     "Fang": 0,
+     "Mimics": 6,
+     "Mooncalves": 27,
+     "Sages": 13,
+     "Shoal": 25
+    },
+    {
+     "tick": 3800,
+     "food": 111,
+     "Fang": 0,
+     "Mimics": 6,
+     "Mooncalves": 27,
+     "Sages": 14,
+     "Shoal": 25
+    },
+    {
+     "tick": 3850,
+     "food": 92,
+     "Fang": 0,
+     "Mimics": 5,
+     "Mooncalves": 28,
+     "Sages": 14,
+     "Shoal": 25
+    },
+    {
+     "tick": 3900,
+     "food": 75,
+     "Fang": 0,
+     "Mimics": 5,
+     "Mooncalves": 29,
+     "Sages": 14,
+     "Shoal": 25
+    },
+    {
+     "tick": 3950,
+     "food": 65,
+     "Fang": 0,
+     "Mimics": 5,
+     "Mooncalves": 30,
+     "Sages": 14,
+     "Shoal": 25
+    },
+    {
+     "tick": 4000,
+     "food": 63,
+     "Fang": 0,
+     "Mimics": 5,
+     "Mooncalves": 30,
+     "Sages": 14,
+     "Shoal": 25
+    },
+    {
+     "tick": 4050,
+     "food": 79,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 21,
+     "Sages": 10,
+     "Shoal": 17
+    },
+    {
+     "tick": 4100,
+     "food": 77,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 21,
+     "Sages": 9,
+     "Shoal": 17
+    },
+    {
+     "tick": 4150,
+     "food": 66,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 21,
+     "Sages": 9,
+     "Shoal": 15
+    },
+    {
+     "tick": 4200,
+     "food": 58,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 21,
+     "Sages": 9,
+     "Shoal": 15
+    },
+    {
+     "tick": 4250,
+     "food": 64,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 21,
+     "Sages": 9,
+     "Shoal": 15
+    },
+    {
+     "tick": 4300,
+     "food": 73,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 21,
+     "Sages": 8,
+     "Shoal": 15
+    },
+    {
+     "tick": 4350,
+     "food": 89,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 20,
+     "Sages": 7,
+     "Shoal": 14
+    },
+    {
+     "tick": 4400,
+     "food": 101,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 20,
+     "Sages": 7,
+     "Shoal": 13
+    },
+    {
+     "tick": 4450,
+     "food": 115,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 20,
+     "Sages": 7,
+     "Shoal": 13
+    },
+    {
+     "tick": 4500,
+     "food": 140,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 20,
+     "Sages": 7,
+     "Shoal": 12
+    },
+    {
+     "tick": 4550,
+     "food": 148,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 20,
+     "Sages": 7,
+     "Shoal": 11
+    },
+    {
+     "tick": 4600,
+     "food": 171,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 20,
+     "Sages": 9,
+     "Shoal": 11
+    },
+    {
+     "tick": 4650,
+     "food": 182,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 21,
+     "Sages": 10,
+     "Shoal": 11
+    },
+    {
+     "tick": 4700,
+     "food": 185,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 23,
+     "Sages": 12,
+     "Shoal": 12
+    },
+    {
+     "tick": 4750,
+     "food": 203,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 23,
+     "Sages": 12,
+     "Shoal": 13
+    },
+    {
+     "tick": 4800,
+     "food": 212,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 24,
+     "Sages": 12,
+     "Shoal": 13
+    },
+    {
+     "tick": 4850,
+     "food": 238,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 25,
+     "Sages": 12,
+     "Shoal": 14
+    },
+    {
+     "tick": 4900,
+     "food": 256,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 26,
+     "Sages": 12,
+     "Shoal": 15
+    },
+    {
+     "tick": 4950,
+     "food": 269,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 28,
+     "Sages": 13,
+     "Shoal": 16
+    },
+    {
+     "tick": 5000,
+     "food": 252,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 30,
+     "Sages": 12,
+     "Shoal": 16
+    },
+    {
+     "tick": 5050,
+     "food": 214,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 35,
+     "Sages": 13,
+     "Shoal": 20
+    },
+    {
+     "tick": 5100,
+     "food": 168,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 37,
+     "Sages": 14,
+     "Shoal": 23
+    },
+    {
+     "tick": 5150,
+     "food": 140,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 38,
+     "Sages": 14,
+     "Shoal": 24
+    },
+    {
+     "tick": 5200,
+     "food": 135,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 38,
+     "Sages": 14,
+     "Shoal": 26
+    },
+    {
+     "tick": 5250,
+     "food": 119,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 38,
+     "Sages": 14,
+     "Shoal": 26
+    },
+    {
+     "tick": 5300,
+     "food": 83,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 40,
+     "Sages": 14,
+     "Shoal": 26
+    },
+    {
+     "tick": 5350,
+     "food": 68,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 41,
+     "Sages": 14,
+     "Shoal": 25
+    },
+    {
+     "tick": 5400,
+     "food": 49,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 41,
+     "Sages": 14,
+     "Shoal": 25
+    },
+    {
+     "tick": 5450,
+     "food": 39,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 42,
+     "Sages": 14,
+     "Shoal": 25
+    },
+    {
+     "tick": 5500,
+     "food": 31,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 41,
+     "Sages": 14,
+     "Shoal": 25
+    },
+    {
+     "tick": 5550,
+     "food": 33,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 41,
+     "Sages": 14,
+     "Shoal": 25
+    },
+    {
+     "tick": 5600,
+     "food": 41,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 38,
+     "Sages": 14,
+     "Shoal": 23
+    },
+    {
+     "tick": 5650,
+     "food": 32,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 37,
+     "Sages": 14,
+     "Shoal": 22
+    },
+    {
+     "tick": 5700,
+     "food": 38,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 35,
+     "Sages": 14,
+     "Shoal": 22
+    },
+    {
+     "tick": 5750,
+     "food": 45,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 34,
+     "Sages": 13,
+     "Shoal": 22
+    },
+    {
+     "tick": 5800,
+     "food": 51,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 29,
+     "Sages": 12,
+     "Shoal": 21
+    },
+    {
+     "tick": 5850,
+     "food": 58,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 25,
+     "Sages": 12,
+     "Shoal": 19
+    },
+    {
+     "tick": 5900,
+     "food": 70,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 24,
+     "Sages": 11,
+     "Shoal": 13
+    },
+    {
+     "tick": 5950,
+     "food": 78,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 23,
+     "Sages": 10,
+     "Shoal": 10
+    },
+    {
+     "tick": 6000,
+     "food": 95,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 23,
+     "Sages": 10,
+     "Shoal": 9
+    },
+    {
+     "tick": 6050,
+     "food": 118,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 23,
+     "Sages": 9,
+     "Shoal": 9
+    },
+    {
+     "tick": 6100,
+     "food": 150,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 20,
+     "Sages": 10,
+     "Shoal": 8
+    },
+    {
+     "tick": 6150,
+     "food": 184,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 16,
+     "Sages": 10,
+     "Shoal": 8
+    },
+    {
+     "tick": 6200,
+     "food": 213,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 16,
+     "Sages": 10,
+     "Shoal": 8
+    },
+    {
+     "tick": 6250,
+     "food": 244,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 16,
+     "Sages": 10,
+     "Shoal": 9
+    },
+    {
+     "tick": 6300,
+     "food": 277,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 17,
+     "Sages": 10,
+     "Shoal": 9
+    },
+    {
+     "tick": 6350,
+     "food": 304,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 18,
+     "Sages": 11,
+     "Shoal": 11
+    },
+    {
+     "tick": 6400,
+     "food": 323,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 20,
+     "Sages": 11,
+     "Shoal": 12
+    },
+    {
+     "tick": 6450,
+     "food": 348,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 23,
+     "Sages": 12,
+     "Shoal": 14
+    },
+    {
+     "tick": 6500,
+     "food": 359,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 25,
+     "Sages": 13,
+     "Shoal": 15
+    },
+    {
+     "tick": 6550,
+     "food": 336,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 25,
+     "Sages": 13,
+     "Shoal": 17
+    },
+    {
+     "tick": 6600,
+     "food": 298,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 27,
+     "Sages": 14,
+     "Shoal": 20
+    },
+    {
+     "tick": 6650,
+     "food": 272,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 29,
+     "Sages": 14,
+     "Shoal": 22
+    },
+    {
+     "tick": 6700,
+     "food": 229,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 34,
+     "Sages": 16,
+     "Shoal": 23
+    },
+    {
+     "tick": 6750,
+     "food": 190,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 35,
+     "Sages": 17,
+     "Shoal": 26
+    },
+    {
+     "tick": 6800,
+     "food": 158,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 37,
+     "Sages": 17,
+     "Shoal": 28
+    },
+    {
+     "tick": 6850,
+     "food": 115,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 38,
+     "Sages": 16,
+     "Shoal": 29
+    },
+    {
+     "tick": 6900,
+     "food": 82,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 38,
+     "Sages": 16,
+     "Shoal": 31
+    },
+    {
+     "tick": 6950,
+     "food": 60,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 38,
+     "Sages": 16,
+     "Shoal": 31
+    },
+    {
+     "tick": 7000,
+     "food": 59,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 38,
+     "Sages": 16,
+     "Shoal": 31
+    },
+    {
+     "tick": 7050,
+     "food": 51,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 38,
+     "Sages": 16,
+     "Shoal": 31
+    },
+    {
+     "tick": 7100,
+     "food": 29,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 38,
+     "Sages": 16,
+     "Shoal": 31
+    },
+    {
+     "tick": 7150,
+     "food": 34,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 38,
+     "Sages": 15,
+     "Shoal": 29
+    },
+    {
+     "tick": 7200,
+     "food": 35,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 36,
+     "Sages": 15,
+     "Shoal": 29
+    },
+    {
+     "tick": 7250,
+     "food": 41,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 33,
+     "Sages": 15,
+     "Shoal": 29
+    },
+    {
+     "tick": 7300,
+     "food": 37,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 31,
+     "Sages": 15,
+     "Shoal": 27
+    },
+    {
+     "tick": 7350,
+     "food": 38,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 29,
+     "Sages": 15,
+     "Shoal": 25
+    },
+    {
+     "tick": 7400,
+     "food": 45,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 28,
+     "Sages": 14,
+     "Shoal": 22
+    },
+    {
+     "tick": 7450,
+     "food": 59,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 24,
+     "Sages": 14,
+     "Shoal": 20
+    },
+    {
+     "tick": 7500,
+     "food": 75,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 24,
+     "Sages": 14,
+     "Shoal": 19
+    },
+    {
+     "tick": 7550,
+     "food": 92,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 23,
+     "Sages": 13,
+     "Shoal": 19
+    },
+    {
+     "tick": 7600,
+     "food": 120,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 21,
+     "Sages": 13,
+     "Shoal": 16
+    },
+    {
+     "tick": 7650,
+     "food": 138,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 21,
+     "Sages": 13,
+     "Shoal": 16
+    },
+    {
+     "tick": 7700,
+     "food": 173,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 20,
+     "Sages": 13,
+     "Shoal": 15
+    },
+    {
+     "tick": 7750,
+     "food": 206,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 19,
+     "Sages": 12,
+     "Shoal": 15
+    },
+    {
+     "tick": 7800,
+     "food": 214,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 19,
+     "Sages": 11,
+     "Shoal": 15
+    },
+    {
+     "tick": 7850,
+     "food": 230,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 22,
+     "Sages": 11,
+     "Shoal": 15
+    },
+    {
+     "tick": 7900,
+     "food": 236,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 22,
+     "Sages": 12,
+     "Shoal": 15
+    },
+    {
+     "tick": 7950,
+     "food": 238,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 22,
+     "Sages": 13,
+     "Shoal": 15
+    },
+    {
+     "tick": 8000,
+     "food": 242,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 24,
+     "Sages": 13,
+     "Shoal": 19
+    }
+   ]
+  },
+  {
+   "seed": 4,
+   "counts": {
+    "Fang": 0,
+    "Mimics": 0,
+    "Mooncalves": 12,
+    "Sages": 4,
+    "Shoal": 48
+   },
+   "stats": {
+    "Fang": {
+     "born": 20,
+     "died": 20,
+     "starved": 20,
+     "eaten": 0,
+     "oldAge": 0,
+     "kills": 0,
+     "peak": 20,
+     "extinctAt": 1700
+    },
+    "Mimics": {
+     "born": 26,
+     "died": 26,
+     "starved": 25,
+     "eaten": 0,
+     "oldAge": 1,
+     "kills": 0,
+     "peak": 22,
+     "extinctAt": 4658
+    },
+    "Mooncalves": {
+     "born": 84,
+     "died": 72,
+     "starved": 57,
+     "eaten": 0,
+     "oldAge": 15,
+     "kills": 0,
+     "peak": 33,
+     "extinctAt": null
+    },
+    "Sages": {
+     "born": 38,
+     "died": 34,
+     "starved": 27,
+     "eaten": 0,
+     "oldAge": 7,
+     "kills": 0,
+     "peak": 21,
+     "extinctAt": null
+    },
+    "Shoal": {
+     "born": 132,
+     "died": 84,
+     "starved": 58,
+     "eaten": 0,
+     "oldAge": 26,
+     "kills": 0,
+     "peak": 61,
+     "extinctAt": null
+    }
+   },
+   "traits": {
+    "Fang": null,
+    "Mimics": null,
+    "Mooncalves": {
+     "speed": 1.61,
+     "size": 2.96,
+     "sense": 69.53,
+     "maxGen": 5
+    },
+    "Sages": {
+     "speed": 1.58,
+     "size": 1.19,
+     "sense": 80.27,
+     "maxGen": 3
+    },
+    "Shoal": {
+     "speed": 1.12,
+     "size": 1.3,
+     "sense": 75,
+     "maxGen": 7
+    }
+   },
+   "events": [
+    {
+     "tick": 1700,
+     "text": "Fang went extinct"
+    },
+    {
+     "tick": 4658,
+     "text": "Mimics went extinct"
+    }
+   ],
+   "history": [
+    {
+     "tick": 50,
+     "food": 152,
+     "Fang": 20,
+     "Mimics": 20,
+     "Mooncalves": 20,
+     "Sages": 20,
+     "Shoal": 20
+    },
+    {
+     "tick": 100,
+     "food": 110,
+     "Fang": 20,
+     "Mimics": 20,
+     "Mooncalves": 20,
+     "Sages": 20,
+     "Shoal": 20
+    },
+    {
+     "tick": 150,
+     "food": 94,
+     "Fang": 20,
+     "Mimics": 20,
+     "Mooncalves": 20,
+     "Sages": 20,
+     "Shoal": 21
+    },
+    {
+     "tick": 200,
+     "food": 99,
+     "Fang": 20,
+     "Mimics": 20,
+     "Mooncalves": 20,
+     "Sages": 20,
+     "Shoal": 22
+    },
+    {
+     "tick": 250,
+     "food": 98,
+     "Fang": 20,
+     "Mimics": 20,
+     "Mooncalves": 20,
+     "Sages": 21,
+     "Shoal": 22
+    },
+    {
+     "tick": 300,
+     "food": 96,
+     "Fang": 20,
+     "Mimics": 20,
+     "Mooncalves": 21,
+     "Sages": 21,
+     "Shoal": 22
+    },
+    {
+     "tick": 350,
+     "food": 106,
+     "Fang": 20,
+     "Mimics": 20,
+     "Mooncalves": 22,
+     "Sages": 21,
+     "Shoal": 22
+    },
+    {
+     "tick": 400,
+     "food": 114,
+     "Fang": 20,
+     "Mimics": 22,
+     "Mooncalves": 22,
+     "Sages": 21,
+     "Shoal": 22
+    },
+    {
+     "tick": 450,
+     "food": 106,
+     "Fang": 20,
+     "Mimics": 22,
+     "Mooncalves": 22,
+     "Sages": 21,
+     "Shoal": 24
+    },
+    {
+     "tick": 500,
+     "food": 100,
+     "Fang": 20,
+     "Mimics": 22,
+     "Mooncalves": 22,
+     "Sages": 21,
+     "Shoal": 24
+    },
+    {
+     "tick": 550,
+     "food": 101,
+     "Fang": 20,
+     "Mimics": 22,
+     "Mooncalves": 22,
+     "Sages": 20,
+     "Shoal": 25
+    },
+    {
+     "tick": 600,
+     "food": 91,
+     "Fang": 20,
+     "Mimics": 22,
+     "Mooncalves": 22,
+     "Sages": 20,
+     "Shoal": 25
+    },
+    {
+     "tick": 650,
+     "food": 86,
+     "Fang": 20,
+     "Mimics": 22,
+     "Mooncalves": 23,
+     "Sages": 20,
+     "Shoal": 25
+    },
+    {
+     "tick": 700,
+     "food": 80,
+     "Fang": 20,
+     "Mimics": 21,
+     "Mooncalves": 23,
+     "Sages": 20,
+     "Shoal": 25
+    },
+    {
+     "tick": 750,
+     "food": 66,
+     "Fang": 20,
+     "Mimics": 20,
+     "Mooncalves": 23,
+     "Sages": 20,
+     "Shoal": 25
+    },
+    {
+     "tick": 800,
+     "food": 55,
+     "Fang": 19,
+     "Mimics": 20,
+     "Mooncalves": 23,
+     "Sages": 20,
+     "Shoal": 24
+    },
+    {
+     "tick": 850,
+     "food": 53,
+     "Fang": 18,
+     "Mimics": 18,
+     "Mooncalves": 24,
+     "Sages": 19,
+     "Shoal": 23
+    },
+    {
+     "tick": 900,
+     "food": 49,
+     "Fang": 17,
+     "Mimics": 17,
+     "Mooncalves": 24,
+     "Sages": 17,
+     "Shoal": 21
+    },
+    {
+     "tick": 950,
+     "food": 42,
+     "Fang": 17,
+     "Mimics": 17,
+     "Mooncalves": 24,
+     "Sages": 16,
+     "Shoal": 21
+    },
+    {
+     "tick": 1000,
+     "food": 42,
+     "Fang": 17,
+     "Mimics": 14,
+     "Mooncalves": 23,
+     "Sages": 15,
+     "Shoal": 21
+    },
+    {
+     "tick": 1050,
+     "food": 33,
+     "Fang": 15,
+     "Mimics": 14,
+     "Mooncalves": 22,
+     "Sages": 15,
+     "Shoal": 21
+    },
+    {
+     "tick": 1100,
+     "food": 42,
+     "Fang": 11,
+     "Mimics": 14,
+     "Mooncalves": 20,
+     "Sages": 13,
+     "Shoal": 20
+    },
+    {
+     "tick": 1150,
+     "food": 35,
+     "Fang": 9,
+     "Mimics": 14,
+     "Mooncalves": 20,
+     "Sages": 12,
+     "Shoal": 19
+    },
+    {
+     "tick": 1200,
+     "food": 41,
+     "Fang": 7,
+     "Mimics": 14,
+     "Mooncalves": 19,
+     "Sages": 10,
+     "Shoal": 19
+    },
+    {
+     "tick": 1250,
+     "food": 45,
+     "Fang": 5,
+     "Mimics": 13,
+     "Mooncalves": 18,
+     "Sages": 8,
+     "Shoal": 19
+    },
+    {
+     "tick": 1300,
+     "food": 41,
+     "Fang": 5,
+     "Mimics": 12,
+     "Mooncalves": 18,
+     "Sages": 8,
+     "Shoal": 19
+    },
+    {
+     "tick": 1350,
+     "food": 56,
+     "Fang": 5,
+     "Mimics": 12,
+     "Mooncalves": 18,
+     "Sages": 8,
+     "Shoal": 16
+    },
+    {
+     "tick": 1400,
+     "food": 70,
+     "Fang": 4,
+     "Mimics": 8,
+     "Mooncalves": 17,
+     "Sages": 8,
+     "Shoal": 17
+    },
+    {
+     "tick": 1450,
+     "food": 78,
+     "Fang": 3,
+     "Mimics": 7,
+     "Mooncalves": 16,
+     "Sages": 8,
+     "Shoal": 15
+    },
+    {
+     "tick": 1500,
+     "food": 87,
+     "Fang": 2,
+     "Mimics": 6,
+     "Mooncalves": 16,
+     "Sages": 8,
+     "Shoal": 15
+    },
+    {
+     "tick": 1550,
+     "food": 108,
+     "Fang": 1,
+     "Mimics": 5,
+     "Mooncalves": 15,
+     "Sages": 7,
+     "Shoal": 15
+    },
+    {
+     "tick": 1600,
+     "food": 139,
+     "Fang": 1,
+     "Mimics": 5,
+     "Mooncalves": 14,
+     "Sages": 7,
+     "Shoal": 15
+    },
+    {
+     "tick": 1650,
+     "food": 174,
+     "Fang": 1,
+     "Mimics": 5,
+     "Mooncalves": 14,
+     "Sages": 7,
+     "Shoal": 15
+    },
+    {
+     "tick": 1700,
+     "food": 197,
+     "Fang": 0,
+     "Mimics": 5,
+     "Mooncalves": 15,
+     "Sages": 7,
+     "Shoal": 15
+    },
+    {
+     "tick": 1750,
+     "food": 210,
+     "Fang": 0,
+     "Mimics": 5,
+     "Mooncalves": 15,
+     "Sages": 7,
+     "Shoal": 15
+    },
+    {
+     "tick": 1800,
+     "food": 226,
+     "Fang": 0,
+     "Mimics": 5,
+     "Mooncalves": 15,
+     "Sages": 7,
+     "Shoal": 16
+    },
+    {
+     "tick": 1850,
+     "food": 263,
+     "Fang": 0,
+     "Mimics": 5,
+     "Mooncalves": 15,
+     "Sages": 8,
+     "Shoal": 18
+    },
+    {
+     "tick": 1900,
+     "food": 273,
+     "Fang": 0,
+     "Mimics": 5,
+     "Mooncalves": 16,
+     "Sages": 8,
+     "Shoal": 18
+    },
+    {
+     "tick": 1950,
+     "food": 266,
+     "Fang": 0,
+     "Mimics": 6,
+     "Mooncalves": 19,
+     "Sages": 9,
+     "Shoal": 19
+    },
+    {
+     "tick": 2000,
+     "food": 263,
+     "Fang": 0,
+     "Mimics": 6,
+     "Mooncalves": 22,
+     "Sages": 9,
+     "Shoal": 24
+    },
+    {
+     "tick": 2050,
+     "food": 254,
+     "Fang": 0,
+     "Mimics": 7,
+     "Mooncalves": 24,
+     "Sages": 9,
+     "Shoal": 25
+    },
+    {
+     "tick": 2100,
+     "food": 229,
+     "Fang": 0,
+     "Mimics": 7,
+     "Mooncalves": 26,
+     "Sages": 10,
+     "Shoal": 30
+    },
+    {
+     "tick": 2150,
+     "food": 200,
+     "Fang": 0,
+     "Mimics": 8,
+     "Mooncalves": 26,
+     "Sages": 10,
+     "Shoal": 30
+    },
+    {
+     "tick": 2200,
+     "food": 172,
+     "Fang": 0,
+     "Mimics": 9,
+     "Mooncalves": 28,
+     "Sages": 10,
+     "Shoal": 30
+    },
+    {
+     "tick": 2250,
+     "food": 135,
+     "Fang": 0,
+     "Mimics": 9,
+     "Mooncalves": 30,
+     "Sages": 10,
+     "Shoal": 30
+    },
+    {
+     "tick": 2300,
+     "food": 96,
+     "Fang": 0,
+     "Mimics": 9,
+     "Mooncalves": 30,
+     "Sages": 10,
+     "Shoal": 33
+    },
+    {
+     "tick": 2350,
+     "food": 66,
+     "Fang": 0,
+     "Mimics": 9,
+     "Mooncalves": 31,
+     "Sages": 10,
+     "Shoal": 33
+    },
+    {
+     "tick": 2400,
+     "food": 50,
+     "Fang": 0,
+     "Mimics": 9,
+     "Mooncalves": 32,
+     "Sages": 10,
+     "Shoal": 33
+    },
+    {
+     "tick": 2450,
+     "food": 44,
+     "Fang": 0,
+     "Mimics": 9,
+     "Mooncalves": 33,
+     "Sages": 10,
+     "Shoal": 33
+    },
+    {
+     "tick": 2500,
+     "food": 42,
+     "Fang": 0,
+     "Mimics": 9,
+     "Mooncalves": 32,
+     "Sages": 10,
+     "Shoal": 33
+    },
+    {
+     "tick": 2550,
+     "food": 35,
+     "Fang": 0,
+     "Mimics": 9,
+     "Mooncalves": 32,
+     "Sages": 10,
+     "Shoal": 33
+    },
+    {
+     "tick": 2600,
+     "food": 37,
+     "Fang": 0,
+     "Mimics": 8,
+     "Mooncalves": 32,
+     "Sages": 10,
+     "Shoal": 33
+    },
+    {
+     "tick": 2650,
+     "food": 32,
+     "Fang": 0,
+     "Mimics": 8,
+     "Mooncalves": 30,
+     "Sages": 10,
+     "Shoal": 33
+    },
+    {
+     "tick": 2700,
+     "food": 35,
+     "Fang": 0,
+     "Mimics": 7,
+     "Mooncalves": 30,
+     "Sages": 10,
+     "Shoal": 32
+    },
+    {
+     "tick": 2750,
+     "food": 39,
+     "Fang": 0,
+     "Mimics": 7,
+     "Mooncalves": 28,
+     "Sages": 10,
+     "Shoal": 32
+    },
+    {
+     "tick": 2800,
+     "food": 43,
+     "Fang": 0,
+     "Mimics": 6,
+     "Mooncalves": 26,
+     "Sages": 9,
+     "Shoal": 28
+    },
+    {
+     "tick": 2850,
+     "food": 51,
+     "Fang": 0,
+     "Mimics": 5,
+     "Mooncalves": 25,
+     "Sages": 8,
+     "Shoal": 28
+    },
+    {
+     "tick": 2900,
+     "food": 47,
+     "Fang": 0,
+     "Mimics": 5,
+     "Mooncalves": 25,
+     "Sages": 8,
+     "Shoal": 26
+    },
+    {
+     "tick": 2950,
+     "food": 69,
+     "Fang": 0,
+     "Mimics": 4,
+     "Mooncalves": 22,
+     "Sages": 8,
+     "Shoal": 23
+    },
+    {
+     "tick": 3000,
+     "food": 84,
+     "Fang": 0,
+     "Mimics": 4,
+     "Mooncalves": 20,
+     "Sages": 8,
+     "Shoal": 21
+    },
+    {
+     "tick": 3050,
+     "food": 105,
+     "Fang": 0,
+     "Mimics": 4,
+     "Mooncalves": 20,
+     "Sages": 7,
+     "Shoal": 21
+    },
+    {
+     "tick": 3100,
+     "food": 119,
+     "Fang": 0,
+     "Mimics": 4,
+     "Mooncalves": 19,
+     "Sages": 7,
+     "Shoal": 21
+    },
+    {
+     "tick": 3150,
+     "food": 149,
+     "Fang": 0,
+     "Mimics": 4,
+     "Mooncalves": 19,
+     "Sages": 7,
+     "Shoal": 20
+    },
+    {
+     "tick": 3200,
+     "food": 180,
+     "Fang": 0,
+     "Mimics": 4,
+     "Mooncalves": 18,
+     "Sages": 7,
+     "Shoal": 20
+    },
+    {
+     "tick": 3250,
+     "food": 182,
+     "Fang": 0,
+     "Mimics": 4,
+     "Mooncalves": 18,
+     "Sages": 7,
+     "Shoal": 20
+    },
+    {
+     "tick": 3300,
+     "food": 195,
+     "Fang": 0,
+     "Mimics": 4,
+     "Mooncalves": 18,
+     "Sages": 7,
+     "Shoal": 20
+    },
+    {
+     "tick": 3350,
+     "food": 220,
+     "Fang": 0,
+     "Mimics": 4,
+     "Mooncalves": 19,
+     "Sages": 7,
+     "Shoal": 21
+    },
+    {
+     "tick": 3400,
+     "food": 228,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 20,
+     "Sages": 7,
+     "Shoal": 21
+    },
+    {
+     "tick": 3450,
+     "food": 230,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 20,
+     "Sages": 7,
+     "Shoal": 21
+    },
+    {
+     "tick": 3500,
+     "food": 220,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 22,
+     "Sages": 8,
+     "Shoal": 26
+    },
+    {
+     "tick": 3550,
+     "food": 214,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 24,
+     "Sages": 9,
+     "Shoal": 30
+    },
+    {
+     "tick": 3600,
+     "food": 197,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 27,
+     "Sages": 9,
+     "Shoal": 31
+    },
+    {
+     "tick": 3650,
+     "food": 186,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 28,
+     "Sages": 9,
+     "Shoal": 31
+    },
+    {
+     "tick": 3700,
+     "food": 167,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 29,
+     "Sages": 10,
+     "Shoal": 33
+    },
+    {
+     "tick": 3750,
+     "food": 129,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 29,
+     "Sages": 10,
+     "Shoal": 34
+    },
+    {
+     "tick": 3800,
+     "food": 105,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 29,
+     "Sages": 10,
+     "Shoal": 37
+    },
+    {
+     "tick": 3850,
+     "food": 83,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 29,
+     "Sages": 10,
+     "Shoal": 37
+    },
+    {
+     "tick": 3900,
+     "food": 75,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 29,
+     "Sages": 10,
+     "Shoal": 37
+    },
+    {
+     "tick": 3950,
+     "food": 54,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 30,
+     "Sages": 10,
+     "Shoal": 37
+    },
+    {
+     "tick": 4000,
+     "food": 39,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 30,
+     "Sages": 10,
+     "Shoal": 38
+    },
+    {
+     "tick": 4050,
+     "food": 51,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 21,
+     "Sages": 5,
+     "Shoal": 31
+    },
+    {
+     "tick": 4100,
+     "food": 48,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 20,
+     "Sages": 5,
+     "Shoal": 31
+    },
+    {
+     "tick": 4150,
+     "food": 45,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 20,
+     "Sages": 5,
+     "Shoal": 31
+    },
+    {
+     "tick": 4200,
+     "food": 50,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 20,
+     "Sages": 5,
+     "Shoal": 30
+    },
+    {
+     "tick": 4250,
+     "food": 54,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 19,
+     "Sages": 5,
+     "Shoal": 29
+    },
+    {
+     "tick": 4300,
+     "food": 52,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 19,
+     "Sages": 5,
+     "Shoal": 29
+    },
+    {
+     "tick": 4350,
+     "food": 58,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 19,
+     "Sages": 5,
+     "Shoal": 29
+    },
+    {
+     "tick": 4400,
+     "food": 54,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 19,
+     "Sages": 4,
+     "Shoal": 29
+    },
+    {
+     "tick": 4450,
+     "food": 75,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 18,
+     "Sages": 4,
+     "Shoal": 28
+    },
+    {
+     "tick": 4500,
+     "food": 94,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 18,
+     "Sages": 4,
+     "Shoal": 28
+    },
+    {
+     "tick": 4550,
+     "food": 110,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 18,
+     "Sages": 4,
+     "Shoal": 27
+    },
+    {
+     "tick": 4600,
+     "food": 128,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 17,
+     "Sages": 4,
+     "Shoal": 27
+    },
+    {
+     "tick": 4650,
+     "food": 164,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 17,
+     "Sages": 4,
+     "Shoal": 28
+    },
+    {
+     "tick": 4700,
+     "food": 201,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 17,
+     "Sages": 4,
+     "Shoal": 28
+    },
+    {
+     "tick": 4750,
+     "food": 212,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 17,
+     "Sages": 4,
+     "Shoal": 28
+    },
+    {
+     "tick": 4800,
+     "food": 237,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 17,
+     "Sages": 4,
+     "Shoal": 28
+    },
+    {
+     "tick": 4850,
+     "food": 268,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 18,
+     "Sages": 5,
+     "Shoal": 28
+    },
+    {
+     "tick": 4900,
+     "food": 275,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 21,
+     "Sages": 5,
+     "Shoal": 30
+    },
+    {
+     "tick": 4950,
+     "food": 295,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 21,
+     "Sages": 5,
+     "Shoal": 33
+    },
+    {
+     "tick": 5000,
+     "food": 272,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 23,
+     "Sages": 5,
+     "Shoal": 34
+    },
+    {
+     "tick": 5050,
+     "food": 223,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 25,
+     "Sages": 5,
+     "Shoal": 38
+    },
+    {
+     "tick": 5100,
+     "food": 164,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 29,
+     "Sages": 5,
+     "Shoal": 40
+    },
+    {
+     "tick": 5150,
+     "food": 140,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 30,
+     "Sages": 6,
+     "Shoal": 42
+    },
+    {
+     "tick": 5200,
+     "food": 122,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 31,
+     "Sages": 7,
+     "Shoal": 45
+    },
+    {
+     "tick": 5250,
+     "food": 100,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 32,
+     "Sages": 7,
+     "Shoal": 46
+    },
+    {
+     "tick": 5300,
+     "food": 80,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 32,
+     "Sages": 7,
+     "Shoal": 47
+    },
+    {
+     "tick": 5350,
+     "food": 62,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 32,
+     "Sages": 7,
+     "Shoal": 49
+    },
+    {
+     "tick": 5400,
+     "food": 50,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 32,
+     "Sages": 7,
+     "Shoal": 48
+    },
+    {
+     "tick": 5450,
+     "food": 33,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 31,
+     "Sages": 7,
+     "Shoal": 48
+    },
+    {
+     "tick": 5500,
+     "food": 47,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 31,
+     "Sages": 6,
+     "Shoal": 47
+    },
+    {
+     "tick": 5550,
+     "food": 35,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 31,
+     "Sages": 5,
+     "Shoal": 48
+    },
+    {
+     "tick": 5600,
+     "food": 26,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 30,
+     "Sages": 5,
+     "Shoal": 47
+    },
+    {
+     "tick": 5650,
+     "food": 32,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 29,
+     "Sages": 5,
+     "Shoal": 47
+    },
+    {
+     "tick": 5700,
+     "food": 43,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 24,
+     "Sages": 5,
+     "Shoal": 47
+    },
+    {
+     "tick": 5750,
+     "food": 33,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 23,
+     "Sages": 5,
+     "Shoal": 46
+    },
+    {
+     "tick": 5800,
+     "food": 39,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 19,
+     "Sages": 5,
+     "Shoal": 45
+    },
+    {
+     "tick": 5850,
+     "food": 52,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 19,
+     "Sages": 5,
+     "Shoal": 44
+    },
+    {
+     "tick": 5900,
+     "food": 59,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 18,
+     "Sages": 5,
+     "Shoal": 40
+    },
+    {
+     "tick": 5950,
+     "food": 63,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 16,
+     "Sages": 4,
+     "Shoal": 38
+    },
+    {
+     "tick": 6000,
+     "food": 88,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 15,
+     "Sages": 3,
+     "Shoal": 34
+    },
+    {
+     "tick": 6050,
+     "food": 101,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 13,
+     "Sages": 3,
+     "Shoal": 34
+    },
+    {
+     "tick": 6100,
+     "food": 134,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 11,
+     "Sages": 3,
+     "Shoal": 32
+    },
+    {
+     "tick": 6150,
+     "food": 153,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 11,
+     "Sages": 3,
+     "Shoal": 32
+    },
+    {
+     "tick": 6200,
+     "food": 182,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 11,
+     "Sages": 3,
+     "Shoal": 33
+    },
+    {
+     "tick": 6250,
+     "food": 206,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 11,
+     "Sages": 3,
+     "Shoal": 33
+    },
+    {
+     "tick": 6300,
+     "food": 216,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 11,
+     "Sages": 5,
+     "Shoal": 34
+    },
+    {
+     "tick": 6350,
+     "food": 232,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 10,
+     "Sages": 5,
+     "Shoal": 36
+    },
+    {
+     "tick": 6400,
+     "food": 241,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 10,
+     "Sages": 6,
+     "Shoal": 37
+    },
+    {
+     "tick": 6450,
+     "food": 229,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 11,
+     "Sages": 6,
+     "Shoal": 41
+    },
+    {
+     "tick": 6500,
+     "food": 228,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 11,
+     "Sages": 6,
+     "Shoal": 42
+    },
+    {
+     "tick": 6550,
+     "food": 210,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 15,
+     "Sages": 6,
+     "Shoal": 46
+    },
+    {
+     "tick": 6600,
+     "food": 163,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 17,
+     "Sages": 6,
+     "Shoal": 49
+    },
+    {
+     "tick": 6650,
+     "food": 143,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 17,
+     "Sages": 9,
+     "Shoal": 53
+    },
+    {
+     "tick": 6700,
+     "food": 124,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 17,
+     "Sages": 9,
+     "Shoal": 56
+    },
+    {
+     "tick": 6750,
+     "food": 103,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 18,
+     "Sages": 9,
+     "Shoal": 60
+    },
+    {
+     "tick": 6800,
+     "food": 86,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 18,
+     "Sages": 9,
+     "Shoal": 60
+    },
+    {
+     "tick": 6850,
+     "food": 73,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 18,
+     "Sages": 9,
+     "Shoal": 60
+    },
+    {
+     "tick": 6900,
+     "food": 67,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 18,
+     "Sages": 9,
+     "Shoal": 61
+    },
+    {
+     "tick": 6950,
+     "food": 46,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 18,
+     "Sages": 9,
+     "Shoal": 61
+    },
+    {
+     "tick": 7000,
+     "food": 44,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 18,
+     "Sages": 9,
+     "Shoal": 61
+    },
+    {
+     "tick": 7050,
+     "food": 38,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 18,
+     "Sages": 9,
+     "Shoal": 60
+    },
+    {
+     "tick": 7100,
+     "food": 26,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 18,
+     "Sages": 9,
+     "Shoal": 60
+    },
+    {
+     "tick": 7150,
+     "food": 25,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 18,
+     "Sages": 9,
+     "Shoal": 60
+    },
+    {
+     "tick": 7200,
+     "food": 27,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 18,
+     "Sages": 9,
+     "Shoal": 58
+    },
+    {
+     "tick": 7250,
+     "food": 33,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 16,
+     "Sages": 7,
+     "Shoal": 55
+    },
+    {
+     "tick": 7300,
+     "food": 40,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 15,
+     "Sages": 7,
+     "Shoal": 54
+    },
+    {
+     "tick": 7350,
+     "food": 46,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 13,
+     "Sages": 6,
+     "Shoal": 54
+    },
+    {
+     "tick": 7400,
+     "food": 57,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 10,
+     "Sages": 6,
+     "Shoal": 51
+    },
+    {
+     "tick": 7450,
+     "food": 67,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 10,
+     "Sages": 5,
+     "Shoal": 50
+    },
+    {
+     "tick": 7500,
+     "food": 85,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 9,
+     "Sages": 5,
+     "Shoal": 46
+    },
+    {
+     "tick": 7550,
+     "food": 113,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 9,
+     "Sages": 4,
+     "Shoal": 43
+    },
+    {
+     "tick": 7600,
+     "food": 125,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 9,
+     "Sages": 4,
+     "Shoal": 42
+    },
+    {
+     "tick": 7650,
+     "food": 148,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 8,
+     "Sages": 5,
+     "Shoal": 40
+    },
+    {
+     "tick": 7700,
+     "food": 173,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 8,
+     "Sages": 4,
+     "Shoal": 39
+    },
+    {
+     "tick": 7750,
+     "food": 188,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 8,
+     "Sages": 4,
+     "Shoal": 38
+    },
+    {
+     "tick": 7800,
+     "food": 221,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 9,
+     "Sages": 4,
+     "Shoal": 39
+    },
+    {
+     "tick": 7850,
+     "food": 230,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 9,
+     "Sages": 4,
+     "Shoal": 40
+    },
+    {
+     "tick": 7900,
+     "food": 228,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 9,
+     "Sages": 4,
+     "Shoal": 43
+    },
+    {
+     "tick": 7950,
+     "food": 225,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 9,
+     "Sages": 4,
+     "Shoal": 46
+    },
+    {
+     "tick": 8000,
+     "food": 214,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 12,
+     "Sages": 4,
+     "Shoal": 48
+    }
+   ]
+  },
+  {
+   "seed": 5,
+   "counts": {
+    "Fang": 0,
+    "Mimics": 0,
+    "Mooncalves": 12,
+    "Sages": 5,
+    "Shoal": 50
+   },
+   "stats": {
+    "Fang": {
+     "born": 20,
+     "died": 20,
+     "starved": 20,
+     "eaten": 0,
+     "oldAge": 0,
+     "kills": 0,
+     "peak": 20,
+     "extinctAt": 2751
+    },
+    "Mimics": {
+     "born": 32,
+     "died": 32,
+     "starved": 29,
+     "eaten": 0,
+     "oldAge": 3,
+     "kills": 0,
+     "peak": 21,
+     "extinctAt": 7255
+    },
+    "Mooncalves": {
+     "born": 99,
+     "died": 87,
+     "starved": 75,
+     "eaten": 0,
+     "oldAge": 12,
+     "kills": 0,
+     "peak": 40,
+     "extinctAt": null
+    },
+    "Sages": {
+     "born": 42,
+     "died": 37,
+     "starved": 30,
+     "eaten": 0,
+     "oldAge": 7,
+     "kills": 0,
+     "peak": 23,
+     "extinctAt": null
+    },
+    "Shoal": {
+     "born": 124,
+     "died": 74,
+     "starved": 59,
+     "eaten": 0,
+     "oldAge": 15,
+     "kills": 0,
+     "peak": 56,
+     "extinctAt": null
+    }
+   },
+   "traits": {
+    "Fang": null,
+    "Mimics": null,
+    "Mooncalves": {
+     "speed": 1.61,
+     "size": 2.93,
+     "sense": 69.19,
+     "maxGen": 4
+    },
+    "Sages": {
+     "speed": 1.61,
+     "size": 1.21,
+     "sense": 81.05,
+     "maxGen": 5
+    },
+    "Shoal": {
+     "speed": 1.1,
+     "size": 1.28,
+     "sense": 75.11,
+     "maxGen": 6
+    }
+   },
+   "events": [
+    {
+     "tick": 2751,
+     "text": "Fang went extinct"
+    },
+    {
+     "tick": 7255,
+     "text": "Mimics went extinct"
+    }
+   ],
+   "history": [
+    {
+     "tick": 50,
+     "food": 164,
+     "Fang": 20,
+     "Mimics": 20,
+     "Mooncalves": 20,
+     "Sages": 20,
+     "Shoal": 20
+    },
+    {
+     "tick": 100,
+     "food": 128,
+     "Fang": 20,
+     "Mimics": 20,
+     "Mooncalves": 20,
+     "Sages": 20,
+     "Shoal": 20
+    },
+    {
+     "tick": 150,
+     "food": 110,
+     "Fang": 20,
+     "Mimics": 20,
+     "Mooncalves": 20,
+     "Sages": 21,
+     "Shoal": 20
+    },
+    {
+     "tick": 200,
+     "food": 101,
+     "Fang": 20,
+     "Mimics": 20,
+     "Mooncalves": 21,
+     "Sages": 22,
+     "Shoal": 21
+    },
+    {
+     "tick": 250,
+     "food": 100,
+     "Fang": 20,
+     "Mimics": 20,
+     "Mooncalves": 22,
+     "Sages": 22,
+     "Shoal": 21
+    },
+    {
+     "tick": 300,
+     "food": 104,
+     "Fang": 20,
+     "Mimics": 20,
+     "Mooncalves": 22,
+     "Sages": 22,
+     "Shoal": 21
+    },
+    {
+     "tick": 350,
+     "food": 101,
+     "Fang": 20,
+     "Mimics": 20,
+     "Mooncalves": 23,
+     "Sages": 22,
+     "Shoal": 21
+    },
+    {
+     "tick": 400,
+     "food": 109,
+     "Fang": 20,
+     "Mimics": 20,
+     "Mooncalves": 23,
+     "Sages": 22,
+     "Shoal": 21
+    },
+    {
+     "tick": 450,
+     "food": 101,
+     "Fang": 20,
+     "Mimics": 21,
+     "Mooncalves": 23,
+     "Sages": 22,
+     "Shoal": 21
+    },
+    {
+     "tick": 500,
+     "food": 93,
+     "Fang": 20,
+     "Mimics": 21,
+     "Mooncalves": 23,
+     "Sages": 22,
+     "Shoal": 22
+    },
+    {
+     "tick": 550,
+     "food": 90,
+     "Fang": 20,
+     "Mimics": 21,
+     "Mooncalves": 23,
+     "Sages": 22,
+     "Shoal": 22
+    },
+    {
+     "tick": 600,
+     "food": 81,
+     "Fang": 20,
+     "Mimics": 21,
+     "Mooncalves": 23,
+     "Sages": 23,
+     "Shoal": 23
+    },
+    {
+     "tick": 650,
+     "food": 74,
+     "Fang": 20,
+     "Mimics": 21,
+     "Mooncalves": 23,
+     "Sages": 22,
+     "Shoal": 23
+    },
+    {
+     "tick": 700,
+     "food": 76,
+     "Fang": 20,
+     "Mimics": 21,
+     "Mooncalves": 24,
+     "Sages": 22,
+     "Shoal": 23
+    },
+    {
+     "tick": 750,
+     "food": 66,
+     "Fang": 20,
+     "Mimics": 21,
+     "Mooncalves": 24,
+     "Sages": 21,
+     "Shoal": 23
+    },
+    {
+     "tick": 800,
+     "food": 62,
+     "Fang": 19,
+     "Mimics": 21,
+     "Mooncalves": 24,
+     "Sages": 21,
+     "Shoal": 23
+    },
+    {
+     "tick": 850,
+     "food": 43,
+     "Fang": 18,
+     "Mimics": 21,
+     "Mooncalves": 24,
+     "Sages": 21,
+     "Shoal": 22
+    },
+    {
+     "tick": 900,
+     "food": 43,
+     "Fang": 17,
+     "Mimics": 21,
+     "Mooncalves": 24,
+     "Sages": 19,
+     "Shoal": 21
+    },
+    {
+     "tick": 950,
+     "food": 30,
+     "Fang": 16,
+     "Mimics": 21,
+     "Mooncalves": 24,
+     "Sages": 19,
+     "Shoal": 21
+    },
+    {
+     "tick": 1000,
+     "food": 37,
+     "Fang": 14,
+     "Mimics": 20,
+     "Mooncalves": 24,
+     "Sages": 17,
+     "Shoal": 19
+    },
+    {
+     "tick": 1050,
+     "food": 26,
+     "Fang": 14,
+     "Mimics": 18,
+     "Mooncalves": 24,
+     "Sages": 15,
+     "Shoal": 19
+    },
+    {
+     "tick": 1100,
+     "food": 31,
+     "Fang": 13,
+     "Mimics": 16,
+     "Mooncalves": 23,
+     "Sages": 13,
+     "Shoal": 18
+    },
+    {
+     "tick": 1150,
+     "food": 38,
+     "Fang": 11,
+     "Mimics": 14,
+     "Mooncalves": 21,
+     "Sages": 10,
+     "Shoal": 16
+    },
+    {
+     "tick": 1200,
+     "food": 42,
+     "Fang": 9,
+     "Mimics": 13,
+     "Mooncalves": 18,
+     "Sages": 10,
+     "Shoal": 16
+    },
+    {
+     "tick": 1250,
+     "food": 51,
+     "Fang": 6,
+     "Mimics": 12,
+     "Mooncalves": 17,
+     "Sages": 9,
+     "Shoal": 12
+    },
+    {
+     "tick": 1300,
+     "food": 57,
+     "Fang": 5,
+     "Mimics": 9,
+     "Mooncalves": 16,
+     "Sages": 9,
+     "Shoal": 10
+    },
+    {
+     "tick": 1350,
+     "food": 75,
+     "Fang": 5,
+     "Mimics": 8,
+     "Mooncalves": 15,
+     "Sages": 8,
+     "Shoal": 10
+    },
+    {
+     "tick": 1400,
+     "food": 90,
+     "Fang": 3,
+     "Mimics": 8,
+     "Mooncalves": 15,
+     "Sages": 8,
+     "Shoal": 10
+    },
+    {
+     "tick": 1450,
+     "food": 102,
+     "Fang": 2,
+     "Mimics": 8,
+     "Mooncalves": 15,
+     "Sages": 7,
+     "Shoal": 10
+    },
+    {
+     "tick": 1500,
+     "food": 131,
+     "Fang": 1,
+     "Mimics": 7,
+     "Mooncalves": 14,
+     "Sages": 7,
+     "Shoal": 10
+    },
+    {
+     "tick": 1550,
+     "food": 156,
+     "Fang": 1,
+     "Mimics": 7,
+     "Mooncalves": 14,
+     "Sages": 7,
+     "Shoal": 9
+    },
+    {
+     "tick": 1600,
+     "food": 171,
+     "Fang": 1,
+     "Mimics": 7,
+     "Mooncalves": 14,
+     "Sages": 7,
+     "Shoal": 9
+    },
+    {
+     "tick": 1650,
+     "food": 213,
+     "Fang": 1,
+     "Mimics": 7,
+     "Mooncalves": 15,
+     "Sages": 7,
+     "Shoal": 9
+    },
+    {
+     "tick": 1700,
+     "food": 245,
+     "Fang": 1,
+     "Mimics": 7,
+     "Mooncalves": 15,
+     "Sages": 7,
+     "Shoal": 9
+    },
+    {
+     "tick": 1750,
+     "food": 287,
+     "Fang": 1,
+     "Mimics": 7,
+     "Mooncalves": 15,
+     "Sages": 7,
+     "Shoal": 9
+    },
+    {
+     "tick": 1800,
+     "food": 329,
+     "Fang": 1,
+     "Mimics": 7,
+     "Mooncalves": 15,
+     "Sages": 6,
+     "Shoal": 9
+    },
+    {
+     "tick": 1850,
+     "food": 367,
+     "Fang": 1,
+     "Mimics": 7,
+     "Mooncalves": 17,
+     "Sages": 6,
+     "Shoal": 9
+    },
+    {
+     "tick": 1900,
+     "food": 382,
+     "Fang": 1,
+     "Mimics": 8,
+     "Mooncalves": 20,
+     "Sages": 6,
+     "Shoal": 9
+    },
+    {
+     "tick": 1950,
+     "food": 378,
+     "Fang": 1,
+     "Mimics": 9,
+     "Mooncalves": 20,
+     "Sages": 6,
+     "Shoal": 9
+    },
+    {
+     "tick": 2000,
+     "food": 363,
+     "Fang": 1,
+     "Mimics": 8,
+     "Mooncalves": 20,
+     "Sages": 7,
+     "Shoal": 12
+    },
+    {
+     "tick": 2050,
+     "food": 357,
+     "Fang": 1,
+     "Mimics": 8,
+     "Mooncalves": 22,
+     "Sages": 8,
+     "Shoal": 14
+    },
+    {
+     "tick": 2100,
+     "food": 324,
+     "Fang": 1,
+     "Mimics": 9,
+     "Mooncalves": 27,
+     "Sages": 8,
+     "Shoal": 16
+    },
+    {
+     "tick": 2150,
+     "food": 251,
+     "Fang": 1,
+     "Mimics": 11,
+     "Mooncalves": 32,
+     "Sages": 8,
+     "Shoal": 18
+    },
+    {
+     "tick": 2200,
+     "food": 195,
+     "Fang": 1,
+     "Mimics": 14,
+     "Mooncalves": 35,
+     "Sages": 9,
+     "Shoal": 21
+    },
+    {
+     "tick": 2250,
+     "food": 136,
+     "Fang": 1,
+     "Mimics": 14,
+     "Mooncalves": 38,
+     "Sages": 11,
+     "Shoal": 22
+    },
+    {
+     "tick": 2300,
+     "food": 110,
+     "Fang": 1,
+     "Mimics": 14,
+     "Mooncalves": 40,
+     "Sages": 11,
+     "Shoal": 23
+    },
+    {
+     "tick": 2350,
+     "food": 86,
+     "Fang": 1,
+     "Mimics": 14,
+     "Mooncalves": 40,
+     "Sages": 11,
+     "Shoal": 23
+    },
+    {
+     "tick": 2400,
+     "food": 61,
+     "Fang": 1,
+     "Mimics": 14,
+     "Mooncalves": 40,
+     "Sages": 11,
+     "Shoal": 23
+    },
+    {
+     "tick": 2450,
+     "food": 48,
+     "Fang": 1,
+     "Mimics": 14,
+     "Mooncalves": 40,
+     "Sages": 11,
+     "Shoal": 23
+    },
+    {
+     "tick": 2500,
+     "food": 43,
+     "Fang": 1,
+     "Mimics": 14,
+     "Mooncalves": 40,
+     "Sages": 11,
+     "Shoal": 23
+    },
+    {
+     "tick": 2550,
+     "food": 30,
+     "Fang": 1,
+     "Mimics": 14,
+     "Mooncalves": 40,
+     "Sages": 11,
+     "Shoal": 23
+    },
+    {
+     "tick": 2600,
+     "food": 21,
+     "Fang": 1,
+     "Mimics": 14,
+     "Mooncalves": 40,
+     "Sages": 11,
+     "Shoal": 23
+    },
+    {
+     "tick": 2650,
+     "food": 38,
+     "Fang": 1,
+     "Mimics": 12,
+     "Mooncalves": 37,
+     "Sages": 11,
+     "Shoal": 23
+    },
+    {
+     "tick": 2700,
+     "food": 34,
+     "Fang": 1,
+     "Mimics": 12,
+     "Mooncalves": 34,
+     "Sages": 10,
+     "Shoal": 23
+    },
+    {
+     "tick": 2750,
+     "food": 35,
+     "Fang": 1,
+     "Mimics": 11,
+     "Mooncalves": 34,
+     "Sages": 10,
+     "Shoal": 22
+    },
+    {
+     "tick": 2800,
+     "food": 40,
+     "Fang": 0,
+     "Mimics": 10,
+     "Mooncalves": 30,
+     "Sages": 8,
+     "Shoal": 22
+    },
+    {
+     "tick": 2850,
+     "food": 52,
+     "Fang": 0,
+     "Mimics": 8,
+     "Mooncalves": 28,
+     "Sages": 7,
+     "Shoal": 22
+    },
+    {
+     "tick": 2900,
+     "food": 70,
+     "Fang": 0,
+     "Mimics": 8,
+     "Mooncalves": 26,
+     "Sages": 6,
+     "Shoal": 19
+    },
+    {
+     "tick": 2950,
+     "food": 80,
+     "Fang": 0,
+     "Mimics": 7,
+     "Mooncalves": 23,
+     "Sages": 6,
+     "Shoal": 17
+    },
+    {
+     "tick": 3000,
+     "food": 108,
+     "Fang": 0,
+     "Mimics": 6,
+     "Mooncalves": 22,
+     "Sages": 6,
+     "Shoal": 17
+    },
+    {
+     "tick": 3050,
+     "food": 129,
+     "Fang": 0,
+     "Mimics": 6,
+     "Mooncalves": 21,
+     "Sages": 6,
+     "Shoal": 16
+    },
+    {
+     "tick": 3100,
+     "food": 155,
+     "Fang": 0,
+     "Mimics": 5,
+     "Mooncalves": 20,
+     "Sages": 6,
+     "Shoal": 16
+    },
+    {
+     "tick": 3150,
+     "food": 164,
+     "Fang": 0,
+     "Mimics": 5,
+     "Mooncalves": 20,
+     "Sages": 6,
+     "Shoal": 16
+    },
+    {
+     "tick": 3200,
+     "food": 179,
+     "Fang": 0,
+     "Mimics": 5,
+     "Mooncalves": 20,
+     "Sages": 6,
+     "Shoal": 16
+    },
+    {
+     "tick": 3250,
+     "food": 195,
+     "Fang": 0,
+     "Mimics": 4,
+     "Mooncalves": 20,
+     "Sages": 7,
+     "Shoal": 15
+    },
+    {
+     "tick": 3300,
+     "food": 215,
+     "Fang": 0,
+     "Mimics": 4,
+     "Mooncalves": 19,
+     "Sages": 7,
+     "Shoal": 15
+    },
+    {
+     "tick": 3350,
+     "food": 242,
+     "Fang": 0,
+     "Mimics": 4,
+     "Mooncalves": 19,
+     "Sages": 7,
+     "Shoal": 16
+    },
+    {
+     "tick": 3400,
+     "food": 249,
+     "Fang": 0,
+     "Mimics": 4,
+     "Mooncalves": 20,
+     "Sages": 7,
+     "Shoal": 17
+    },
+    {
+     "tick": 3450,
+     "food": 256,
+     "Fang": 0,
+     "Mimics": 4,
+     "Mooncalves": 21,
+     "Sages": 7,
+     "Shoal": 18
+    },
+    {
+     "tick": 3500,
+     "food": 261,
+     "Fang": 0,
+     "Mimics": 6,
+     "Mooncalves": 22,
+     "Sages": 7,
+     "Shoal": 22
+    },
+    {
+     "tick": 3550,
+     "food": 257,
+     "Fang": 0,
+     "Mimics": 6,
+     "Mooncalves": 24,
+     "Sages": 7,
+     "Shoal": 22
+    },
+    {
+     "tick": 3600,
+     "food": 234,
+     "Fang": 0,
+     "Mimics": 6,
+     "Mooncalves": 24,
+     "Sages": 9,
+     "Shoal": 25
+    },
+    {
+     "tick": 3650,
+     "food": 211,
+     "Fang": 0,
+     "Mimics": 6,
+     "Mooncalves": 29,
+     "Sages": 9,
+     "Shoal": 26
+    },
+    {
+     "tick": 3700,
+     "food": 185,
+     "Fang": 0,
+     "Mimics": 6,
+     "Mooncalves": 29,
+     "Sages": 10,
+     "Shoal": 26
+    },
+    {
+     "tick": 3750,
+     "food": 155,
+     "Fang": 0,
+     "Mimics": 6,
+     "Mooncalves": 29,
+     "Sages": 11,
+     "Shoal": 27
+    },
+    {
+     "tick": 3800,
+     "food": 102,
+     "Fang": 0,
+     "Mimics": 6,
+     "Mooncalves": 32,
+     "Sages": 11,
+     "Shoal": 30
+    },
+    {
+     "tick": 3850,
+     "food": 71,
+     "Fang": 0,
+     "Mimics": 6,
+     "Mooncalves": 32,
+     "Sages": 11,
+     "Shoal": 31
+    },
+    {
+     "tick": 3900,
+     "food": 61,
+     "Fang": 0,
+     "Mimics": 6,
+     "Mooncalves": 34,
+     "Sages": 11,
+     "Shoal": 31
+    },
+    {
+     "tick": 3950,
+     "food": 56,
+     "Fang": 0,
+     "Mimics": 6,
+     "Mooncalves": 34,
+     "Sages": 11,
+     "Shoal": 30
+    },
+    {
+     "tick": 4000,
+     "food": 41,
+     "Fang": 0,
+     "Mimics": 6,
+     "Mooncalves": 34,
+     "Sages": 11,
+     "Shoal": 30
+    },
+    {
+     "tick": 4050,
+     "food": 52,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 28,
+     "Sages": 7,
+     "Shoal": 24
+    },
+    {
+     "tick": 4100,
+     "food": 48,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 28,
+     "Sages": 7,
+     "Shoal": 24
+    },
+    {
+     "tick": 4150,
+     "food": 47,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 28,
+     "Sages": 6,
+     "Shoal": 24
+    },
+    {
+     "tick": 4200,
+     "food": 45,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 27,
+     "Sages": 6,
+     "Shoal": 24
+    },
+    {
+     "tick": 4250,
+     "food": 55,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 25,
+     "Sages": 6,
+     "Shoal": 24
+    },
+    {
+     "tick": 4300,
+     "food": 51,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 24,
+     "Sages": 6,
+     "Shoal": 24
+    },
+    {
+     "tick": 4350,
+     "food": 70,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 23,
+     "Sages": 6,
+     "Shoal": 23
+    },
+    {
+     "tick": 4400,
+     "food": 71,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 20,
+     "Sages": 5,
+     "Shoal": 22
+    },
+    {
+     "tick": 4450,
+     "food": 79,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 20,
+     "Sages": 5,
+     "Shoal": 23
+    },
+    {
+     "tick": 4500,
+     "food": 92,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 19,
+     "Sages": 5,
+     "Shoal": 23
+    },
+    {
+     "tick": 4550,
+     "food": 128,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 17,
+     "Sages": 5,
+     "Shoal": 23
+    },
+    {
+     "tick": 4600,
+     "food": 147,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 16,
+     "Sages": 5,
+     "Shoal": 23
+    },
+    {
+     "tick": 4650,
+     "food": 178,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 16,
+     "Sages": 5,
+     "Shoal": 22
+    },
+    {
+     "tick": 4700,
+     "food": 216,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 16,
+     "Sages": 5,
+     "Shoal": 22
+    },
+    {
+     "tick": 4750,
+     "food": 223,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 17,
+     "Sages": 5,
+     "Shoal": 23
+    },
+    {
+     "tick": 4800,
+     "food": 224,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 18,
+     "Sages": 5,
+     "Shoal": 23
+    },
+    {
+     "tick": 4850,
+     "food": 238,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 20,
+     "Sages": 5,
+     "Shoal": 26
+    },
+    {
+     "tick": 4900,
+     "food": 237,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 22,
+     "Sages": 6,
+     "Shoal": 27
+    },
+    {
+     "tick": 4950,
+     "food": 222,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 22,
+     "Sages": 7,
+     "Shoal": 27
+    },
+    {
+     "tick": 5000,
+     "food": 208,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 22,
+     "Sages": 7,
+     "Shoal": 29
+    },
+    {
+     "tick": 5050,
+     "food": 200,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 25,
+     "Sages": 7,
+     "Shoal": 33
+    },
+    {
+     "tick": 5100,
+     "food": 199,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 25,
+     "Sages": 7,
+     "Shoal": 36
+    },
+    {
+     "tick": 5150,
+     "food": 190,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 28,
+     "Sages": 7,
+     "Shoal": 37
+    },
+    {
+     "tick": 5200,
+     "food": 157,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 29,
+     "Sages": 7,
+     "Shoal": 41
+    },
+    {
+     "tick": 5250,
+     "food": 124,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 30,
+     "Sages": 8,
+     "Shoal": 41
+    },
+    {
+     "tick": 5300,
+     "food": 93,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 31,
+     "Sages": 9,
+     "Shoal": 43
+    },
+    {
+     "tick": 5350,
+     "food": 72,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 33,
+     "Sages": 10,
+     "Shoal": 43
+    },
+    {
+     "tick": 5400,
+     "food": 54,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 33,
+     "Sages": 10,
+     "Shoal": 44
+    },
+    {
+     "tick": 5450,
+     "food": 41,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 33,
+     "Sages": 10,
+     "Shoal": 44
+    },
+    {
+     "tick": 5500,
+     "food": 32,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 33,
+     "Sages": 10,
+     "Shoal": 44
+    },
+    {
+     "tick": 5550,
+     "food": 37,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 31,
+     "Sages": 10,
+     "Shoal": 43
+    },
+    {
+     "tick": 5600,
+     "food": 42,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 30,
+     "Sages": 10,
+     "Shoal": 43
+    },
+    {
+     "tick": 5650,
+     "food": 38,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 28,
+     "Sages": 9,
+     "Shoal": 42
+    },
+    {
+     "tick": 5700,
+     "food": 32,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 28,
+     "Sages": 9,
+     "Shoal": 42
+    },
+    {
+     "tick": 5750,
+     "food": 44,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 25,
+     "Sages": 8,
+     "Shoal": 40
+    },
+    {
+     "tick": 5800,
+     "food": 50,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 22,
+     "Sages": 6,
+     "Shoal": 39
+    },
+    {
+     "tick": 5850,
+     "food": 66,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 20,
+     "Sages": 6,
+     "Shoal": 36
+    },
+    {
+     "tick": 5900,
+     "food": 73,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 19,
+     "Sages": 6,
+     "Shoal": 33
+    },
+    {
+     "tick": 5950,
+     "food": 81,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 19,
+     "Sages": 6,
+     "Shoal": 33
+    },
+    {
+     "tick": 6000,
+     "food": 92,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 17,
+     "Sages": 5,
+     "Shoal": 30
+    },
+    {
+     "tick": 6050,
+     "food": 114,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 16,
+     "Sages": 5,
+     "Shoal": 29
+    },
+    {
+     "tick": 6100,
+     "food": 131,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 15,
+     "Sages": 5,
+     "Shoal": 27
+    },
+    {
+     "tick": 6150,
+     "food": 156,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 14,
+     "Sages": 5,
+     "Shoal": 25
+    },
+    {
+     "tick": 6200,
+     "food": 183,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 13,
+     "Sages": 4,
+     "Shoal": 26
+    },
+    {
+     "tick": 6250,
+     "food": 222,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 13,
+     "Sages": 4,
+     "Shoal": 26
+    },
+    {
+     "tick": 6300,
+     "food": 249,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 12,
+     "Sages": 5,
+     "Shoal": 25
+    },
+    {
+     "tick": 6350,
+     "food": 288,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 14,
+     "Sages": 5,
+     "Shoal": 28
+    },
+    {
+     "tick": 6400,
+     "food": 298,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 15,
+     "Sages": 5,
+     "Shoal": 30
+    },
+    {
+     "tick": 6450,
+     "food": 281,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 15,
+     "Sages": 5,
+     "Shoal": 31
+    },
+    {
+     "tick": 6500,
+     "food": 274,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 16,
+     "Sages": 5,
+     "Shoal": 35
+    },
+    {
+     "tick": 6550,
+     "food": 249,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 18,
+     "Sages": 5,
+     "Shoal": 38
+    },
+    {
+     "tick": 6600,
+     "food": 232,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 20,
+     "Sages": 6,
+     "Shoal": 42
+    },
+    {
+     "tick": 6650,
+     "food": 194,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 21,
+     "Sages": 6,
+     "Shoal": 47
+    },
+    {
+     "tick": 6700,
+     "food": 149,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 22,
+     "Sages": 6,
+     "Shoal": 50
+    },
+    {
+     "tick": 6750,
+     "food": 120,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 23,
+     "Sages": 6,
+     "Shoal": 53
+    },
+    {
+     "tick": 6800,
+     "food": 84,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 24,
+     "Sages": 6,
+     "Shoal": 54
+    },
+    {
+     "tick": 6850,
+     "food": 64,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 24,
+     "Sages": 6,
+     "Shoal": 56
+    },
+    {
+     "tick": 6900,
+     "food": 56,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 24,
+     "Sages": 6,
+     "Shoal": 56
+    },
+    {
+     "tick": 6950,
+     "food": 44,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 24,
+     "Sages": 6,
+     "Shoal": 56
+    },
+    {
+     "tick": 7000,
+     "food": 41,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 24,
+     "Sages": 6,
+     "Shoal": 56
+    },
+    {
+     "tick": 7050,
+     "food": 35,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 24,
+     "Sages": 6,
+     "Shoal": 55
+    },
+    {
+     "tick": 7100,
+     "food": 34,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 24,
+     "Sages": 6,
+     "Shoal": 55
+    },
+    {
+     "tick": 7150,
+     "food": 36,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 23,
+     "Sages": 6,
+     "Shoal": 55
+    },
+    {
+     "tick": 7200,
+     "food": 38,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 22,
+     "Sages": 6,
+     "Shoal": 53
+    },
+    {
+     "tick": 7250,
+     "food": 37,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 19,
+     "Sages": 6,
+     "Shoal": 51
+    },
+    {
+     "tick": 7300,
+     "food": 45,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 16,
+     "Sages": 6,
+     "Shoal": 49
+    },
+    {
+     "tick": 7350,
+     "food": 53,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 15,
+     "Sages": 6,
+     "Shoal": 47
+    },
+    {
+     "tick": 7400,
+     "food": 65,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 14,
+     "Sages": 5,
+     "Shoal": 45
+    },
+    {
+     "tick": 7450,
+     "food": 81,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 14,
+     "Sages": 5,
+     "Shoal": 44
+    },
+    {
+     "tick": 7500,
+     "food": 93,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 14,
+     "Sages": 5,
+     "Shoal": 39
+    },
+    {
+     "tick": 7550,
+     "food": 97,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 14,
+     "Sages": 5,
+     "Shoal": 39
+    },
+    {
+     "tick": 7600,
+     "food": 110,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 13,
+     "Sages": 4,
+     "Shoal": 37
+    },
+    {
+     "tick": 7650,
+     "food": 127,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 14,
+     "Sages": 4,
+     "Shoal": 36
+    },
+    {
+     "tick": 7700,
+     "food": 152,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 14,
+     "Sages": 4,
+     "Shoal": 36
+    },
+    {
+     "tick": 7750,
+     "food": 165,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 13,
+     "Sages": 4,
+     "Shoal": 36
+    },
+    {
+     "tick": 7800,
+     "food": 186,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 11,
+     "Sages": 4,
+     "Shoal": 38
+    },
+    {
+     "tick": 7850,
+     "food": 199,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 12,
+     "Sages": 4,
+     "Shoal": 40
+    },
+    {
+     "tick": 7900,
+     "food": 208,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 12,
+     "Sages": 5,
+     "Shoal": 43
+    },
+    {
+     "tick": 7950,
+     "food": 205,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 12,
+     "Sages": 5,
+     "Shoal": 47
+    },
+    {
+     "tick": 8000,
+     "food": 194,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 12,
+     "Sages": 5,
+     "Shoal": 50
+    }
+   ]
+  },
+  {
+   "seed": 6,
+   "counts": {
+    "Fang": 0,
+    "Mimics": 0,
+    "Mooncalves": 23,
+    "Sages": 2,
+    "Shoal": 32
+   },
+   "stats": {
+    "Fang": {
+     "born": 20,
+     "died": 20,
+     "starved": 20,
+     "eaten": 0,
+     "oldAge": 0,
+     "kills": 0,
+     "peak": 20,
+     "extinctAt": 2992
+    },
+    "Mimics": {
+     "born": 27,
+     "died": 27,
+     "starved": 25,
+     "eaten": 0,
+     "oldAge": 2,
+     "kills": 0,
+     "peak": 22,
+     "extinctAt": 6277
+    },
+    "Mooncalves": {
+     "born": 105,
+     "died": 82,
+     "starved": 65,
+     "eaten": 0,
+     "oldAge": 17,
+     "kills": 0,
+     "peak": 37,
+     "extinctAt": null
+    },
+    "Sages": {
+     "born": 40,
+     "died": 38,
+     "starved": 30,
+     "eaten": 0,
+     "oldAge": 8,
+     "kills": 0,
+     "peak": 21,
+     "extinctAt": null
+    },
+    "Shoal": {
+     "born": 108,
+     "died": 76,
+     "starved": 62,
+     "eaten": 0,
+     "oldAge": 14,
+     "kills": 0,
+     "peak": 45,
+     "extinctAt": null
+    }
+   },
+   "traits": {
+    "Fang": null,
+    "Mimics": null,
+    "Mooncalves": {
+     "speed": 1.61,
+     "size": 2.91,
+     "sense": 70.64,
+     "maxGen": 7
+    },
+    "Sages": {
+     "speed": 1.6,
+     "size": 1.19,
+     "sense": 81.12,
+     "maxGen": 2
+    },
+    "Shoal": {
+     "speed": 1.1,
+     "size": 1.32,
+     "sense": 74.71,
+     "maxGen": 5
+    }
+   },
+   "events": [
+    {
+     "tick": 2992,
+     "text": "Fang went extinct"
+    },
+    {
+     "tick": 6277,
+     "text": "Mimics went extinct"
+    }
+   ],
+   "history": [
+    {
+     "tick": 50,
+     "food": 143,
+     "Fang": 20,
+     "Mimics": 20,
+     "Mooncalves": 20,
+     "Sages": 20,
+     "Shoal": 20
+    },
+    {
+     "tick": 100,
+     "food": 109,
+     "Fang": 20,
+     "Mimics": 20,
+     "Mooncalves": 20,
+     "Sages": 20,
+     "Shoal": 20
+    },
+    {
+     "tick": 150,
+     "food": 109,
+     "Fang": 20,
+     "Mimics": 20,
+     "Mooncalves": 20,
+     "Sages": 20,
+     "Shoal": 20
+    },
+    {
+     "tick": 200,
+     "food": 112,
+     "Fang": 20,
+     "Mimics": 20,
+     "Mooncalves": 20,
+     "Sages": 20,
+     "Shoal": 20
+    },
+    {
+     "tick": 250,
+     "food": 111,
+     "Fang": 20,
+     "Mimics": 20,
+     "Mooncalves": 20,
+     "Sages": 20,
+     "Shoal": 22
+    },
+    {
+     "tick": 300,
+     "food": 105,
+     "Fang": 20,
+     "Mimics": 20,
+     "Mooncalves": 21,
+     "Sages": 20,
+     "Shoal": 22
+    },
+    {
+     "tick": 350,
+     "food": 104,
+     "Fang": 20,
+     "Mimics": 21,
+     "Mooncalves": 23,
+     "Sages": 21,
+     "Shoal": 23
+    },
+    {
+     "tick": 400,
+     "food": 102,
+     "Fang": 20,
+     "Mimics": 21,
+     "Mooncalves": 24,
+     "Sages": 21,
+     "Shoal": 23
+    },
+    {
+     "tick": 450,
+     "food": 91,
+     "Fang": 20,
+     "Mimics": 21,
+     "Mooncalves": 24,
+     "Sages": 21,
+     "Shoal": 23
+    },
+    {
+     "tick": 500,
+     "food": 91,
+     "Fang": 20,
+     "Mimics": 21,
+     "Mooncalves": 24,
+     "Sages": 21,
+     "Shoal": 23
+    },
+    {
+     "tick": 550,
+     "food": 88,
+     "Fang": 20,
+     "Mimics": 22,
+     "Mooncalves": 25,
+     "Sages": 21,
+     "Shoal": 24
+    },
+    {
+     "tick": 600,
+     "food": 77,
+     "Fang": 20,
+     "Mimics": 22,
+     "Mooncalves": 25,
+     "Sages": 21,
+     "Shoal": 24
+    },
+    {
+     "tick": 650,
+     "food": 77,
+     "Fang": 19,
+     "Mimics": 22,
+     "Mooncalves": 25,
+     "Sages": 21,
+     "Shoal": 25
+    },
+    {
+     "tick": 700,
+     "food": 78,
+     "Fang": 19,
+     "Mimics": 22,
+     "Mooncalves": 25,
+     "Sages": 21,
+     "Shoal": 25
+    },
+    {
+     "tick": 750,
+     "food": 61,
+     "Fang": 19,
+     "Mimics": 22,
+     "Mooncalves": 25,
+     "Sages": 21,
+     "Shoal": 25
+    },
+    {
+     "tick": 800,
+     "food": 61,
+     "Fang": 18,
+     "Mimics": 21,
+     "Mooncalves": 24,
+     "Sages": 20,
+     "Shoal": 25
+    },
+    {
+     "tick": 850,
+     "food": 50,
+     "Fang": 17,
+     "Mimics": 21,
+     "Mooncalves": 23,
+     "Sages": 20,
+     "Shoal": 25
+    },
+    {
+     "tick": 900,
+     "food": 42,
+     "Fang": 16,
+     "Mimics": 20,
+     "Mooncalves": 24,
+     "Sages": 19,
+     "Shoal": 25
+    },
+    {
+     "tick": 950,
+     "food": 37,
+     "Fang": 14,
+     "Mimics": 20,
+     "Mooncalves": 23,
+     "Sages": 19,
+     "Shoal": 25
+    },
+    {
+     "tick": 1000,
+     "food": 38,
+     "Fang": 11,
+     "Mimics": 18,
+     "Mooncalves": 23,
+     "Sages": 18,
+     "Shoal": 25
+    },
+    {
+     "tick": 1050,
+     "food": 36,
+     "Fang": 9,
+     "Mimics": 17,
+     "Mooncalves": 23,
+     "Sages": 18,
+     "Shoal": 25
+    },
+    {
+     "tick": 1100,
+     "food": 38,
+     "Fang": 9,
+     "Mimics": 14,
+     "Mooncalves": 23,
+     "Sages": 14,
+     "Shoal": 21
+    },
+    {
+     "tick": 1150,
+     "food": 30,
+     "Fang": 8,
+     "Mimics": 13,
+     "Mooncalves": 22,
+     "Sages": 12,
+     "Shoal": 20
+    },
+    {
+     "tick": 1200,
+     "food": 32,
+     "Fang": 6,
+     "Mimics": 13,
+     "Mooncalves": 21,
+     "Sages": 12,
+     "Shoal": 18
+    },
+    {
+     "tick": 1250,
+     "food": 37,
+     "Fang": 6,
+     "Mimics": 12,
+     "Mooncalves": 19,
+     "Sages": 10,
+     "Shoal": 18
+    },
+    {
+     "tick": 1300,
+     "food": 48,
+     "Fang": 4,
+     "Mimics": 10,
+     "Mooncalves": 17,
+     "Sages": 10,
+     "Shoal": 17
+    },
+    {
+     "tick": 1350,
+     "food": 57,
+     "Fang": 2,
+     "Mimics": 10,
+     "Mooncalves": 13,
+     "Sages": 9,
+     "Shoal": 16
+    },
+    {
+     "tick": 1400,
+     "food": 66,
+     "Fang": 2,
+     "Mimics": 9,
+     "Mooncalves": 12,
+     "Sages": 9,
+     "Shoal": 15
+    },
+    {
+     "tick": 1450,
+     "food": 81,
+     "Fang": 2,
+     "Mimics": 8,
+     "Mooncalves": 12,
+     "Sages": 9,
+     "Shoal": 13
+    },
+    {
+     "tick": 1500,
+     "food": 106,
+     "Fang": 2,
+     "Mimics": 8,
+     "Mooncalves": 12,
+     "Sages": 9,
+     "Shoal": 13
+    },
+    {
+     "tick": 1550,
+     "food": 135,
+     "Fang": 2,
+     "Mimics": 7,
+     "Mooncalves": 12,
+     "Sages": 9,
+     "Shoal": 13
+    },
+    {
+     "tick": 1600,
+     "food": 169,
+     "Fang": 2,
+     "Mimics": 7,
+     "Mooncalves": 11,
+     "Sages": 8,
+     "Shoal": 13
+    },
+    {
+     "tick": 1650,
+     "food": 203,
+     "Fang": 2,
+     "Mimics": 7,
+     "Mooncalves": 12,
+     "Sages": 7,
+     "Shoal": 13
+    },
+    {
+     "tick": 1700,
+     "food": 216,
+     "Fang": 2,
+     "Mimics": 7,
+     "Mooncalves": 12,
+     "Sages": 8,
+     "Shoal": 13
+    },
+    {
+     "tick": 1750,
+     "food": 234,
+     "Fang": 2,
+     "Mimics": 6,
+     "Mooncalves": 12,
+     "Sages": 9,
+     "Shoal": 13
+    },
+    {
+     "tick": 1800,
+     "food": 260,
+     "Fang": 2,
+     "Mimics": 6,
+     "Mooncalves": 14,
+     "Sages": 9,
+     "Shoal": 13
+    },
+    {
+     "tick": 1850,
+     "food": 281,
+     "Fang": 2,
+     "Mimics": 6,
+     "Mooncalves": 15,
+     "Sages": 9,
+     "Shoal": 15
+    },
+    {
+     "tick": 1900,
+     "food": 290,
+     "Fang": 2,
+     "Mimics": 6,
+     "Mooncalves": 16,
+     "Sages": 10,
+     "Shoal": 17
+    },
+    {
+     "tick": 1950,
+     "food": 274,
+     "Fang": 2,
+     "Mimics": 7,
+     "Mooncalves": 17,
+     "Sages": 11,
+     "Shoal": 17
+    },
+    {
+     "tick": 2000,
+     "food": 277,
+     "Fang": 2,
+     "Mimics": 7,
+     "Mooncalves": 19,
+     "Sages": 11,
+     "Shoal": 18
+    },
+    {
+     "tick": 2050,
+     "food": 275,
+     "Fang": 2,
+     "Mimics": 9,
+     "Mooncalves": 21,
+     "Sages": 12,
+     "Shoal": 19
+    },
+    {
+     "tick": 2100,
+     "food": 248,
+     "Fang": 2,
+     "Mimics": 9,
+     "Mooncalves": 23,
+     "Sages": 12,
+     "Shoal": 19
+    },
+    {
+     "tick": 2150,
+     "food": 220,
+     "Fang": 2,
+     "Mimics": 9,
+     "Mooncalves": 25,
+     "Sages": 13,
+     "Shoal": 22
+    },
+    {
+     "tick": 2200,
+     "food": 190,
+     "Fang": 2,
+     "Mimics": 9,
+     "Mooncalves": 25,
+     "Sages": 16,
+     "Shoal": 25
+    },
+    {
+     "tick": 2250,
+     "food": 151,
+     "Fang": 2,
+     "Mimics": 9,
+     "Mooncalves": 26,
+     "Sages": 17,
+     "Shoal": 26
+    },
+    {
+     "tick": 2300,
+     "food": 103,
+     "Fang": 2,
+     "Mimics": 9,
+     "Mooncalves": 26,
+     "Sages": 20,
+     "Shoal": 27
+    },
+    {
+     "tick": 2350,
+     "food": 83,
+     "Fang": 2,
+     "Mimics": 9,
+     "Mooncalves": 26,
+     "Sages": 20,
+     "Shoal": 26
+    },
+    {
+     "tick": 2400,
+     "food": 72,
+     "Fang": 2,
+     "Mimics": 8,
+     "Mooncalves": 27,
+     "Sages": 20,
+     "Shoal": 27
+    },
+    {
+     "tick": 2450,
+     "food": 61,
+     "Fang": 2,
+     "Mimics": 8,
+     "Mooncalves": 27,
+     "Sages": 20,
+     "Shoal": 27
+    },
+    {
+     "tick": 2500,
+     "food": 56,
+     "Fang": 2,
+     "Mimics": 8,
+     "Mooncalves": 27,
+     "Sages": 20,
+     "Shoal": 27
+    },
+    {
+     "tick": 2550,
+     "food": 45,
+     "Fang": 2,
+     "Mimics": 8,
+     "Mooncalves": 26,
+     "Sages": 20,
+     "Shoal": 27
+    },
+    {
+     "tick": 2600,
+     "food": 39,
+     "Fang": 2,
+     "Mimics": 6,
+     "Mooncalves": 26,
+     "Sages": 19,
+     "Shoal": 26
+    },
+    {
+     "tick": 2650,
+     "food": 44,
+     "Fang": 2,
+     "Mimics": 6,
+     "Mooncalves": 26,
+     "Sages": 19,
+     "Shoal": 25
+    },
+    {
+     "tick": 2700,
+     "food": 42,
+     "Fang": 2,
+     "Mimics": 6,
+     "Mooncalves": 25,
+     "Sages": 17,
+     "Shoal": 24
+    },
+    {
+     "tick": 2750,
+     "food": 33,
+     "Fang": 2,
+     "Mimics": 6,
+     "Mooncalves": 25,
+     "Sages": 17,
+     "Shoal": 24
+    },
+    {
+     "tick": 2800,
+     "food": 40,
+     "Fang": 2,
+     "Mimics": 4,
+     "Mooncalves": 24,
+     "Sages": 14,
+     "Shoal": 24
+    },
+    {
+     "tick": 2850,
+     "food": 56,
+     "Fang": 2,
+     "Mimics": 3,
+     "Mooncalves": 24,
+     "Sages": 14,
+     "Shoal": 23
+    },
+    {
+     "tick": 2900,
+     "food": 60,
+     "Fang": 1,
+     "Mimics": 3,
+     "Mooncalves": 24,
+     "Sages": 14,
+     "Shoal": 22
+    },
+    {
+     "tick": 2950,
+     "food": 67,
+     "Fang": 1,
+     "Mimics": 2,
+     "Mooncalves": 24,
+     "Sages": 14,
+     "Shoal": 21
+    },
+    {
+     "tick": 3000,
+     "food": 80,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 24,
+     "Sages": 13,
+     "Shoal": 20
+    },
+    {
+     "tick": 3050,
+     "food": 95,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 22,
+     "Sages": 13,
+     "Shoal": 19
+    },
+    {
+     "tick": 3100,
+     "food": 113,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 22,
+     "Sages": 13,
+     "Shoal": 17
+    },
+    {
+     "tick": 3150,
+     "food": 130,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 22,
+     "Sages": 13,
+     "Shoal": 16
+    },
+    {
+     "tick": 3200,
+     "food": 137,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 23,
+     "Sages": 13,
+     "Shoal": 16
+    },
+    {
+     "tick": 3250,
+     "food": 166,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 22,
+     "Sages": 13,
+     "Shoal": 15
+    },
+    {
+     "tick": 3300,
+     "food": 187,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 22,
+     "Sages": 13,
+     "Shoal": 15
+    },
+    {
+     "tick": 3350,
+     "food": 197,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 22,
+     "Sages": 13,
+     "Shoal": 16
+    },
+    {
+     "tick": 3400,
+     "food": 195,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 23,
+     "Sages": 13,
+     "Shoal": 16
+    },
+    {
+     "tick": 3450,
+     "food": 202,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 23,
+     "Sages": 13,
+     "Shoal": 16
+    },
+    {
+     "tick": 3500,
+     "food": 212,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 23,
+     "Sages": 13,
+     "Shoal": 16
+    },
+    {
+     "tick": 3550,
+     "food": 222,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 25,
+     "Sages": 13,
+     "Shoal": 17
+    },
+    {
+     "tick": 3600,
+     "food": 218,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 29,
+     "Sages": 13,
+     "Shoal": 18
+    },
+    {
+     "tick": 3650,
+     "food": 186,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 30,
+     "Sages": 15,
+     "Shoal": 18
+    },
+    {
+     "tick": 3700,
+     "food": 167,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 33,
+     "Sages": 16,
+     "Shoal": 18
+    },
+    {
+     "tick": 3750,
+     "food": 146,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 35,
+     "Sages": 16,
+     "Shoal": 18
+    },
+    {
+     "tick": 3800,
+     "food": 111,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 36,
+     "Sages": 16,
+     "Shoal": 20
+    },
+    {
+     "tick": 3850,
+     "food": 79,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 36,
+     "Sages": 16,
+     "Shoal": 22
+    },
+    {
+     "tick": 3900,
+     "food": 74,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 37,
+     "Sages": 16,
+     "Shoal": 22
+    },
+    {
+     "tick": 3950,
+     "food": 56,
+     "Fang": 0,
+     "Mimics": 3,
+     "Mooncalves": 37,
+     "Sages": 16,
+     "Shoal": 22
+    },
+    {
+     "tick": 4000,
+     "food": 38,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 37,
+     "Sages": 16,
+     "Shoal": 22
+    },
+    {
+     "tick": 4050,
+     "food": 49,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 30,
+     "Sages": 10,
+     "Shoal": 16
+    },
+    {
+     "tick": 4100,
+     "food": 47,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 30,
+     "Sages": 10,
+     "Shoal": 16
+    },
+    {
+     "tick": 4150,
+     "food": 40,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 30,
+     "Sages": 10,
+     "Shoal": 16
+    },
+    {
+     "tick": 4200,
+     "food": 47,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 28,
+     "Sages": 6,
+     "Shoal": 16
+    },
+    {
+     "tick": 4250,
+     "food": 53,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 25,
+     "Sages": 4,
+     "Shoal": 16
+    },
+    {
+     "tick": 4300,
+     "food": 62,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 25,
+     "Sages": 4,
+     "Shoal": 16
+    },
+    {
+     "tick": 4350,
+     "food": 76,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 24,
+     "Sages": 4,
+     "Shoal": 15
+    },
+    {
+     "tick": 4400,
+     "food": 91,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 22,
+     "Sages": 4,
+     "Shoal": 15
+    },
+    {
+     "tick": 4450,
+     "food": 113,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 22,
+     "Sages": 4,
+     "Shoal": 15
+    },
+    {
+     "tick": 4500,
+     "food": 119,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 22,
+     "Sages": 4,
+     "Shoal": 15
+    },
+    {
+     "tick": 4550,
+     "food": 138,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 16,
+     "Sages": 4,
+     "Shoal": 15
+    },
+    {
+     "tick": 4600,
+     "food": 152,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 16,
+     "Sages": 3,
+     "Shoal": 15
+    },
+    {
+     "tick": 4650,
+     "food": 166,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 19,
+     "Sages": 3,
+     "Shoal": 17
+    },
+    {
+     "tick": 4700,
+     "food": 205,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 19,
+     "Sages": 2,
+     "Shoal": 17
+    },
+    {
+     "tick": 4750,
+     "food": 240,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 19,
+     "Sages": 2,
+     "Shoal": 19
+    },
+    {
+     "tick": 4800,
+     "food": 265,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 20,
+     "Sages": 2,
+     "Shoal": 20
+    },
+    {
+     "tick": 4850,
+     "food": 279,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 21,
+     "Sages": 3,
+     "Shoal": 21
+    },
+    {
+     "tick": 4900,
+     "food": 294,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 24,
+     "Sages": 3,
+     "Shoal": 25
+    },
+    {
+     "tick": 4950,
+     "food": 278,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 26,
+     "Sages": 3,
+     "Shoal": 27
+    },
+    {
+     "tick": 5000,
+     "food": 261,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 27,
+     "Sages": 3,
+     "Shoal": 28
+    },
+    {
+     "tick": 5050,
+     "food": 231,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 29,
+     "Sages": 3,
+     "Shoal": 29
+    },
+    {
+     "tick": 5100,
+     "food": 200,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 30,
+     "Sages": 3,
+     "Shoal": 30
+    },
+    {
+     "tick": 5150,
+     "food": 178,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 31,
+     "Sages": 4,
+     "Shoal": 34
+    },
+    {
+     "tick": 5200,
+     "food": 150,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 31,
+     "Sages": 4,
+     "Shoal": 38
+    },
+    {
+     "tick": 5250,
+     "food": 125,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 33,
+     "Sages": 4,
+     "Shoal": 40
+    },
+    {
+     "tick": 5300,
+     "food": 104,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 35,
+     "Sages": 4,
+     "Shoal": 40
+    },
+    {
+     "tick": 5350,
+     "food": 85,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 35,
+     "Sages": 4,
+     "Shoal": 40
+    },
+    {
+     "tick": 5400,
+     "food": 73,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 35,
+     "Sages": 4,
+     "Shoal": 41
+    },
+    {
+     "tick": 5450,
+     "food": 49,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 35,
+     "Sages": 4,
+     "Shoal": 43
+    },
+    {
+     "tick": 5500,
+     "food": 35,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 35,
+     "Sages": 4,
+     "Shoal": 43
+    },
+    {
+     "tick": 5550,
+     "food": 33,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 34,
+     "Sages": 4,
+     "Shoal": 43
+    },
+    {
+     "tick": 5600,
+     "food": 33,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 33,
+     "Sages": 4,
+     "Shoal": 41
+    },
+    {
+     "tick": 5650,
+     "food": 33,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 30,
+     "Sages": 4,
+     "Shoal": 41
+    },
+    {
+     "tick": 5700,
+     "food": 42,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 28,
+     "Sages": 3,
+     "Shoal": 41
+    },
+    {
+     "tick": 5750,
+     "food": 38,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 26,
+     "Sages": 3,
+     "Shoal": 41
+    },
+    {
+     "tick": 5800,
+     "food": 37,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 26,
+     "Sages": 3,
+     "Shoal": 38
+    },
+    {
+     "tick": 5850,
+     "food": 43,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 25,
+     "Sages": 3,
+     "Shoal": 34
+    },
+    {
+     "tick": 5900,
+     "food": 58,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 22,
+     "Sages": 3,
+     "Shoal": 33
+    },
+    {
+     "tick": 5950,
+     "food": 68,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 20,
+     "Sages": 3,
+     "Shoal": 30
+    },
+    {
+     "tick": 6000,
+     "food": 82,
+     "Fang": 0,
+     "Mimics": 2,
+     "Mooncalves": 20,
+     "Sages": 3,
+     "Shoal": 30
+    },
+    {
+     "tick": 6050,
+     "food": 104,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 19,
+     "Sages": 3,
+     "Shoal": 28
+    },
+    {
+     "tick": 6100,
+     "food": 125,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 18,
+     "Sages": 4,
+     "Shoal": 27
+    },
+    {
+     "tick": 6150,
+     "food": 146,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 17,
+     "Sages": 3,
+     "Shoal": 25
+    },
+    {
+     "tick": 6200,
+     "food": 166,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 17,
+     "Sages": 3,
+     "Shoal": 25
+    },
+    {
+     "tick": 6250,
+     "food": 188,
+     "Fang": 0,
+     "Mimics": 1,
+     "Mooncalves": 19,
+     "Sages": 3,
+     "Shoal": 27
+    },
+    {
+     "tick": 6300,
+     "food": 211,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 19,
+     "Sages": 3,
+     "Shoal": 27
+    },
+    {
+     "tick": 6350,
+     "food": 240,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 19,
+     "Sages": 3,
+     "Shoal": 27
+    },
+    {
+     "tick": 6400,
+     "food": 250,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 20,
+     "Sages": 3,
+     "Shoal": 27
+    },
+    {
+     "tick": 6450,
+     "food": 265,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 21,
+     "Sages": 3,
+     "Shoal": 31
+    },
+    {
+     "tick": 6500,
+     "food": 254,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 24,
+     "Sages": 3,
+     "Shoal": 34
+    },
+    {
+     "tick": 6550,
+     "food": 228,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 25,
+     "Sages": 3,
+     "Shoal": 37
+    },
+    {
+     "tick": 6600,
+     "food": 201,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 27,
+     "Sages": 3,
+     "Shoal": 38
+    },
+    {
+     "tick": 6650,
+     "food": 179,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 33,
+     "Sages": 3,
+     "Shoal": 39
+    },
+    {
+     "tick": 6700,
+     "food": 157,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 33,
+     "Sages": 3,
+     "Shoal": 41
+    },
+    {
+     "tick": 6750,
+     "food": 114,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 34,
+     "Sages": 3,
+     "Shoal": 43
+    },
+    {
+     "tick": 6800,
+     "food": 101,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 35,
+     "Sages": 3,
+     "Shoal": 44
+    },
+    {
+     "tick": 6850,
+     "food": 79,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 35,
+     "Sages": 3,
+     "Shoal": 45
+    },
+    {
+     "tick": 6900,
+     "food": 66,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 35,
+     "Sages": 3,
+     "Shoal": 45
+    },
+    {
+     "tick": 6950,
+     "food": 51,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 35,
+     "Sages": 3,
+     "Shoal": 44
+    },
+    {
+     "tick": 7000,
+     "food": 46,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 34,
+     "Sages": 3,
+     "Shoal": 44
+    },
+    {
+     "tick": 7050,
+     "food": 38,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 34,
+     "Sages": 3,
+     "Shoal": 44
+    },
+    {
+     "tick": 7100,
+     "food": 27,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 35,
+     "Sages": 3,
+     "Shoal": 43
+    },
+    {
+     "tick": 7150,
+     "food": 29,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 33,
+     "Sages": 3,
+     "Shoal": 42
+    },
+    {
+     "tick": 7200,
+     "food": 33,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 31,
+     "Sages": 3,
+     "Shoal": 41
+    },
+    {
+     "tick": 7250,
+     "food": 35,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 29,
+     "Sages": 3,
+     "Shoal": 39
+    },
+    {
+     "tick": 7300,
+     "food": 42,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 28,
+     "Sages": 3,
+     "Shoal": 39
+    },
+    {
+     "tick": 7350,
+     "food": 48,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 26,
+     "Sages": 3,
+     "Shoal": 35
+    },
+    {
+     "tick": 7400,
+     "food": 69,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 23,
+     "Sages": 3,
+     "Shoal": 34
+    },
+    {
+     "tick": 7450,
+     "food": 80,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 22,
+     "Sages": 3,
+     "Shoal": 32
+    },
+    {
+     "tick": 7500,
+     "food": 101,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 20,
+     "Sages": 3,
+     "Shoal": 31
+    },
+    {
+     "tick": 7550,
+     "food": 105,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 19,
+     "Sages": 3,
+     "Shoal": 28
+    },
+    {
+     "tick": 7600,
+     "food": 137,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 16,
+     "Sages": 3,
+     "Shoal": 28
+    },
+    {
+     "tick": 7650,
+     "food": 155,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 16,
+     "Sages": 2,
+     "Shoal": 27
+    },
+    {
+     "tick": 7700,
+     "food": 175,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 15,
+     "Sages": 2,
+     "Shoal": 28
+    },
+    {
+     "tick": 7750,
+     "food": 205,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 14,
+     "Sages": 2,
+     "Shoal": 29
+    },
+    {
+     "tick": 7800,
+     "food": 240,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 14,
+     "Sages": 2,
+     "Shoal": 29
+    },
+    {
+     "tick": 7850,
+     "food": 260,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 15,
+     "Sages": 2,
+     "Shoal": 27
+    },
+    {
+     "tick": 7900,
+     "food": 297,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 15,
+     "Sages": 2,
+     "Shoal": 28
+    },
+    {
+     "tick": 7950,
+     "food": 292,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 18,
+     "Sages": 2,
+     "Shoal": 29
+    },
+    {
+     "tick": 8000,
+     "food": 277,
+     "Fang": 0,
+     "Mimics": 0,
+     "Mooncalves": 23,
+     "Sages": 2,
+     "Shoal": 32
+    }
+   ]
+  }
+ ]
+}

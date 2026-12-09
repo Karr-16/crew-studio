@@ -5,7 +5,7 @@ export default {
   color: '#6b8f3a',
   author: 'ecologist',
   blurb: 'Breed only with a fat surplus, in a good or rising season, on an uncrowded meadow; coast through famines; tell kin where the grass is.',
-  traits: { speed: 1.0, size: 1.1, sense: 60, diet: 'grazer' },
+  traits: { speed: 1.6, size: 1.2, sense: 80, diet: 'grazer' },
   think(self, senses) {
     const m = self.mem, t = self.traits;
     // Engine season: food rate = 1 + 0.5 sin(2*pi*tick/1500).
