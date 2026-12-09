@@ -30,7 +30,7 @@ export default {
     const minE = 30 + 25 * t.size;
     // Breed only with a real surplus, in a rising/good season, with food nearby and few kin competing.
     const good = season > -0.3 || trend > 0.6;
-    const reproduce = !threat && good && self.energy > minE + 45 && food >= 3 && kin <= 3 && self.age > 150;
+    const reproduce = !threat && good && self.energy > minE + (globalThis.SAGE_EXTRA ?? 45) && food >= 3 && kin <= 3 && self.age > 150;
     if (threat) return { ax: threatX * 10, ay: threatY * 10, reproduce: false };
     if (best) {
       // Move toward the nearest pellet, biased to the dense side, gently spread from kin.
