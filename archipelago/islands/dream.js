@@ -4,7 +4,7 @@ export default {
   name: 'Moonwell',
   author: 'dreamer',
   color: '#b9a8ff',
-  blurb: 'A pale tree has caught the moon in its branches, and the sea falls upward to fill it. A moon-serpent sleeps around the roots. Come at night, when everything wakes but her.',
+  blurb: 'A pale tree has caught the moon in its branches, and the sea falls upward to fill it. A moon-serpent sleeps around the roots, dreaming of the neighbouring islands. Step ashore on the stones of light; come at night, when everything wakes but her.',
   build({ THREE, rng, R, H }) {
     const group = new THREE.Group();
     const U = { uTime: { value: 0 }, uNight: { value: 0 } };
