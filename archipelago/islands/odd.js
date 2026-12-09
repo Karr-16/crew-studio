@@ -79,7 +79,7 @@ export default {
       let top = terr(x, z);
       if (top === null) {
         const d = Math.hypot(x, z);
-        if (d < 54 && rng() < 0.35) top = -2.2 + rng() * 3.2;   // stones in the surf (boats sail beyond)
+        if ((d < 54 && rng() < 0.35) || (d > 63.5 && d < 67 && rng() < 0.16)) top = -2.2 + rng() * 3.2;   // stones in the surf (boats sail beyond)
         else if (!(Math.abs(x) < 7.5 && Math.abs(z - padZ) < 1)) continue;
       } else top += (rng() - 0.5) * 0.7;
       let flat = false;
@@ -401,12 +401,144 @@ export default {
     const lamp = new THREE.PointLight(0xffb45a, 0, 110, 1.4); lamp.position.set(0, 30, 0); group.add(lamp);
     const gateLamp = new THREE.PointLight(0x5fe0d0, 0, 60, 1.6); gateLamp.position.set(44, 6, 15); group.add(gateLamp);
 
+
+    // ================= 9. The landing: a catenary stair-bridge arching over the boat lane =================
+    const zA = -50.5, zB = -64.5, zm = (zA + zB) / 2, hw = (zA - zB) / 2, ab = 0.27, BH = 9;
+    const yb = (z) => plazaY + BH * (Math.cosh(ab * hw) - Math.cosh(ab * (z - zm))) / (Math.cosh(ab * hw) - 1);
+    const NT = 34, treadGeo = paint(new THREE.BoxGeometry(4.6, 0.5, 1, 1, 1, 1), (x, y, z, c) => c.copy(P.chalk).lerp(P.stone, y < 0 ? 0.5 : 0));
+    treadGeo.translate(0, -0.25, 0);
+    const treads = new THREE.InstancedMesh(treadGeo, marbleMat, NT);
+    for (let i = 0; i < NT; i++) {
+      const z0 = zA + (zB - zA) * i / NT, z1 = zA + (zB - zA) * (i + 1) / NT, zc = (z0 + z1) / 2;
+      q4.identity(); m4.compose(p3.set(0, yb(zc), zc), q4, s3.set(1, 1, Math.abs(z1 - z0) + 0.04)); treads.setMatrixAt(i, m4);
+    }
+    group.add(treads);
+    const curvePts = (dx, dy) => Array.from({ length: 25 }, (_, i) => { const z = zA + (zB - zA) * i / 24; return new THREE.Vector3(dx, yb(z) + dy, z); });
+    for (const sx of [-1, 1]) {
+      const stringer = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(curvePts(sx * 2.4, -0.55)), 48, 0.42, 6), inkMetal);
+      const rail = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(curvePts(sx * 2.15, 1.35)), 48, 0.11, 5), brassMat);
+      rail.castShadow = false; group.add(stringer, rail);
+    }
+    const balGeo = new THREE.CylinderGeometry(0.07, 0.07, 1.35, 4); balGeo.translate(0, 0.675, 0);
+    const bals = new THREE.InstancedMesh(balGeo, brassMat, 2 * 13); bals.castShadow = false;
+    for (let i = 0; i < 13; i++) for (const sx of [-1, 1]) {
+      const z = zA + (zB - zA) * (i + 0.5) / 13;
+      m4.compose(p3.set(sx * 2.15, yb(z), z), q4.identity(), s3.set(1, 1, 1)); bals.setMatrixAt(i * 2 + (sx > 0 ? 1 : 0), m4);
+    }
+    group.add(bals);
+    // lamp posts and bollards on the pad
+    const postGeo = new THREE.LatheGeometry([[0.45, 0], [0.45, 0.3], [0.2, 0.5], [0.14, 4.2], [0.35, 4.4], [0.5, 4.5], [0, 4.5]].map(([r, y]) => new THREE.Vector2(r, y)), 8);
+    const lanternGlassMat = new THREE.MeshStandardMaterial({ color: 0xfff1cf, emissive: 0xffb050, emissiveIntensity: 0, roughness: 0.3, flatShading: true });
+    const bollGeo = new THREE.LatheGeometry([[0.5, 0], [0.55, 0.5], [0.35, 0.8], [0.5, 1.1], [0.3, 1.3], [0, 1.35]].map(([r, y]) => new THREE.Vector2(r, y)), 8);
+    for (const sx of [-1, 1]) {
+      const post = new THREE.Mesh(postGeo, inkMetal); post.position.set(sx * 5.2, plazaY, padZ + 0.8); group.add(post);
+      const glass = new THREE.Mesh(new THREE.OctahedronGeometry(0.55, 0), lanternGlassMat); glass.position.set(sx * 5.2, plazaY + 5.1, padZ + 0.8); group.add(glass);
+      for (const bz of [-1.6, 1.4]) { const b = new THREE.Mesh(bollGeo, inkMetal); b.position.set(sx * 7.6, plazaY, padZ + bz); group.add(b); }
+    }
+
+    // ================= 10. The archipelago theorem: a true map of the five islands =================
+    // The five islands sit on a ring at equal angles: a regular pentagon. Its diagonal over its side is phi,
+    // the same ratio that lays out the sunflower. The map is oriented truly; the sighting obelisks point at each neighbour.
+    const ISLES = [0xe07a4f, 0x3f7f5a, 0xe0892f, 0xb9a8ff, 0xe8b84a];   // Lanternhaven, Gannet Holm, Gearhaven Works, Moonwell, Axiom
+    const tableBase = new THREE.Mesh(pedGeo, pedMat); tableBase.scale.set(0.6, 0.42, 0.6); tableBase.position.set(0, plazaY, plazaZ); group.add(tableBase);
+    const tableTop = new THREE.Mesh(paint(new THREE.CylinderGeometry(4.4, 3.9, 0.5, 40), (x, y, z, c) => c.copy(y > 0 ? P.ink : P.chalk)), marbleMat);
+    tableTop.position.set(0, plazaY + 4.75, plazaZ); group.add(tableTop);
+    const tableRim = new THREE.Mesh(new THREE.TorusGeometry(4.4, 0.16, 5, 48), brassMat); tableRim.rotation.x = Math.PI / 2; tableRim.position.set(0, plazaY + 5, plazaZ); group.add(tableRim);
+    const mapG = new THREE.Group(); mapG.position.set(0, plazaY + 8.5, plazaZ); group.add(mapG);
+    const mapRad = 5.2;
+    const mapRing = new THREE.Mesh(new THREE.TorusGeometry(mapRad, 0.06, 4, 60), brassMat); mapRing.rotation.x = Math.PI / 2; mapG.add(mapRing);
+    const beadMats = ISLES.map(c => new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 0.15, flatShading: true, roughness: 0.4 }));
+    const beads = ISLES.map((c, j) => { const b = new THREE.Mesh(new THREE.IcosahedronGeometry(j === 4 ? 0.7 : 0.55, 1), beadMats[j]); mapG.add(b); return b; });
+    const barGeo = new THREE.CylinderGeometry(0.07, 0.07, 1, 5); barGeo.translate(0, 0.5, 0);
+    const sideMat = new THREE.MeshStandardMaterial({ color: 0x2b3a4a, metalness: 0.5, roughness: 0.4 });
+    const diagMat = new THREE.MeshStandardMaterial({ color: 0xe8b84a, emissive: 0xffb040, emissiveIntensity: 0.1, metalness: 0.6, roughness: 0.3 });
+    const sides = [], diags = [];
+    for (let j = 0; j < 5; j++) { const sb = new THREE.Mesh(barGeo, sideMat); const db = new THREE.Mesh(barGeo, diagMat); sb.castShadow = db.castShadow = false; mapG.add(sb, db); sides.push(sb); diags.push(db); }
+    const tracer = new THREE.Mesh(new THREE.IcosahedronGeometry(0.32, 1), new THREE.MeshBasicMaterial({ color: 0xfff2c8, toneMapped: false }));
+    mapG.add(tracer);
+    // the statement, written on a card that always faces the reader
+    const card = (() => {
+      const cv = document.createElement('canvas'); cv.width = 512; cv.height = 192;
+      const g = cv.getContext('2d');
+      g.fillStyle = 'rgba(241,231,211,0.92)'; g.beginPath(); g.roundRect(8, 8, 496, 176, 28); g.fill();
+      g.strokeStyle = '#c9a24a'; g.lineWidth = 6; g.stroke();
+      g.fillStyle = '#243241'; g.textAlign = 'center'; g.font = 'italic 600 58px Georgia, serif';
+      g.fillText('diagonal : side = φ', 256, 86);
+      g.font = '32px Georgia, serif'; g.fillStyle = '#6e2638';
+      g.fillText('five islands, one ratio — 1.618…', 256, 142);
+      const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthWrite: false, toneMapped: false }));
+      sp.scale.set(7.5, 2.8, 1); sp.position.set(0, 4.2, 0); return sp;
+    })();
+    mapG.add(card);
+    // sighting obelisks, one aimed at each neighbour (placed once the island knows where it is)
+    const obGeoShaft = paint(new THREE.CylinderGeometry(0.55, 0.95, 9, 4).rotateY(Math.PI / 4).translate(0, 4.5, 0), (x, y, z, c) => c.copy(P.ink).lerp(P.slate, y / 12));
+    const obGeoBase = paint(new THREE.BoxGeometry(2.6, 4, 2.6).translate(0, -1.2, 0), (x, y, z, c) => c.copy(P.stone).lerp(P.chalk, y > 0 ? 0.6 : 0));
+    const obelisks = [];
+    for (let j = 0; j < 4; j++) {
+      const og = new THREE.Group(); og.visible = false;
+      og.add(new THREE.Mesh(obGeoBase, marbleMat), new THREE.Mesh(obGeoShaft, marbleMat));
+      const capMat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0x000000, emissiveIntensity: 0, flatShading: true, roughness: 0.35 });
+      const cap = new THREE.Mesh(new THREE.ConeGeometry(0.78, 1.6, 4).rotateY(Math.PI / 4).translate(0, 9.8, 0), capMat);
+      const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 4.5, 5).rotateX(Math.PI / 2).translate(0, 7, 2.25), brassMat);
+      const sight = new THREE.Mesh(new THREE.TorusGeometry(0.6, 0.1, 5, 20).translate(0, 7, 4.5), brassMat);
+      og.add(cap, arm, sight); group.add(og);
+      obelisks.push({ og, capMat });
+    }
+    let mapped = false, tracerU = 0;
+    const lc = new THREE.Vector3(), wp = new THREE.Vector3(), mp = [0, 1, 2, 3, 4].map(() => new THREE.Vector3()), dv = new THREE.Vector3();
+    function placeBar(bar, a, b) {
+      dv.subVectors(b, a); const L = dv.length();
+      bar.position.copy(a); bar.quaternion.setFromUnitVectors(up, dv.normalize()); bar.scale.set(1, L, 1);
+    }
+    function initMap() {
+      mapped = true;
+      group.updateWorldMatrix(true, false);
+      group.getWorldPosition(wp);
+      const ringR = Math.hypot(wp.x, wp.z);
+      if (ringR < 1) return;                       // standing alone at the origin: leave the map unplaced
+      const me = ((Math.round(Math.atan2(wp.z, wp.x) / (TAU / 5)) % 5) + 5) % 5;
+      lc.set(0, 0, 0); group.worldToLocal(lc);       // the ring's centre, in island coordinates
+      const order = [];
+      for (let k = 0; k < 5; k++) {
+        const j = k, a = j / 5 * TAU;
+        dv.set(Math.cos(a) * ringR, 0, Math.sin(a) * ringR); group.worldToLocal(dv);
+        const local = dv.clone();
+        mp[k].copy(dv).sub(lc).setY(0).multiplyScalar(mapRad / ringR);
+        // which bead colour: islands are added in manifest order; mine is gold
+        const ci = j === me ? 4 : (j < me ? j : j - 1 + (me < 4 ? 1 : 0));
+        order.push({ k, ci: Math.min(ci, 4), local, isMe: j === me });
+      }
+      order.forEach(o => { beads[o.k].material = beadMats[o.isMe ? 4 : [0, 1, 2, 3, 4].filter(c => c !== 4)[o.k] ?? 0]; beads[o.k].position.copy(mp[o.k]); if (o.isMe) beads[o.k].scale.setScalar(1.25); });
+      for (let k = 0; k < 5; k++) { placeBar(sides[k], mp[k], mp[(k + 1) % 5]); placeBar(diags[k], mp[k], mp[(k + 2) % 5]); }
+      // obelisks: one per neighbour, on the terraces facing it
+      let n = 0;
+      for (const o of order) {
+        if (o.isMe) continue;
+        dv.copy(o.local).setY(0).normalize();
+        const ob = obelisks[n++];
+        const x = dv.x * 42, z = dv.z * 42, g = terr(x, z);
+        ob.og.position.set(x, (g === null ? 0 : g) + 0.5, z);
+        ob.og.rotation.y = Math.atan2(dv.x, dv.z);
+        ob.og.visible = true;
+        ob.capMat.color.setHex(ISLES[o.k]); ob.capMat.emissive.setHex(ISLES[o.k]);
+      }
+    }
+
     const glowCol = new THREE.Color(), wv = new THREE.Vector3(), lp = new THREE.Vector3();
     const lineDay = new THREE.Color(0x2b3a4a), lineNight = new THREE.Color(0x7ff5e6);
     return {
       group,
       update(t, dt, env) {
         const night = env.night;
+        if (!mapped) initMap();
+        tracerU = (tracerU + dt * 0.35) % 5;
+        { const k = Math.floor(tracerU), f = tracerU - k, a = mp[(k * 2) % 5], b = mp[(k * 2 + 2) % 5]; tracer.position.lerpVectors(a, b, f); }
+        for (let k = 0; k < 5; k++) beads[k].position.y = Math.sin(t * 1.1 + k * 1.3) * 0.15;
+        for (const ob of obelisks) ob.capMat.emissiveIntensity = 0.1 + night * 1.2;
+        diagMat.emissiveIntensity = 0.1 + night * 1.6;
+        for (const m of beadMats) m.emissiveIntensity = 0.15 + night * 0.9;
+        lanternGlassMat.emissiveIntensity = night * 2.5;
         knot.rotation.set(t * 0.11, t * 0.23, 0);
         knotPivot.position.y = knotY + Math.sin(t * 0.6) * 0.7;
         for (const r of rings) r.spin.rotation.y = t * r.spd;
