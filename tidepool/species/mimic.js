@@ -1,4 +1,5 @@
 // Mimics: a cheap, lean grazer that lies with its public signal.
+// Big enough (2.1) that only a near-max-size hunter (>=2.52) can swallow it.
 // It wears the signal of nearby strangers -- preferring the signal of strangers
 // that are fleeing (likely an alarm code) -- so species that coordinate through
 // `signal` mistake Mimics for kin or panic off food patches the Mimics then eat.
@@ -9,7 +10,7 @@ export default {
   color: '#c86bd6',
   author: 'trickster',
   blurb: 'Lean grazer that copies strangers\' signals (alarm calls first) to spook rivals off food and pass as kin.',
-  traits: { speed: 0.9, size: 0.8, sense: 55, diet: 'grazer' },
+  traits: { speed: 1.1, size: 2.1, sense: 60, diet: 'grazer' },
   think(self, senses) {
     const m = self.mem, t = self.traits, my = t.size;
     if (m.signal === undefined) { m.signal = 0.5; m.alarm = -1; }
